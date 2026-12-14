@@ -390,7 +390,7 @@
       gap: 10px;
     }
 
-    /* MODAL */
+    /* DRAWER MODAL */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -505,20 +505,20 @@
   <div class="quest-pill" style="border-color:#ef4444;" onclick="openDrawer('raids')">⚔️ غارة معسكر الأعداء</div>
 </div>
 
-<!-- CAM CONTROLS -->
+<!-- CAMERA ZOOM -->
 <div class="cam-box">
   <button class="circle-btn" onclick="zoomCam(-3)">➕</button>
   <button class="circle-btn" onclick="zoomCam(3)">➖</button>
 </div>
 
-<!-- PLACEMENT -->
+<!-- PLACEMENT OVERLAY -->
 <div class="place-overlay" id="placeOverlay">
   <span>📍 حدد موقع البناء على الأرض:</span>
   <button class="btn" onclick="confirmPlacement()">✔ وضع</button>
   <button class="btn btn-danger" onclick="cancelPlacement()">❌ إلغاء</button>
 </div>
 
-<!-- CONTEXT MENU -->
+<!-- CONTEXT MENU FOR BUILDINGS -->
 <div class="context-menu" id="contextMenu">
   <button class="btn btn-gold" id="btnCtxUpgrade" onclick="ctxUpgrade()">⬆️ ترقية</button>
   <button class="btn btn-outline" onclick="ctxMove()">📍 نقل</button>
@@ -526,7 +526,7 @@
   <button class="btn" onclick="deselectBuilding()">❌ إلغاء</button>
 </div>
 
-<!-- HAMMER TRAY -->
+<!-- HAMMER BUILD TRAY -->
 <div class="build-tray" id="buildTray">
   <div class="tray-header">
     <span>🔨 متجر البناء (المطرقة)</span>
@@ -558,7 +558,7 @@
   </div>
 </div>
 
-<!-- DRAWER -->
+<!-- DRAWER MODAL -->
 <div class="modal-bg" id="drawerBg" onclick="if(event.target===this) closeDrawer()">
   <div class="drawer">
     <div class="drawer-head">
@@ -570,6 +570,7 @@
 </div>
 
 <script>
+// ==================== بيانات وإعدادات اللعبة ====================
 const BUILD_CATALOG = [
   { id: "townhall", name: "قلعة عرش الزعيم", costG: 300, costW: 200, time: 20, icon: "🏰" },
   { id: "builderhut", name: "كوخ العمال", costG: 150, costW: 100, time: 15, icon: "🛖" },
@@ -594,7 +595,7 @@ let state = {
   eggs: [{ id: 1, speciesId: "slime", end: 0, hatching: false }]
 };
 
-// THREE.JS SETUP
+// ==================== THREE.JS 3D ENGINE ====================
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x1a3a16);
 scene.fog = new THREE.FogExp2(0x1a3a16, 0.007);
@@ -685,7 +686,7 @@ function buildScene() {
   state.buildings.forEach(b => createBuildingMesh(b));
 }
 
-// INTERACTION
+// ==================== INTERACTION & CAMERA ====================
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
 const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -742,7 +743,7 @@ function zoomCam(delta) {
   updateCameraPos();
 }
 
-// HAMMER & TRAY
+// ==================== HAMMER & PLACEMENT ====================
 function toggleBuildTray() {
   const tray = document.getElementById("buildTray");
   const open = tray.style.display === "flex";
