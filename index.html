@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>إمبراطورية الغوبلن 2D | Goblin Empire</title>
+  <title>إمبراطورية الغوبلن | Goblin Empire</title>
   <style>
     :root {
-      --panel: rgba(18, 24, 32, 0.94);
+      --panel: rgba(15, 23, 42, 0.94);
       --card: #1e293b;
       --border: #334155;
       --text: #f8fafc;
@@ -30,7 +30,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #14281d;
+      background: #1a3322;
       color: var(--text);
       touch-action: none;
     }
@@ -40,14 +40,12 @@
       height: 100%;
     }
 
-    /* HUD TOP */
+    /* TOP HUD */
     .hud-top {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       padding: 8px 10px;
-      background: linear-gradient(180deg, rgba(10,15,20,0.92) 0%, rgba(10,15,20,0) 100%);
+      background: linear-gradient(180deg, rgba(10,15,25,0.92) 0%, rgba(10,15,25,0) 100%);
       pointer-events: none;
       z-index: 20;
     }
@@ -63,12 +61,13 @@
       background: var(--panel);
       border: 1.5px solid var(--gold);
       border-radius: 25px;
-      padding: 4px 10px;
+      padding: 4px 12px;
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 0.78rem;
       cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
     }
     .res-strip {
       display: flex;
@@ -92,34 +91,32 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 5px 9px;
+      padding: 6px 10px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* ZONE BANNER */
     .zone-badge {
       position: fixed;
       top: 76px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(0,0,0,0.65);
-      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--gold);
       padding: 4px 14px;
       border-radius: 20px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       z-index: 15;
       pointer-events: none;
+      white-space: nowrap;
     }
 
-    /* BOTTOM CONTROLS */
+    /* BOTTOM HUD */
     .hud-bottom {
       position: fixed;
-      bottom: 10px;
-      left: 10px;
-      right: 10px;
+      bottom: 12px; left: 12px; right: 12px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -127,24 +124,24 @@
       z-index: 20;
     }
     .joystick-zone {
-      width: 115px;
-      height: 115px;
+      width: 118px;
+      height: 118px;
       border-radius: 50%;
       background: rgba(255,255,255,0.08);
-      border: 2px solid rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.22);
       position: relative;
       pointer-events: auto;
     }
     .joystick-knob {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: radial-gradient(circle, #4ade80, #16a34a);
+      background: radial-gradient(circle, #4ade80, #15803d);
       border: 2px solid #fff;
       position: absolute;
-      top: 32px;
-      left: 32px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      top: 33px;
+      left: 33px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
     }
 
     .action-cluster {
@@ -162,8 +159,8 @@
       background: var(--panel);
       border: 1.5px solid var(--border);
       color: var(--text);
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       font-size: 1.15rem;
       display: flex;
@@ -171,8 +168,9 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.4);
     }
-    .q-btn span { font-size: 0.55rem; font-weight: 700; }
+    .q-btn span { font-size: 0.56rem; font-weight: 700; }
 
     .big-action-row {
       display: flex;
@@ -180,35 +178,35 @@
       align-items: center;
     }
     .interact-btn {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
+      background: linear-gradient(135deg, #f59e0b, #b45309);
       border: 2px solid #fef3c7;
       color: #fff;
       padding: 12px 16px;
       border-radius: 30px;
       font-weight: 800;
       font-size: 0.85rem;
-      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.5);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.6);
       cursor: pointer;
       display: none;
     }
     .attack-btn {
-      width: 68px;
-      height: 68px;
+      width: 70px;
+      height: 70px;
       border-radius: 50%;
-      background: radial-gradient(circle, #ef4444, #b91c1c);
+      background: radial-gradient(circle, #ef4444, #991b1b);
       border: 3px solid #fecaca;
       color: #fff;
-      font-size: 1.6rem;
-      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.6);
+      font-size: 1.7rem;
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.65);
       cursor: pointer;
     }
     .attack-btn:active { transform: scale(0.92); }
 
-    /* POPUP DRAWER / MODAL */
+    /* MODAL */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.72);
+      background: rgba(0,0,0,0.75);
       z-index: 100;
       display: none;
       align-items: center;
@@ -246,7 +244,7 @@
       background: #16a34a;
       color: #fff;
       border: none;
-      padding: 7px 11px;
+      padding: 8px 11px;
       border-radius: 8px;
       font-weight: 700;
       font-size: 0.78rem;
@@ -260,7 +258,6 @@
     .btn-outline { background: #1e293b; border: 1px solid var(--border); color: var(--text); }
     .btn-block { width: 100%; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .badge { background: #0f172a; border: 1px solid var(--border); padding: 2px 7px; border-radius: 12px; font-size: 0.7rem; }
 
     .toast {
       position: fixed;
@@ -289,7 +286,7 @@
 <div class="hud-top">
   <div class="hud-row">
     <div class="hero-pill" onclick="openDrawer('hero')">
-      <span id="hudHeroIcon" style="font-size:1.2rem;">👺</span>
+      <span style="font-size:1.25rem;">👑</span>
       <div>
         <div style="font-weight:800; color:var(--gold);"><span id="hudRankName">غوبلن منبوذ</span> (Lv.<span id="hudLv">1</span>)</div>
         <div style="font-size:0.65rem; color:var(--muted);">XP: <span id="hudXp">0</span>/<span id="hudXpMax">80</span> • توابع: <span id="hudMinions">0</span></div>
@@ -308,7 +305,7 @@
   </div>
 </div>
 
-<div class="zone-badge" id="zoneBanner">🏰 قرية الغوبلن الرئيسية (امشِ للمباني للتفاعل)</div>
+<div class="zone-badge" id="zoneBanner">🏰 قرية الغوبلن (اقترب من المباني أو اذهب للبوابة الشمالية)</div>
 
 <!-- BOTTOM HUD -->
 <div class="hud-bottom">
@@ -319,7 +316,7 @@
   <div class="action-cluster">
     <button class="interact-btn" id="interactBtn" onclick="triggerInteract()">🔨 تفاعل</button>
     <div class="quick-menu">
-      <button class="q-btn" onclick="openDrawer('hero')">👺<span>البطل</span></button>
+      <button class="q-btn" onclick="openDrawer('hero')">🛡️<span>البطل</span></button>
       <button class="q-btn" onclick="openDrawer('minions')">🪖<span>التوابع</span></button>
       <button class="q-btn" onclick="openDrawer('monsters')">🐉<span>الوحوش</span></button>
       <button class="q-btn" onclick="openDrawer('shop')">🏪<span>المتجر</span></button>
@@ -342,43 +339,43 @@
 </div>
 
 <script>
-// ==================== GAME CONFIG ====================
+// ==================== CONFIG ====================
 const HERO_RANKS = [
-  { id: 1, name: "غوبلن منبوذ", minLv: 1, maxMinions: 0, color: "#4ade80", crown: false, weapon: "غصن شجرة", bonusAtk: 10 },
-  { id: 2, name: "غوبلن كشّاف", minLv: 6, maxMinions: 0, color: "#22c55e", crown: false, weapon: "خنجر صدئ", bonusAtk: 25 },
-  { id: 3, name: "غوبلن لصّ ناهب", minLv: 13, maxMinions: 1, color: "#16a34a", crown: false, weapon: "سيف قصير", bonusAtk: 45 },
-  { id: 4, name: "مقاتل العشيرة", minLv: 21, maxMinions: 2, color: "#15803d", crown: false, weapon: "هراوة مسننة", bonusAtk: 75 },
-  { id: 5, name: "رقيب الغارات", minLv: 31, maxMinions: 4, color: "#0d9488", crown: false, weapon: "فأس يدوي", bonusAtk: 120 },
-  { id: 6, name: "قائد الفصيلة", minLv: 43, maxMinions: 6, color: "#0284c7", crown: false, weapon: "سيف عريض", bonusAtk: 180 },
-  { id: 7, name: "أمير الحرب", minLv: 56, maxMinions: 10, color: "#7c3aed", crown: false, weapon: "فأس مزدوج", bonusAtk: 260 },
-  { id: 8, name: "سيد الجحافل", minLv: 71, maxMinions: 15, color: "#c026d3", crown: false, weapon: "رمح ناري", bonusAtk: 380 },
-  { id: 9, name: "الإمبراطور الأعلى", minLv: 86, maxMinions: 20, color: "#e11d48", crown: true, weapon: "سيف الظلام", bonusAtk: 550 },
-  { id: 10, name: "ملك الغابة والأساطير", minLv: 100, maxMinions: 30, color: "#f59e0b", crown: true, weapon: "ناب الغابة", bonusAtk: 850 }
+  { id: 1, name: "غوبلن منبوذ", minLv: 1, maxMinions: 0, armor: "#78350f", skin: "#4ade80", helm: "none", weapon: "غصن شجرة", bonusAtk: 10 },
+  { id: 2, name: "غوبلن كشّاف", minLv: 6, maxMinions: 0, armor: "#166534", skin: "#22c55e", helm: "hood", weapon: "خنجر صدئ", bonusAtk: 25 },
+  { id: 3, name: "غوبلن لصّ ناهب", minLv: 13, maxMinions: 1, armor: "#3f6212", skin: "#22c55e", helm: "hood", weapon: "سيف قصير", bonusAtk: 45 },
+  { id: 4, name: "مقاتل العشيرة", minLv: 21, maxMinions: 2, armor: "#475569", skin: "#16a34a", helm: "iron", weapon: "هراوة مسننة", bonusAtk: 75 },
+  { id: 5, name: "رقيب الغارات", minLv: 31, maxMinions: 4, armor: "#991b1b", skin: "#16a34a", helm: "iron", weapon: "فأس يدوي", bonusAtk: 120 },
+  { id: 6, name: "قائد الفصيلة", minLv: 43, maxMinions: 6, armor: "#1d4ed8", skin: "#15803d", helm: "knight", weapon: "سيف عريض", bonusAtk: 180 },
+  { id: 7, name: "أمير الحرب", minLv: 56, maxMinions: 10, armor: "#6d28d9", skin: "#15803d", helm: "knight", weapon: "فأس مزدوج", bonusAtk: 260 },
+  { id: 8, name: "سيد الجحافل", minLv: 71, maxMinions: 15, armor: "#1e1b4b", skin: "#14532d", helm: "horned", weapon: "رمح ناري", bonusAtk: 380 },
+  { id: 9, name: "الإمبراطور الأعلى", minLv: 86, maxMinions: 20, armor: "#be123c", skin: "#14532d", helm: "crown", weapon: "سيف الظلام", bonusAtk: 550 },
+  { id: 10, name: "ملك الغابة والأساطير", minLv: 100, maxMinions: 30, armor: "#d97706", skin: "#10b981", helm: "crown", weapon: "ناب الغابة", bonusAtk: 850 }
 ];
 
 const BUILDINGS_MAP = [
-  { id: "townhall", name: "عرش الزعيم", icon: "👑", x: 600, y: 550, color: "#d97706", baseGold: 100, baseWood: 80, baseTime: 15, desc: "قلب المدينة؛ تطويره يرفع سقف تطوير باقي المباني." },
-  { id: "goldmine", name: "منجم الذهب", icon: "⛏️", x: 320, y: 420, color: "#eab308", baseGold: 60, baseWood: 50, baseTime: 10, prod: "gold", rate: 4, desc: "ينتج الذهب تلقائياً." },
-  { id: "lumber", name: "مخيم الحطابين", icon: "🪓", x: 880, y: 420, color: "#ea580c", baseGold: 50, baseWood: 40, baseTime: 10, prod: "wood", rate: 4, desc: "ينتج الخشب تلقائياً." },
-  { id: "farm", name: "مزرعة الفطر واللحوم", icon: "🍖", x: 320, y: 740, color: "#e11d48", baseGold: 70, baseWood: 60, baseTime: 12, prod: "food", rate: 4, desc: "تنتج الطعام لتجنيد التوابع والوحوش." },
-  { id: "barracks", name: "خيام التوابع", icon: "⛺", x: 880, y: 740, color: "#2563eb", baseGold: 120, baseWood: 100, baseTime: 20, desc: "تزيد الحد الأقصى للتوابع (+1 لكل ليفل)." },
-  { id: "blacksmith", name: "معمل الحدادة", icon: "⚒️", x: 430, y: 950, color: "#64748b", baseGold: 150, baseWood: 120, baseTime: 25, desc: "يقوي أسلحة البطل والتوابع (+10% هجوم)." },
-  { id: "monsterlab", name: "مختبر تربية الوحوش", icon: "🧬", x: 770, y: 950, color: "#9333ea", baseGold: 180, baseWood: 150, baseTime: 30, desc: "حاضنة تفقيس البيض وتطوير الوحوش والتنانين." }
+  { id: "townhall", name: "عرش الزعيم", x: 650, y: 600, w: 120, h: 100, baseGold: 100, baseWood: 80, baseTime: 15, desc: "قلعة الزعيم؛ تطويرها يرفع سقف تطوير باقي المباني." },
+  { id: "goldmine", name: "منجم الذهب", x: 320, y: 450, w: 100, h: 85, baseGold: 60, baseWood: 50, baseTime: 10, prod: "gold", rate: 4, desc: "ينتج الذهب تلقائياً." },
+  { id: "lumber", name: "مخيم الحطابين", x: 980, y: 450, w: 100, h: 85, baseGold: 50, baseWood: 40, baseTime: 10, prod: "wood", rate: 4, desc: "ينتج الخشب تلقائياً." },
+  { id: "farm", name: "مزرعة الفطر واللحوم", x: 320, y: 800, w: 105, h: 85, baseGold: 70, baseWood: 60, baseTime: 12, prod: "food", rate: 4, desc: "تنتج الطعام لتجنيد التوابع والوحوش." },
+  { id: "barracks", name: "خيام التوابع", x: 980, y: 800, w: 105, h: 85, baseGold: 120, baseWood: 100, baseTime: 20, desc: "تزيد الحد الأقصى للتوابع (+1 لكل ليفل)." },
+  { id: "blacksmith", name: "معمل الحدادة", x: 450, y: 1040, w: 100, h: 85, baseGold: 150, baseWood: 120, baseTime: 25, desc: "يقوي أسلحة البطل والتوابع (+10% هجوم)." },
+  { id: "monsterlab", name: "مختبر الوحوش", x: 850, y: 1040, w: 105, h: 90, baseGold: 180, baseWood: 150, baseTime: 30, desc: "حاضنة تفقيس البيض وتطوير الوحوش والتنانين." }
 ];
 
 const MINION_TYPES = [
-  { type: "warrior", name: "تابع محارب", icon: "🗡️", costFood: 50, costGold: 40, atk: 12, color: "#38bdf8", reqRank: 3 },
-  { type: "archer", name: "تابع رامي", icon: "🏹", costFood: 80, costGold: 70, atk: 20, color: "#a3e635", reqRank: 5 },
-  { type: "shaman", name: "تابع ساحر", icon: "🔮", costFood: 140, costGold: 130, atk: 32, color: "#c084fc", reqRank: 7 },
-  { type: "looter", name: "تابع سارق", icon: "💰", costFood: 65, costGold: 60, atk: 10, color: "#fbbf24", reqRank: 4 }
+  { type: "warrior", name: "تابع محارب", costFood: 50, costGold: 40, atk: 12, armor: "#2563eb", reqRank: 3 },
+  { type: "archer", name: "تابع رامي", costFood: 80, costGold: 70, atk: 20, armor: "#15803d", reqRank: 5 },
+  { type: "shaman", name: "تابع ساحر", costFood: 140, costGold: 130, atk: 32, armor: "#7e22ce", reqRank: 7 },
+  { type: "looter", name: "تابع سارق", costFood: 65, costGold: 60, atk: 10, armor: "#b45309", reqRank: 4 }
 ];
 
 const MONSTER_SPECIES = [
-  { id: "slime", name: "سلايم الغابة", stages: ["سلايم صغير", "سلايم حمضي", "ملك السلايم"], color: "#4ade80", baseAtk: 15, canAssignMinion: true, reqRank: 1, hatchSec: 15 },
-  { id: "wolf", name: "ذئب الظل", stages: ["جرو ذئب", "ذئب صياد", "ذئب ألفا"], color: "#94a3b8", baseAtk: 30, canAssignMinion: true, reqRank: 3, hatchSec: 35 },
-  { id: "spider", name: "عنكبوت سام", stages: ["عنكبوت صغير", "عنكبوت الكهف", "أرملة الظلام"], color: "#a855f7", baseAtk: 50, canAssignMinion: true, reqRank: 5, hatchSec: 70 },
-  { id: "ogre", name: "غول عملاق", stages: ["غول صغير", "غول حجري", "عملاق الجبال"], color: "#d97706", baseAtk: 85, canAssignMinion: false, reqRank: 7, hatchSec: 140 },
-  { id: "dragon", name: "التنين الأسطوري", stages: ["تنين صغير", "تنين يافع", "تنين الغابة القديم"], color: "#ef4444", baseAtk: 240, canAssignMinion: false, reqRank: 9, hatchSec: 300 }
+  { id: "slime", name: "سلايم الغابة", stages: ["سلايم صغير", "سلايم حمضي", "ملك السلايم"], color: "#4ade80", baseAtk: 15, reqRank: 1, hatchSec: 15 },
+  { id: "wolf", name: "ذئب الظل", stages: ["جرو ذئب", "ذئب صياد", "ذئب ألفا"], color: "#64748b", baseAtk: 30, reqRank: 3, hatchSec: 35 },
+  { id: "spider", name: "عنكبوت سام", stages: ["عنكبوت صغير", "عنكبوت الكهف", "أرملة الظلام"], color: "#9333ea", baseAtk: 50, reqRank: 5, hatchSec: 70 },
+  { id: "ogre", name: "غول عملاق", stages: ["غول صغير", "غول حجري", "عملاق الجبال"], color: "#b45309", baseAtk: 85, reqRank: 7, hatchSec: 140 },
+  { id: "dragon", name: "التنين الأسطوري", stages: ["تنين صغير", "تنين يافع", "تنين الغابة القديم"], color: "#dc2626", baseAtk: 240, reqRank: 9, hatchSec: 300 }
 ];
 
 const SPEEDUPS_CFG = [
@@ -401,7 +398,7 @@ const BOOKS_CFG = [
 // ==================== STATE ====================
 let state = {
   gold: 250, wood: 200, food: 180, gems: 50,
-  hero: { level: 1, xp: 0, weaponLv: 1, petId: null, upgradeEnd: 0 },
+  hero: { level: 1, xp: 0, weaponLv: 1, upgradeEnd: 0 },
   buildings: {
     townhall: { level: 1, end: 0, stored: 0 },
     goldmine: { level: 1, end: 0, stored: 30 },
@@ -418,9 +415,9 @@ let state = {
   stats: { raidsWon: 0, buildingsUpgraded: 0 }
 };
 
-function saveGame() { localStorage.setItem("goblin_2d_save", JSON.stringify(state)); }
+function saveGame() { localStorage.setItem("goblin_2d_v2", JSON.stringify(state)); }
 function loadGame() {
-  const s = localStorage.getItem("goblin_2d_save");
+  const s = localStorage.getItem("goblin_2d_v2");
   if (s) { try { state = Object.assign(state, JSON.parse(s)); } catch(e) {} }
 }
 
@@ -432,35 +429,47 @@ function showToast(msg) {
   t._to = setTimeout(() => t.style.display = "none", 2200);
 }
 
-// ==================== WORLD & ENTITIES ====================
+// ==================== WORLD & ENGINE ====================
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 let W = canvas.width = window.innerWidth;
 let H = canvas.height = window.innerHeight;
 window.addEventListener("resize", () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
 
-let currentZone = "village"; // "village" or "wild"
-const WORLD_SIZE = 1200;
+let currentZone = "village";
+const WORLD_SIZE = 1300;
+let shakeTime = 0;
 
 const player = {
-  x: 600, y: 660, r: 18, speed: 3.3,
-  vx: 0, vy: 0, targetX: null, targetY: null,
+  x: 650, y: 720, speed: 3.5,
+  targetX: null, targetY: null,
+  walkCycle: 0, isMoving: false,
   slashTimer: 0, facing: 1
 };
 
-let nodes = []; // trees & gold rocks in village
-let enemies = []; // enemies in wild zone
+let grassTufts = [];
+let nodes = [];
+let enemies = [];
+let projectiles = [];
+let particles = [];
 let floatingTexts = [];
 let nearbyInteract = null;
 
+function initDecor() {
+  grassTufts = [];
+  for (let i = 0; i < 90; i++) {
+    grassTufts.push({ x: 50 + Math.random() * (WORLD_SIZE - 100), y: 50 + Math.random() * (WORLD_SIZE - 100), s: 0.7 + Math.random() * 0.6 });
+  }
+}
+
 function spawnVillageNodes() {
   nodes = [];
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 16; i++) {
     nodes.push({
-      x: 120 + Math.random() * 960,
-      y: 150 + Math.random() * 900,
+      x: 100 + Math.random() * 1100,
+      y: 160 + Math.random() * 1000,
       type: i % 2 === 0 ? "tree" : "gold",
-      hp: 3, maxHp: 3
+      hp: 3, hitAnim: 0
     });
   }
 }
@@ -468,18 +477,18 @@ function spawnVillageNodes() {
 function spawnWildEnemies() {
   enemies = [];
   const pLv = state.hero.level;
-  const count = 8;
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < 9; i++) {
     const isBoss = i === 0;
-    const maxHp = isBoss ? (120 + pLv * 45) : (40 + pLv * 18);
+    const isTower = i === 1 || i === 2;
+    const maxHp = isBoss ? (140 + pLv * 50) : (isTower ? (90 + pLv * 30) : (45 + pLv * 18));
     enemies.push({
       id: i,
-      x: 200 + Math.random() * 800,
-      y: 180 + Math.random() * 750,
+      x: isTower ? (450 + i * 200) : (200 + Math.random() * 900),
+      y: isTower ? 350 : (200 + Math.random() * 750),
       hp: maxHp, maxHp,
-      atk: isBoss ? (15 + pLv * 4) : (6 + pLv * 2),
-      isBoss,
-      name: isBoss ? "قائد حرس القرية 👑" : "حارس بشري ⚔️",
+      isBoss, isTower,
+      walkCycle: Math.random() * 10,
+      facing: 1,
       hitFlash: 0
     });
   }
@@ -489,24 +498,27 @@ function addFloatText(x, y, text, color = "#fff") {
   floatingTexts.push({ x, y, text, color, life: 45 });
 }
 
-// ==================== INPUT (JOYSTICK + TAP) ====================
+function spawnParticles(x, y, color, count = 8) {
+  for (let i = 0; i < count; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const spd = 1.5 + Math.random() * 3;
+    particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, color, life: 22 });
+  }
+}
+
+// ==================== JOYSTICK & TAP ====================
 const joyZone = document.getElementById("joyZone");
 const joyKnob = document.getElementById("joyKnob");
 let joyActive = false;
 let joyVec = { x: 0, y: 0 };
 
-function handleJoy(clientX, clientY) {
+function handleJoy(cx, cy) {
   const rect = joyZone.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2;
-  const cy = rect.top + rect.height / 2;
-  let dx = clientX - cx;
-  let dy = clientY - cy;
+  let dx = cx - (rect.left + rect.width / 2);
+  let dy = cy - (rect.top + rect.height / 2);
   const dist = Math.hypot(dx, dy);
   const maxR = 38;
-  if (dist > maxR) {
-    dx = (dx / dist) * maxR;
-    dy = (dy / dist) * maxR;
-  }
+  if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
   joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
   joyVec.x = dx / maxR;
   joyVec.y = dy / maxR;
@@ -517,30 +529,24 @@ joyZone.addEventListener("touchstart", e => { e.preventDefault(); joyActive = tr
 joyZone.addEventListener("touchmove", e => { e.preventDefault(); if (joyActive) handleJoy(e.touches[0].clientX, e.touches[0].clientY); });
 joyZone.addEventListener("touchend", () => { joyActive = false; joyVec = { x: 0, y: 0 }; joyKnob.style.transform = "translate(0,0)"; });
 
-// Tap on map to move
 canvas.addEventListener("pointerdown", e => {
   const camX = player.x - W / 2;
   const camY = player.y - H / 2;
-  player.targetX = Math.max(40, Math.min(WORLD_SIZE - 40, e.clientX + camX));
-  player.targetY = Math.max(40, Math.min(WORLD_SIZE - 40, e.clientY + camY));
+  player.targetX = Math.max(50, Math.min(WORLD_SIZE - 50, e.clientX + camX));
+  player.targetY = Math.max(50, Math.min(WORLD_SIZE - 50, e.clientY + camY));
 });
 
-// ==================== COMBAT & INTERACTION ====================
+// ==================== COMBAT & ACTIONS ====================
 function getHeroRank() {
   let r = HERO_RANKS[0];
   for (const x of HERO_RANKS) if (state.hero.level >= x.minLv) r = x;
   return r;
 }
+
 function getHeroAtk() {
   const r = getHeroRank();
   const bs = 1 + (state.buildings.blacksmith.level - 1) * 0.1;
-  let atk = Math.floor((15 + state.hero.level * 6 + r.bonusAtk + state.hero.weaponLv * 12) * bs);
-  state.minions.forEach(m => atk += Math.floor((m.baseAtk + m.level * 5 + m.gearLv * 8) * bs));
-  state.monsters.forEach(mon => {
-    const sp = MONSTER_SPECIES.find(s => s.id === mon.speciesId);
-    atk += Math.floor(sp.baseAtk * (1 + mon.stage * 0.8) + mon.level * 5);
-  });
-  return atk;
+  return Math.floor((15 + state.hero.level * 6 + r.bonusAtk + state.hero.weaponLv * 12) * bs);
 }
 
 function heroAttack() {
@@ -548,53 +554,88 @@ function heroAttack() {
   const atk = getHeroAtk();
 
   if (currentZone === "village") {
-    // Hit trees/gold nodes
     nodes.forEach((n, idx) => {
-      if (Math.hypot(player.x - n.x, player.y - n.y) < 75) {
+      if (Math.hypot(player.x - n.x, player.y - n.y) < 85) {
         n.hp -= 1;
-        addFloatText(n.x, n.y - 20, n.type === "tree" ? "+15 🪵" : "+15 🪙", "#fbbf24");
+        n.hitAnim = 8;
+        shakeTime = 4;
+        spawnParticles(n.x, n.y, n.type === "tree" ? "#4ade80" : "#facc15", 6);
+        addFloatText(n.x, n.y - 30, n.type === "tree" ? "+15 🪵" : "+15 🪙", "#fbbf24");
         if (n.type === "tree") state.wood += 15; else state.gold += 15;
         if (n.hp <= 0) {
           nodes.splice(idx, 1);
           setTimeout(() => {
-            nodes.push({ x: 120 + Math.random() * 960, y: 150 + Math.random() * 900, type: Math.random() > 0.5 ? "tree" : "gold", hp: 3, maxHp: 3 });
+            nodes.push({ x: 100 + Math.random() * 1100, y: 160 + Math.random() * 1000, type: Math.random() > 0.5 ? "tree" : "gold", hp: 3, hitAnim: 0 });
           }, 8000);
         }
         saveGame(); updateHud();
       }
     });
   } else {
-    // Hit enemies in wild
+    // Hero Melee Swing
     enemies.forEach((en, idx) => {
-      if (Math.hypot(player.x - en.x, player.y - en.y) < 95) {
-        en.hp -= atk;
-        en.hitFlash = 8;
-        addFloatText(en.x, en.y - 25, `-${atk}`, "#ef4444");
-        if (en.hp <= 0) {
-          const g = en.isBoss ? 180 : 45;
-          const f = en.isBoss ? 120 : 30;
-          const xp = en.isBoss ? 90 : 25;
-          state.gold += g; state.food += f;
-          addHeroXp(xp);
-          state.stats.raidsWon += 1;
-          addFloatText(en.x, en.y - 45, `+${g}🪙 +${xp}XP`, "#22c55e");
-
-          if (en.isBoss && state.eggs.length < 4 && Math.random() < 0.6) {
-            const pool = ["slime", "wolf", "spider", "ogre", "dragon"];
-            const rIdx = Math.min(pool.length - 1, Math.floor(getHeroRank().id / 2));
-            const spId = pool[Math.floor(Math.random() * (rIdx + 1))];
-            state.eggs.push({ id: Date.now(), speciesId: spId, end: 0, hatching: false });
-            showToast(`🥚 غنمت بيضة ${MONSTER_SPECIES.find(s => s.id === spId).name}!`);
-          }
-          enemies.splice(idx, 1);
-          if (enemies.length === 0) {
-            showToast("🏆 طهّرت المنطقة بالكامل! سيتم استدعاء حرس جدد...");
-            setTimeout(spawnWildEnemies, 3000);
-          }
-          saveGame(); updateHud();
-        }
+      if (Math.hypot(player.x - en.x, player.y - en.y) < 105) {
+        damageEnemy(en, idx, atk);
+        shakeTime = 6;
       }
     });
+
+    // Minions & Monsters also fire/attack nearest enemy!
+    if (enemies.length > 0) {
+      const target = enemies[0];
+      state.minions.forEach((m, i) => {
+        const ang = (i * 0.9) + Date.now() * 0.001;
+        const mx = player.x - Math.cos(ang) * 45;
+        const my = player.y - Math.sin(ang) * 45;
+        const mAtk = Math.floor(m.baseAtk + m.level * 5 + m.gearLv * 8);
+        projectiles.push({
+          x: mx, y: my, tx: target.x, ty: target.y,
+          color: m.type === "shaman" ? "#c084fc" : (m.type === "archer" ? "#fef08a" : "#38bdf8"),
+          type: m.type === "shaman" ? "orb" : "arrow",
+          dmg: mAtk, speed: 9
+        });
+      });
+      state.monsters.forEach((mon, i) => {
+        const sp = MONSTER_SPECIES.find(s => s.id === mon.speciesId);
+        const monAtk = Math.floor(sp.baseAtk * (1 + mon.stage * 0.8) + mon.level * 5);
+        projectiles.push({
+          x: player.x, y: player.y - 20, tx: target.x, ty: target.y,
+          color: mon.speciesId === "dragon" ? "#f97316" : "#4ade80",
+          type: "fire", dmg: monAtk, speed: 8
+        });
+      });
+    }
+  }
+}
+
+function damageEnemy(en, idx, dmg) {
+  en.hp -= dmg;
+  en.hitFlash = 8;
+  spawnParticles(en.x, en.y, "#ef4444", 7);
+  addFloatText(en.x, en.y - 35, `-${dmg}`, "#ef4444");
+  if (en.hp <= 0) {
+    const g = en.isBoss ? 200 : (en.isTower ? 110 : 45);
+    const f = en.isBoss ? 140 : 30;
+    const xp = en.isBoss ? 100 : 28;
+    state.gold += g; state.food += f;
+    addHeroXp(xp);
+    state.stats.raidsWon += 1;
+    addFloatText(en.x, en.y - 55, `+${g}🪙 +${xp}XP`, "#4ade80");
+
+    if (en.isBoss && state.eggs.length < 4 && Math.random() < 0.65) {
+      const pool = ["slime", "wolf", "spider", "ogre", "dragon"];
+      const rIdx = Math.min(pool.length - 1, Math.floor(getHeroRank().id / 2));
+      const spId = pool[Math.floor(Math.random() * (rIdx + 1))];
+      state.eggs.push({ id: Date.now(), speciesId: spId, end: 0, hatching: false });
+      showToast(`🥚 غنمت بيضة ${MONSTER_SPECIES.find(s => s.id === spId).name}!`);
+    }
+    const realIdx = enemies.indexOf(en);
+    if (realIdx > -1) enemies.splice(realIdx, 1);
+    if (enemies.length === 0) {
+      showToast("🏆 انتصرت ودمرّت معسكر العدو بالكامل!");
+      setTimeout(spawnWildEnemies, 3000);
+    }
+    saveGame(); updateHud();
   }
 }
 
@@ -602,254 +643,529 @@ function triggerInteract() {
   if (!nearbyInteract) return;
   if (nearbyInteract.type === "portal_to_wild") {
     currentZone = "wild";
-    player.x = 600; player.y = 1050; player.targetX = null;
+    player.x = 650; player.y = 1140; player.targetX = null;
     spawnWildEnemies();
-    document.getElementById("zoneBanner").textContent = "⚔️ أرض الغارات والقرى (اضرب الأعداء بسيفك!)";
-    showToast("⚔️ دخلت ساحة الغارات والقتال!");
+    document.getElementById("zoneBanner").textContent = "⚔️ ساحة الغارات (اضغط زر السيف ليهجم جيشك!)";
+    showToast("⚔️ دخلت أرض المعركة!");
   } else if (nearbyInteract.type === "portal_to_village") {
     currentZone = "village";
-    player.x = 600; player.y = 200; player.targetX = null;
-    document.getElementById("zoneBanner").textContent = "🏰 قرية الغوبلن الرئيسية (امشِ للمباني للتفاعل)";
+    player.x = 650; player.y = 220; player.targetX = null;
+    document.getElementById("zoneBanner").textContent = "🏰 قرية الغوبلن (اقترب من المباني أو البوابة)";
     showToast("🏰 عدت إلى قريتك!");
   } else if (nearbyInteract.type === "building") {
     openBuildingModal(nearbyInteract.building);
   }
 }
 
-// ==================== GAME LOOP & RENDER ====================
+// ==================== UPDATE LOOP ====================
 function update() {
-  // Movement
   let mx = joyVec.x;
   let my = joyVec.y;
   if (mx === 0 && my === 0 && player.targetX !== null) {
     const dx = player.targetX - player.x;
     const dy = player.targetY - player.y;
     const d = Math.hypot(dx, dy);
-    if (d > 6) {
-      mx = dx / d;
-      my = dy / d;
-    } else {
-      player.targetX = null;
-    }
+    if (d > 6) { mx = dx / d; my = dy / d; }
+    else player.targetX = null;
   }
-  if (mx !== 0 || my !== 0) {
-    player.x = Math.max(40, Math.min(WORLD_SIZE - 40, player.x + mx * player.speed));
-    player.y = Math.max(40, Math.min(WORLD_SIZE - 40, player.y + my * player.speed));
+
+  player.isMoving = (mx !== 0 || my !== 0);
+  if (player.isMoving) {
+    player.x = Math.max(50, Math.min(WORLD_SIZE - 50, player.x + mx * player.speed));
+    player.y = Math.max(50, Math.min(WORLD_SIZE - 50, player.y + my * player.speed));
+    player.walkCycle += 0.22;
     if (mx < -0.1) player.facing = -1;
     if (mx > 0.1) player.facing = 1;
+  } else {
+    player.walkCycle = 0;
   }
 
   if (player.slashTimer > 0) player.slashTimer--;
+  if (shakeTime > 0) shakeTime--;
 
-  // Check nearby interactables
+  // Projectiles
+  projectiles.forEach((p, idx) => {
+    const dx = p.tx - p.x;
+    const dy = p.ty - p.y;
+    const d = Math.hypot(dx, dy);
+    if (d < 14) {
+      if (enemies.length > 0) damageEnemy(enemies[0], 0, p.dmg);
+      projectiles.splice(idx, 1);
+    } else {
+      p.x += (dx / d) * p.speed;
+      p.y += (dy / d) * p.speed;
+    }
+  });
+
+  // Particles & Floating Texts
+  particles.forEach(pt => { pt.x += pt.vx; pt.y += pt.vy; pt.life--; });
+  particles = particles.filter(pt => pt.life > 0);
+  floatingTexts.forEach(ft => { ft.y -= 0.8; ft.life--; });
+  floatingTexts = floatingTexts.filter(ft => ft.life > 0);
+
+  // Check Interactables
   nearbyInteract = null;
   const ibtn = document.getElementById("interactBtn");
   if (currentZone === "village") {
-    // Top Portal to Wild
-    if (Math.hypot(player.x - 600, player.y - 110) < 75) {
+    if (Math.hypot(player.x - 650, player.y - 110) < 85) {
       nearbyInteract = { type: "portal_to_wild" };
       ibtn.textContent = "⚔️ خروج للغارة";
       ibtn.style.display = "block";
     } else {
       for (const b of BUILDINGS_MAP) {
-        if (Math.hypot(player.x - b.x, player.y - b.y) < 75) {
+        if (Math.hypot(player.x - b.x, player.y - b.y) < 85) {
           nearbyInteract = { type: "building", building: b };
-          ibtn.textContent = `${b.icon} ${b.name}`;
+          ibtn.textContent = `🔨 ${b.name}`;
           ibtn.style.display = "block";
           break;
         }
       }
     }
   } else {
-    // Bottom Portal back to Village
-    if (Math.hypot(player.x - 600, player.y - 1110) < 80) {
+    if (Math.hypot(player.x - 650, player.y - 1200) < 85) {
       nearbyInteract = { type: "portal_to_village" };
       ibtn.textContent = "🏰 عودة للقرية";
       ibtn.style.display = "block";
     }
-    // Enemies move slightly towards player if close
     enemies.forEach(en => {
       if (en.hitFlash > 0) en.hitFlash--;
-      const d = Math.hypot(player.x - en.x, player.y - en.y);
-      if (d < 260 && d > 45) {
-        en.x += ((player.x - en.x) / d) * 1.1;
-        en.y += ((player.y - en.y) / d) * 1.1;
+      if (!en.isTower) {
+        const d = Math.hypot(player.x - en.x, player.y - en.y);
+        if (d < 280 && d > 50) {
+          en.x += ((player.x - en.x) / d) * 1.15;
+          en.y += ((player.y - en.y) / d) * 1.15;
+          en.walkCycle += 0.15;
+          en.facing = player.x < en.x ? -1 : 1;
+        }
       }
     });
   }
   if (!nearbyInteract) ibtn.style.display = "none";
+}
 
-  // Floating texts
-  floatingTexts.forEach(ft => { ft.y -= 0.8; ft.life--; });
-  floatingTexts = floatingTexts.filter(ft => ft.life > 0);
+// ==================== CUSTOM REALISTIC 2.5D RENDERING ====================
+function drawHumanoid(x, y, opts) {
+  // opts: { scale, skin, armor, helm, facing, walkCycle, slash, weaponType, nameTag }
+  const s = opts.scale || 1;
+  const bob = Math.abs(Math.sin(opts.walkCycle || 0)) * 3 * s;
+  const legSwing = Math.sin(opts.walkCycle || 0) * 6 * s;
+
+  ctx.save();
+  ctx.translate(x, y);
+
+  // Ground Shadow
+  ctx.fillStyle = "rgba(0,0,0,0.35)";
+  ctx.beginPath();
+  ctx.ellipse(0, 16 * s, 14 * s, 6 * s, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.save();
+  ctx.scale(opts.facing || 1, 1);
+
+  // Legs (animated walking)
+  ctx.fillStyle = "#1e293b";
+  ctx.fillRect(-7 * s + legSwing, 6 * s, 5 * s, 10 * s);
+  ctx.fillRect(2 * s - legSwing, 6 * s, 5 * s, 10 * s);
+
+  // Boots
+  ctx.fillStyle = "#451a03";
+  ctx.fillRect(-8 * s + legSwing, 13 * s, 7 * s, 4 * s);
+  ctx.fillRect(1 * s - legSwing, 13 * s, 7 * s, 4 * s);
+
+  // Torso / Armor
+  ctx.fillStyle = opts.armor || "#78350f";
+  ctx.beginPath();
+  ctx.roundRect(-10 * s, (-10 * s) - bob, 20 * s, 18 * s, 5 * s);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.25)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Belt
+  ctx.fillStyle = "#f59e0b";
+  ctx.fillRect(-10 * s, (2 * s) - bob, 20 * s, 3 * s);
+
+  // Back Arm
+  ctx.fillStyle = opts.skin || "#4ade80";
+  ctx.beginPath();
+  ctx.arc(-11 * s, (-3 * s) - bob - legSwing * 0.4, 4 * s, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Head
+  ctx.fillStyle = opts.skin || "#4ade80";
+  ctx.beginPath();
+  ctx.arc(0, (-19 * s) - bob, 10 * s, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Goblin Pointy Ears
+  ctx.beginPath();
+  ctx.moveTo(-9 * s, (-20 * s) - bob);
+  ctx.lineTo(-18 * s, (-24 * s) - bob);
+  ctx.lineTo(-9 * s, (-15 * s) - bob);
+  ctx.fill();
+
+  // Fierce Eyes
+  ctx.fillStyle = "#fef08a";
+  ctx.beginPath();
+  ctx.arc(4 * s, (-20 * s) - bob, 2.3 * s, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#000";
+  ctx.fillRect(4.5 * s, (-21 * s) - bob, 1.5 * s, 2 * s);
+
+  // Helmet / Crown based on Rank
+  if (opts.helm === "hood") {
+    ctx.fillStyle = "#14532d";
+    ctx.beginPath();
+    ctx.arc(-1 * s, (-21 * s) - bob, 10.5 * s, Math.PI, 0);
+    ctx.fill();
+  } else if (opts.helm === "iron" || opts.helm === "knight" || opts.helm === "horned") {
+    ctx.fillStyle = "#94a3b8";
+    ctx.beginPath();
+    ctx.arc(0, (-22 * s) - bob, 10.5 * s, Math.PI, 0);
+    ctx.fill();
+    if (opts.helm === "horned") {
+      ctx.fillStyle = "#fef3c7";
+      ctx.beginPath(); ctx.moveTo(-6*s, -28*s-bob); ctx.lineTo(-12*s, -38*s-bob); ctx.lineTo(-2*s, -29*s-bob); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(6*s, -28*s-bob); ctx.lineTo(12*s, -38*s-bob); ctx.lineTo(2*s, -29*s-bob); ctx.fill();
+    }
+  } else if (opts.helm === "crown") {
+    ctx.fillStyle = "#fbbf24";
+    ctx.beginPath();
+    ctx.moveTo(-8 * s, (-27 * s) - bob);
+    ctx.lineTo(-8 * s, (-35 * s) - bob);
+    ctx.lineTo(-3 * s, (-30 * s) - bob);
+    ctx.lineTo(0, (-37 * s) - bob);
+    ctx.lineTo(3 * s, (-30 * s) - bob);
+    ctx.lineTo(8 * s, (-35 * s) - bob);
+    ctx.lineTo(8 * s, (-27 * s) - bob);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Front Arm + Weapon
+  ctx.save();
+  ctx.translate(8 * s, (-4 * s) - bob);
+  const swingAngle = opts.slash > 0 ? (1.2 - opts.slash * 0.15) : (-0.3 + legSwing * 0.05);
+  ctx.rotate(swingAngle);
+
+  // Weapon Blade
+  ctx.fillStyle = "#e2e8f0";
+  ctx.fillRect(2 * s, -22 * s, 4 * s, 22 * s);
+  // Hilt
+  ctx.fillStyle = "#f59e0b";
+  ctx.fillRect(-1 * s, -4 * s, 10 * s, 3 * s);
+  // Hand
+  ctx.fillStyle = opts.skin || "#4ade80";
+  ctx.beginPath(); ctx.arc(3 * s, 0, 4 * s, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  ctx.restore(); // unflip
+
+  // Slash Arc Effect
+  if (opts.slash > 0) {
+    ctx.strokeStyle = "rgba(254, 240, 138, 0.85)";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(0, -5 * s, 42 * s, opts.facing === 1 ? -0.9 : Math.PI - 0.9, opts.facing === 1 ? 0.9 : Math.PI + 0.9);
+    ctx.stroke();
+  }
+
+  if (opts.nameTag) {
+    ctx.fillStyle = "rgba(0,0,0,0.65)";
+    ctx.fillRect(-36, -46 * s, 72, 14);
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 9px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(opts.nameTag, 0, -36 * s);
+  }
+
+  ctx.restore();
+}
+
+function drawMonsterEntity(x, y, mon) {
+  const sp = MONSTER_SPECIES.find(s => s.id === mon.speciesId);
+  const sc = 0.85 + mon.stage * 0.35;
+  const bounce = Math.abs(Math.sin(Date.now() * 0.006)) * 4;
+
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = "rgba(0,0,0,0.35)";
+  ctx.beginPath(); ctx.ellipse(0, 12 * sc, 15 * sc, 6 * sc, 0, 0, Math.PI * 2); ctx.fill();
+
+  if (mon.speciesId === "dragon") {
+    // Dragon Wings
+    const flap = Math.sin(Date.now() * 0.015) * 10 * sc;
+    ctx.fillStyle = "#991b1b";
+    ctx.beginPath();
+    ctx.moveTo(0, -8 * sc - bounce);
+    ctx.lineTo(-26 * sc, -24 * sc + flap);
+    ctx.lineTo(-14 * sc, 2 * sc);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(0, -8 * sc - bounce);
+    ctx.lineTo(26 * sc, -24 * sc + flap);
+    ctx.lineTo(14 * sc, 2 * sc);
+    ctx.closePath(); ctx.fill();
+
+    // Dragon Body & Head
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath(); ctx.ellipse(0, -4 * sc - bounce, 12 * sc, 16 * sc, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -20 * sc - bounce, 9 * sc, 0, Math.PI * 2); ctx.fill();
+    // Eyes
+    ctx.fillStyle = "#fde047";
+    ctx.fillRect(-4 * sc, -22 * sc - bounce, 3 * sc, 3 * sc);
+    ctx.fillRect(2 * sc, -22 * sc - bounce, 3 * sc, 3 * sc);
+  } else if (mon.speciesId === "wolf") {
+    ctx.fillStyle = "#475569";
+    ctx.beginPath(); ctx.ellipse(0, -2 * sc - bounce, 16 * sc, 10 * sc, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(10 * sc, -10 * sc - bounce, 8 * sc, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ef4444";
+    ctx.fillRect(12 * sc, -12 * sc - bounce, 3 * sc, 2 * sc);
+  } else {
+    // Slime / Ogre / Spider body
+    ctx.fillStyle = sp.color;
+    ctx.beginPath();
+    ctx.arc(0, -2 * sc - bounce, 14 * sc, Math.PI, 0);
+    ctx.lineTo(14 * sc, 8 * sc);
+    ctx.lineTo(-14 * sc, 8 * sc);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.arc(-4 * sc, -4 * sc - bounce, 3 * sc, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(4 * sc, -4 * sc - bounce, 3 * sc, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawRealisticBuilding(b) {
+  const st = state.buildings[b.id];
+  const isUp = st.end > Date.now();
+  const x = b.x, y = b.y, w = b.w, h = b.h;
+
+  ctx.save();
+  // Ground Stone Foundation
+  ctx.fillStyle = "rgba(0,0,0,0.4)";
+  ctx.beginPath();
+  ctx.roundRect(x - w / 2 - 4, y - h / 2 + 8, w + 8, h, 14);
+  ctx.fill();
+
+  // Main Building Wall (2.5D)
+  ctx.fillStyle = b.id === "townhall" ? "#78350f" : (b.id === "monsterlab" ? "#581c87" : "#334155");
+  ctx.beginPath();
+  ctx.roundRect(x - w / 2, y - h / 2, w, h, 12);
+  ctx.fill();
+  ctx.strokeStyle = isUp ? "#fbbf24" : "#94a3b8";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // Roof / Top Detail
+  ctx.fillStyle = b.id === "townhall" ? "#b91c1c" : (b.id === "goldmine" ? "#ca8a04" : (b.id === "farm" ? "#be123c" : (b.id === "barracks" ? "#1d4ed8" : "#475569")));
+  ctx.beginPath();
+  ctx.moveTo(x - w / 2 - 6, y - h / 2 + 12);
+  ctx.lineTo(x, y - h / 2 - 22);
+  ctx.lineTo(x + w / 2 + 6, y - h / 2 + 12);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Wooden Door
+  ctx.fillStyle = "#451a03";
+  ctx.beginPath();
+  ctx.roundRect(x - 14, y + h / 2 - 32, 28, 32, [12, 12, 0, 0]);
+  ctx.fill();
+
+  // Gold Banner / Sign
+  ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+  ctx.beginPath();
+  ctx.roundRect(x - 54, y + h / 2 + 6, 108, 22, 8);
+  ctx.fill();
+  ctx.strokeStyle = "#f59e0b";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  ctx.fillStyle = "#fff";
+  ctx.font = "bold 11px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(`${b.name} Lv.${st.level}`, x, y + h / 2 + 21);
+
+  if (isUp) {
+    ctx.fillStyle = "#fbbf24";
+    ctx.font = "bold 12px sans-serif";
+    ctx.fillText("🔨 قيد التطوير...", x, y - h / 2 - 28);
+  } else if (b.prod && st.stored >= 15) {
+    ctx.fillStyle = "#22c55e";
+    ctx.beginPath(); ctx.roundRect(x - 32, y - h / 2 - 44, 64, 20, 10); ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 11px sans-serif";
+    ctx.fillText(`+${Math.floor(st.stored)} 💰`, x, y - h / 2 - 30);
+  }
+  ctx.restore();
+}
+
+function drawTreeOrRock(n) {
+  const shake = n.hitAnim > 0 ? Math.sin(n.hitAnim * 2) * 4 : 0;
+  if (n.hitAnim > 0) n.hitAnim--;
+
+  ctx.save();
+  ctx.translate(n.x + shake, n.y);
+  ctx.fillStyle = "rgba(0,0,0,0.3)";
+  ctx.beginPath(); ctx.ellipse(0, 16, 18, 7, 0, 0, Math.PI * 2); ctx.fill();
+
+  if (n.type === "tree") {
+    // Trunk
+    ctx.fillStyle = "#78350f";
+    ctx.fillRect(-5, 0, 10, 16);
+    // Layered Pine Leaves
+    ctx.fillStyle = "#15803d";
+    ctx.beginPath(); ctx.moveTo(-22, 4); ctx.lineTo(0, -24); ctx.lineTo(22, 4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#22c55e";
+    ctx.beginPath(); ctx.moveTo(-17, -10); ctx.lineTo(0, -36); ctx.lineTo(17, -10); ctx.closePath(); ctx.fill();
+  } else {
+    // Gold Ore Rock
+    ctx.fillStyle = "#475569";
+    ctx.beginPath(); ctx.arc(0, 4, 18, Math.PI, 0); ctx.lineTo(20, 14); ctx.lineTo(-20, 14); ctx.closePath(); ctx.fill();
+    // Gold Veins
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath(); ctx.arc(-6, 4, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(7, 6, 5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
 }
 
 function draw() {
   ctx.clearRect(0, 0, W, H);
-  const camX = player.x - W / 2;
-  const camY = player.y - H / 2;
+  const sx = shakeTime > 0 ? (Math.random() - 0.5) * 8 : 0;
+  const sy = shakeTime > 0 ? (Math.random() - 0.5) * 8 : 0;
+  const camX = player.x - W / 2 + sx;
+  const camY = player.y - H / 2 + sy;
 
   ctx.save();
   ctx.translate(-camX, -camY);
 
-  // Ground background
-  ctx.fillStyle = currentZone === "village" ? "#1b3b2b" : "#3b231b";
+  // Rich Terrain
+  ctx.fillStyle = currentZone === "village" ? "#1e3f28" : "#3a251c";
   ctx.fillRect(0, 0, WORLD_SIZE, WORLD_SIZE);
 
-  // Grid tiles for depth
-  ctx.strokeStyle = "rgba(255,255,255,0.04)";
-  ctx.lineWidth = 1;
-  for (let gx = 0; gx <= WORLD_SIZE; gx += 60) {
-    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, WORLD_SIZE); ctx.stroke();
-  }
-  for (let gy = 0; gy <= WORLD_SIZE; gy += 60) {
-    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(WORLD_SIZE, gy); ctx.stroke();
-  }
+  // Grass tufts
+  ctx.fillStyle = currentZone === "village" ? "#265234" : "#4a3025";
+  grassTufts.forEach(g => {
+    ctx.fillRect(g.x, g.y, 6 * g.s, 3 * g.s);
+    ctx.fillRect(g.x + 2, g.y - 3, 2 * g.s, 6 * g.s);
+  });
 
-  // World Border Wall
-  ctx.strokeStyle = "#f59e0b";
-  ctx.lineWidth = 8;
-  ctx.strokeRect(20, 20, WORLD_SIZE - 40, WORLD_SIZE - 40);
+  // Wooden Palisade Wall around Map
+  ctx.strokeStyle = "#78350f";
+  ctx.lineWidth = 14;
+  ctx.strokeRect(25, 25, WORLD_SIZE - 50, WORLD_SIZE - 50);
 
   if (currentZone === "village") {
-    // Roads connecting buildings
-    ctx.strokeStyle = "#5c4938";
-    ctx.lineWidth = 26;
+    // Stone Cobble Paths
+    ctx.strokeStyle = "#57534e";
+    ctx.lineWidth = 34;
     ctx.lineCap = "round";
     BUILDINGS_MAP.forEach(b => {
-      ctx.beginPath(); ctx.moveTo(600, 550); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(650, 600); ctx.lineTo(b.x, b.y); ctx.stroke();
     });
-    ctx.beginPath(); ctx.moveTo(600, 550); ctx.lineTo(600, 110); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(650, 600); ctx.lineTo(650, 110); ctx.stroke();
 
-    // Portal Gate at Top
-    drawPortal(600, 110, "⚔️ بوابة الغارات", "#ef4444");
+    // Raid Gate Portal
+    drawPortal(650, 110, "⚔️ بوابة الغارات والمعارك", "#dc2626");
 
-    // Resource Nodes (Trees & Gold)
-    nodes.forEach(n => {
-      ctx.fillStyle = n.type === "tree" ? "#15803d" : "#eab308";
-      ctx.beginPath(); ctx.arc(n.x, n.y, 20, 0, Math.PI * 2); ctx.fill();
-      ctx.font = "22px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(n.type === "tree" ? "🌲" : "🪨", n.x, n.y + 8);
-    });
+    // Trees & Gold Rocks
+    nodes.forEach(drawTreeOrRock);
 
-    // Buildings on Map
-    const now = Date.now();
-    BUILDINGS_MAP.forEach(b => {
-      const st = state.buildings[b.id];
-      const isUpgrading = st.end > now;
-      // Base platform
-      ctx.fillStyle = isUpgrading ? "#f59e0b" : b.color;
-      ctx.beginPath();
-      ctx.roundRect(b.x - 42, b.y - 42, 84, 84, 16);
-      ctx.fill();
-      ctx.strokeStyle = "#fff";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      // Icon
-      ctx.font = "34px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(b.icon, b.x, b.y + 10);
-
-      // Name & Level Tag
-      ctx.fillStyle = "rgba(0,0,0,0.78)";
-      ctx.fillRect(b.x - 48, b.y + 45, 96, 20);
-      ctx.fillStyle = "#fff";
-      ctx.font = "bold 11px sans-serif";
-      ctx.fillText(`${b.name} Lv.${st.level}`, b.x, b.y + 59);
-
-      if (isUpgrading) {
-        ctx.fillStyle = "#fbbf24";
-        ctx.fillText("🔨 جاري التطوير...", b.x, b.y - 48);
-      } else if (b.prod && st.stored >= 15) {
-        ctx.fillStyle = "#4ade80";
-        ctx.fillText(`💰 +${Math.floor(st.stored)}`, b.x, b.y - 48);
-      }
-    });
+    // Realistic Buildings
+    BUILDINGS_MAP.forEach(drawRealisticBuilding);
   } else {
-    // Wild Zone Return Portal
-    drawPortal(600, 1110, "🏰 بوابة العودة للقرية", "#22c55e");
+    drawPortal(650, 1200, "🏰 العودة إلى القرية", "#16a34a");
 
-    // Draw Enemies
+    // Draw Enemies (Towers & Human Soldiers)
     enemies.forEach(en => {
-      const r = en.isBoss ? 28 : 18;
-      ctx.fillStyle = en.hitFlash > 0 ? "#fff" : (en.isBoss ? "#991b1b" : "#dc2626");
-      ctx.beginPath(); ctx.arc(en.x, en.y, r, 0, Math.PI * 2); ctx.fill();
-      ctx.font = en.isBoss ? "30px sans-serif" : "20px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(en.isBoss ? "👹" : "💂", en.x, en.y + 8);
-
-      // HP Bar
+      if (en.isTower) {
+        ctx.fillStyle = en.hitFlash > 0 ? "#fff" : "#475569";
+        ctx.fillRect(en.x - 24, en.y - 45, 48, 60);
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath(); ctx.moveTo(en.x - 28, en.y - 45); ctx.lineTo(en.x, en.y - 72); ctx.lineTo(en.x + 28, en.y - 45); ctx.closePath(); ctx.fill();
+      } else {
+        drawHumanoid(en.x, en.y, {
+          scale: en.isBoss ? 1.45 : 1.0,
+          skin: en.hitFlash > 0 ? "#fff" : "#fed7aa",
+          armor: en.isBoss ? "#991b1b" : "#3b82f6",
+          helm: en.isBoss ? "crown" : "iron",
+          facing: en.facing,
+          walkCycle: en.walkCycle,
+          slash: 0
+        });
+      }
+      // Enemy HP Bar
+      const barY = en.isTower ? en.y - 80 : en.y - 48;
       ctx.fillStyle = "#000";
-      ctx.fillRect(en.x - 24, en.y - r - 12, 48, 6);
+      ctx.fillRect(en.x - 26, barY, 52, 6);
       ctx.fillStyle = "#ef4444";
-      ctx.fillRect(en.x - 24, en.y - r - 12, 48 * Math.max(0, en.hp / en.maxHp), 6);
+      ctx.fillRect(en.x - 26, barY, 52 * Math.max(0, en.hp / en.maxHp), 6);
     });
   }
 
-  // Tap target marker
+  // Move Target Ring
   if (player.targetX !== null) {
-    ctx.strokeStyle = "rgba(74, 222, 128, 0.7)";
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(player.targetX, player.targetY, 12, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "rgba(74, 222, 128, 0.8)";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(player.targetX, player.targetY, 14, 0, Math.PI * 2); ctx.stroke();
   }
 
-  // Draw Minions following Player
+  // Minions (Full Humanoid Bodies!)
   state.minions.forEach((m, i) => {
-    const angle = (i * 0.9) + Date.now() * 0.001;
-    const dist = 42 + Math.floor(i / 5) * 26;
+    const angle = (i * 0.9) + Date.now() * 0.0012;
+    const dist = 48 + Math.floor(i / 5) * 28;
     const mx = player.x - Math.cos(angle) * dist;
     const my = player.y - Math.sin(angle) * dist;
-    ctx.fillStyle = "#0284c7";
-    ctx.beginPath(); ctx.arc(mx, my, 12, 0, Math.PI * 2); ctx.fill();
-    ctx.font = "14px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(m.icon, mx, my + 5);
+    const mCfg = MINION_TYPES.find(t => t.type === m.type);
+    drawHumanoid(mx, my, {
+      scale: 0.78,
+      skin: "#4ade80",
+      armor: mCfg ? mCfg.armor : "#2563eb",
+      helm: "hood",
+      facing: player.facing,
+      walkCycle: player.walkCycle + i,
+      slash: player.slashTimer > 0 ? 6 : 0
+    });
   });
 
-  // Draw Tamed Monsters following Player
+  // Tamed Monsters (Full Bodies!)
   state.monsters.forEach((mon, i) => {
-    const sp = MONSTER_SPECIES.find(s => s.id === mon.speciesId);
     const angle = -(i * 1.1) - Date.now() * 0.0012;
-    const dist = 52 + i * 18;
+    const dist = 58 + i * 20;
     const mx = player.x + Math.cos(angle) * dist;
     const my = player.y + Math.sin(angle) * dist;
-    const rad = 12 + mon.stage * 5;
-    ctx.fillStyle = sp.color;
-    ctx.beginPath(); ctx.arc(mx, my, rad, 0, Math.PI * 2); ctx.fill();
-    ctx.font = (14 + mon.stage * 5) + "px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(mon.speciesId === "dragon" ? "🐉" : (mon.speciesId === "wolf" ? "🐺" : "🟢"), mx, my + 6);
+    drawMonsterEntity(mx, my, mon);
   });
 
-  // Draw Hero Goblin
+  // Hero Goblin (Full Detailed Body!)
   const rank = getHeroRank();
-  ctx.fillStyle = rank.color;
-  ctx.beginPath();
-  ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = "#fff";
-  ctx.lineWidth = 2.5;
-  ctx.stroke();
+  drawHumanoid(player.x, player.y, {
+    scale: 1.15,
+    skin: rank.skin,
+    armor: rank.armor,
+    helm: rank.helm,
+    facing: player.facing,
+    walkCycle: player.walkCycle,
+    slash: player.slashTimer,
+    nameTag: rank.name
+  });
 
-  // Goblin Face & Crown
-  ctx.font = "24px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("👺", player.x, player.y + 8);
-  if (rank.crown) {
-    ctx.font = "16px sans-serif";
-    ctx.fillText("👑", player.x, player.y - 18);
-  }
-
-  // Slash Effect
-  if (player.slashTimer > 0) {
-    ctx.strokeStyle = "rgba(254, 240, 138, 0.85)";
-    ctx.lineWidth = 6;
+  // Projectiles
+  projectiles.forEach(p => {
+    ctx.fillStyle = p.color;
     ctx.beginPath();
-    ctx.arc(player.x, player.y, 48, -0.8, 0.8);
-    ctx.stroke();
-  }
+    ctx.arc(p.x, p.y, p.type === "arrow" ? 4 : 7, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Particles
+  particles.forEach(pt => {
+    ctx.fillStyle = pt.color;
+    ctx.fillRect(pt.x, pt.y, 4, 4);
+  });
 
   // Floating Texts
   floatingTexts.forEach(ft => {
@@ -863,13 +1179,19 @@ function draw() {
 }
 
 function drawPortal(x, y, label, color) {
+  ctx.save();
+  ctx.fillStyle = "#334155";
+  ctx.fillRect(x - 45, y - 35, 16, 55);
+  ctx.fillRect(x + 29, y - 35, 16, 55);
   ctx.fillStyle = color;
-  ctx.beginPath(); ctx.arc(x, y, 42, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.stroke();
+  ctx.globalAlpha = 0.75 + Math.sin(Date.now() * 0.006) * 0.2;
+  ctx.fillRect(x - 29, y - 30, 58, 48);
+  ctx.globalAlpha = 1;
   ctx.fillStyle = "#fff";
   ctx.font = "bold 12px sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText(label, x, y + 58);
+  ctx.fillText(label, x, y + 36);
+  ctx.restore();
 }
 
 function loop() {
@@ -878,7 +1200,7 @@ function loop() {
   requestAnimationFrame(loop);
 }
 
-// ==================== TIMERS & IDLE PRODUCTION ====================
+// ==================== TIMERS & IDLE ====================
 setInterval(() => {
   const now = Date.now();
   BUILDINGS_MAP.forEach(cfg => {
@@ -907,7 +1229,7 @@ setInterval(() => {
       const sp = MONSTER_SPECIES.find(s => s.id === egg.speciesId);
       state.monsters.push({ id: Date.now() + Math.random(), speciesId: egg.speciesId, level: 1, stage: 0 });
       state.eggs = state.eggs.filter(e => e.id !== egg.id);
-      showToast(`🐣 فقست بيضة ${sp.name} وانضم لجيشك!`);
+      showToast(`🐣 فقست بيضة ${sp.name} وظهر بجانبك!`);
     }
   });
   updateHud();
@@ -957,7 +1279,7 @@ function openDrawer(type) {
 
   if (type === "hero") {
     const r = getHeroRank();
-    title.textContent = `👺 ${r.name} (Lv.${state.hero.level})`;
+    title.textContent = `🛡️ ${r.name} (Lv.${state.hero.level})`;
     const trainCost = state.hero.level * 45;
     const wpnCost = state.hero.weaponLv * 60;
     const now = Date.now();
@@ -973,11 +1295,9 @@ function openDrawer(type) {
         </div>`;
     }
     body.innerHTML = `
-      <div class="card">
-        <div>⚔️ قوة الجيش الكلية: <strong>${getHeroAtk()}</strong> | السلاح: <strong>${r.weapon}</strong></div>
-      </div>
+      <div class="card">⚔️ هجوم البطل: <strong>${getHeroAtk()}</strong> | السلاح: <strong>${r.weapon}</strong></div>
       ${timerHtml}
-      <strong style="font-size:0.82rem;">📜 شجرة الرتب العشرة:</strong>
+      <strong style="font-size:0.82rem;">📜 شجرة الرتب العشرة (يتغير درعك وتاجك معها):</strong>
       ${HERO_RANKS.map(rk => `<div class="card" style="padding:6px 10px; opacity:${state.hero.level >= rk.minLv ? 1 : 0.45}; display:flex; justify-content:space-between;"><span>${rk.id}. ${rk.name} (Lv.${rk.minLv})</span><span>${state.hero.level >= rk.minLv ? '✔' : '🔒'}</span></div>`).join("")}
     `;
   } else if (type === "minions") {
@@ -985,12 +1305,12 @@ function openDrawer(type) {
     title.textContent = `🪖 جيش التوابع (${state.minions.length}/${maxM})`;
     body.innerHTML = `
       <div class="grid-2" style="margin-bottom:10px;">
-        ${MINION_TYPES.map(mt => `<button class="btn btn-outline" ${getHeroRank().id < mt.reqRank ? 'disabled' : ''} onclick="recruitM('${mt.type}')">${mt.icon} ${mt.name}<br><small>${mt.costFood}🍖 ${mt.costGold}🪙</small></button>`).join("")}
+        ${MINION_TYPES.map(mt => `<button class="btn btn-outline" ${getHeroRank().id < mt.reqRank ? 'disabled' : ''} onclick="recruitM('${mt.type}')">${mt.name}<br><small>${mt.costFood}🍖 ${mt.costGold}🪙</small></button>`).join("")}
       </div>
-      ${state.minions.length === 0 ? '<p style="color:var(--muted); font-size:0.8rem;">اوصل لرتبة 3 (Lv.13) لتجنيد أول تابع يمشي خلفك!</p>' :
+      ${state.minions.length === 0 ? '<p style="color:var(--muted); font-size:0.8rem;">اوصل لرتبة 3 (Lv.13) لتجنيد أول تابع يمشي ويقاتل معك!</p>' :
         state.minions.map((m, i) => `
           <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
-            <span>${m.icon} ${m.name} #${i+1} (Lv.${m.level})</span>
+            <span>🪖 ${m.name} #${i+1} (Lv.${m.level})</span>
             <button class="btn" onclick="upMinion(${m.id})">⬆️ (${m.level * 35}🍖)</button>
           </div>`).join("")}
     `;
@@ -1049,7 +1369,7 @@ function openDrawer(type) {
     title.textContent = "⚙️ الإعدادات";
     body.innerHTML = `
       <button class="btn btn-gold btn-block" style="margin-bottom:8px;" onclick="state.gems+=15; saveGame(); updateHud(); showToast('+15 جوهرة مجانية!')">📺 إعلان مجاني (+15 💎)</button>
-      <button class="btn btn-danger btn-block" onclick="if(confirm('مسح التقدم؟')){localStorage.removeItem('goblin_2d_save');location.reload();}">🗑️ إعادة ضبط اللعبة</button>
+      <button class="btn btn-danger btn-block" onclick="if(confirm('مسح التقدم؟')){localStorage.removeItem('goblin_2d_v2');location.reload();}">🗑️ إعادة ضبط اللعبة</button>
       <div style="text-align:center; font-size:0.72rem; color:var(--muted); margin-top:12px;">صنع من قبل إبراهيم إسماعيل • #made_by_Ibrahim_Ismail</div>
     `;
   }
@@ -1066,7 +1386,7 @@ function openBuildingModal(bCfg) {
   const wCost = Math.floor(bCfg.baseWood * Math.pow(1.45, st.level - 1));
   const now = Date.now();
 
-  title.textContent = `${bCfg.icon} ${bCfg.name} (Lv.${st.level})`;
+  title.textContent = `🏰 ${bCfg.name} (Lv.${st.level})`;
   let actionHtml = "";
   if (st.end > now) {
     const rem = Math.ceil((st.end - now) / 1000);
@@ -1157,7 +1477,7 @@ function recruitM(type) {
   const cfg = MINION_TYPES.find(t => t.type === type);
   if (state.food < cfg.costFood || state.gold < cfg.costGold) return showToast("❌ موارد غير كافية!");
   state.food -= cfg.costFood; state.gold -= cfg.costGold;
-  state.minions.push({ id: Date.now() + Math.random(), type: cfg.type, name: cfg.name, icon: cfg.icon, baseAtk: cfg.atk, level: 1, gearLv: 1 });
+  state.minions.push({ id: Date.now() + Math.random(), type: cfg.type, name: cfg.name, baseAtk: cfg.atk, level: 1, gearLv: 1 });
   openDrawer("minions"); saveGame(); updateHud();
 }
 function upMinion(id) {
@@ -1198,6 +1518,7 @@ function closeDrawer() { document.getElementById("drawerBg").classList.remove("o
 
 // Init
 loadGame();
+initDecor();
 spawnVillageNodes();
 updateHud();
 loop();
