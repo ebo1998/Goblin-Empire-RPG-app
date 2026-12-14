@@ -7,21 +7,20 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --panel: rgba(13, 19, 30, 0.94);
-      --card: #182334;
-      --border: rgba(255, 255, 255, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --gold: #fbbf24;
-      --gem: #10b981;
-      --danger: #ef4444;
-      --epic: #a855f7;
+      --coc-dark: #1e1510;
+      --coc-panel: rgba(30, 21, 16, 0.95);
+      --coc-gold: #f59e0b;
+      --coc-accent: #e11d48;
+      --coc-green: #16a34a;
+      --coc-blue: #2563eb;
+      --coc-text: #fef3c7;
+      --coc-border: #854d0e;
     }
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       user-select: none;
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -30,8 +29,8 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #0a140e;
-      color: var(--text);
+      background: #142111;
+      color: var(--coc-text);
       touch-action: none;
     }
     #gameContainer {
@@ -41,14 +40,13 @@
       height: 100%;
     }
 
-    /* TOP HUD */
+    /* TOP HUD (CoC Style) */
     .hud-top {
       position: fixed;
       top: 0; left: 0; right: 0;
-      padding: 8px 10px;
-      background: linear-gradient(180deg, rgba(6,10,18,0.95) 0%, rgba(6,10,18,0.45) 75%, rgba(6,10,18,0) 100%);
+      padding: 8px 12px;
+      z-index: 50;
       pointer-events: none;
-      z-index: 20;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -57,216 +55,279 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 5px;
       pointer-events: auto;
     }
-    .hero-pill {
-      background: var(--panel);
-      border: 1.5px solid var(--gold);
-      border-radius: 20px;
+    .hud-left-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #3b2314 40%, #1c0f08 100%);
+      border: 2px solid #b45309;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .pill-trophy {
+      background: rgba(26, 15, 10, 0.85);
+      border: 1.5px solid #d97706;
+      border-radius: 14px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #fef08a;
+    }
+
+    .hero-profile-pill {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 2px solid #fbbf24;
+      border-radius: 16px;
       padding: 4px 10px;
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.72rem;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      gap: 6px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+      pointer-events: auto;
     }
-    .hp-bar-mini {
-      width: 78px;
+    .hero-avatar {
+      font-size: 1.2rem;
+      background: #78350f;
+      border: 1.5px solid #fbbf24;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-details {
+      display: flex;
+      flex-direction: column;
+    }
+    .hp-bar {
+      width: 70px;
       height: 5px;
       background: #334155;
-      border-radius: 5px;
+      border-radius: 3px;
       overflow: hidden;
       margin-top: 2px;
     }
-    .hp-fill-mini {
+    .hp-fill {
+      width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, #ef4444, #22c55e);
+      background: #22c55e;
     }
-    .res-strip {
+
+    /* RESOURCES STRIP */
+    .res-container {
       display: flex;
-      gap: 4px;
+      justify-content: flex-end;
+      gap: 6px;
       flex-wrap: wrap;
       pointer-events: auto;
     }
-    .res-chip {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 3px 7px;
-      font-size: 0.7rem;
-      font-weight: 800;
+    .res-pill {
+      background: linear-gradient(180deg, #2d1c12 0%, #150a04 100%);
+      border: 2px solid #854d0e;
+      border-radius: 14px;
+      padding: 4px 10px;
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.5);
+      min-width: 82px;
     }
-    .hud-btn {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 9px;
-      padding: 5px 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .hud-btn.active-mode {
-      background: #d97706;
-      border-color: #fef3c7;
-      color: #fff;
-    }
+    .res-pill.gold { border-color: #fbbf24; color: #fef08a; }
+    .res-pill.wood { border-color: #b45309; color: #fed7aa; }
+    .res-pill.food { border-color: #f43f5e; color: #fecdd3; }
+    .res-pill.gems { border-color: #22d3ee; color: #cffafe; }
+    .res-pill.builders { border-color: #f59e0b; color: #fef3c7; }
 
-    /* CAMERA CONTROLS */
-    .cam-controls {
+    /* CAMERA & ZOOM BUTTONS (CoC Style) */
+    .cam-box {
       position: fixed;
-      left: 10px;
-      top: 108px;
+      left: 12px;
+      top: 110px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      z-index: 20;
-    }
-    .cam-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      z-index: 40;
     }
 
-    /* LAYOUT EDITOR BAR */
-    .editor-banner {
-      position: fixed;
-      top: 98px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(180, 83, 9, 0.95);
-      border: 1.5px solid #fef3c7;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      z-index: 25;
-      display: none;
-      white-space: nowrap;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.7);
-    }
-
-    /* PRO JOYSTICK & BOTTOM HUD */
+    /* BOTTOM INTERFACE (Clash of Clans Redesign) */
     .hud-bottom {
       position: fixed;
-      bottom: 14px; left: 14px; right: 14px;
+      bottom: 0; left: 0; right: 0;
+      padding: 10px 12px 18px;
+      background: linear-gradient(0deg, rgba(16,10,6,0.95) 0%, rgba(16,10,6,0.7) 70%, rgba(16,10,6,0) 100%);
+      pointer-events: none;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bottom-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      pointer-events: none;
-      z-index: 20;
+      width: 100%;
     }
-    .joystick-zone {
-      width: 116px;
-      height: 116px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(15,23,42,0.55) 35%, rgba(251,191,36,0.22) 100%);
-      border: 2.5px solid rgba(251, 191, 36, 0.6);
-      box-shadow: 0 0 22px rgba(0,0,0,0.7), inset 0 0 12px rgba(251,191,36,0.22);
-      position: relative;
-      pointer-events: auto;
-    }
-    .joystick-zone::before {
-      content: "▲\A◀   ▶\A▼";
-      white-space: pre;
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 0.65rem;
-      line-height: 2.5;
-      color: rgba(254, 243, 199, 0.45);
-      pointer-events: none;
-    }
-    .joystick-knob {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fde68a, #d97706 65%, #78350f);
-      border: 2.5px solid #fef3c7;
-      position: absolute;
-      top: 33px;
-      left: 33px;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.75);
-    }
-
-    .action-cluster {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      pointer-events: auto;
-    }
-    .quick-menu {
-      display: flex;
-      gap: 5px;
-    }
-    .q-btn {
-      background: var(--panel);
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      font-size: 1.05rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .q-btn span { font-size: 0.54rem; font-weight: 700; }
-
-    .big-action-row {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-    .interact-btn {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border: 2px solid #bfdbfe;
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 26px;
-      font-weight: 800;
-      font-size: 0.78rem;
-      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.7);
-      cursor: pointer;
-      display: none;
-    }
-    .attack-btn {
+    .btn-attack {
       width: 68px;
       height: 68px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 60%, #7f1d1d);
+      border-radius: 16px;
+      background: radial-gradient(circle at 35% 30%, #ef4444 0%, #991b1b 100%);
       border: 3px solid #fecaca;
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       color: #fff;
-      font-size: 1.65rem;
-      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.75);
+      font-weight: 900;
+      font-size: 0.7rem;
+      cursor: pointer;
+      pointer-events: auto;
+      transform: rotate(-2deg);
+    }
+    .btn-attack:active { transform: scale(0.92) rotate(-2deg); }
+    .btn-attack span { font-size: 1.45rem; margin-bottom: 1px; }
+
+    /* HAMMER BUILD HUB */
+    .hammer-hub {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fbbf24 0%, #b45309 60%, #451a03 100%);
+      border: 3.5px solid #fef3c7;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.6), 0 5px 12px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      z-index: 60;
+    }
+    .hammer-hub:active { transform: scale(0.92); }
+    .hammer-hub span { font-size: 1.55rem; }
+    .hammer-hub strong { font-size: 0.58rem; color: #fff; text-shadow: 0 1.5px 3px #000; font-weight: 900; }
+
+    /* QUICK MENU TABS */
+    .tabs-tray {
+      display: flex;
+      gap: 5px;
+      background: rgba(22, 14, 8, 0.92);
+      border: 1.5px solid #78350f;
+      border-radius: 16px;
+      padding: 4px;
+      pointer-events: auto;
+    }
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 46px;
+      border-radius: 11px;
+      background: #2b1a10;
+      border: 1px solid #5c3317;
+      color: #fed7aa;
       cursor: pointer;
     }
-    .attack-btn:active { transform: scale(0.9); }
+    .tab-btn:active { background: #451a03; }
+    .tab-btn span { font-size: 1.15rem; }
+    .tab-btn label { font-size: 0.5rem; font-weight: 700; margin-top: 1px; }
 
-    /* MODAL */
+    /* HAMMER / BUILD TRAY */
+    .build-tray {
+      position: fixed;
+      bottom: 84px;
+      left: 10px; right: 10px;
+      background: var(--coc-panel);
+      border: 2px solid var(--coc-border);
+      border-radius: 16px;
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 55;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.75);
+    }
+    .tray-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #5c3317;
+      padding-bottom: 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fef08a;
+    }
+    .tray-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0;
+      white-space: nowrap;
+    }
+    .build-item-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #2b1a10;
+      border: 1.5px solid #78350f;
+      border-radius: 12px;
+      padding: 6px;
+      min-width: 82px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .build-item-card:hover { border-color: #fbbf24; background: #3b2314; }
+    .build-item-icon { font-size: 1.4rem; margin-bottom: 3px; }
+    .build-item-name { font-size: 0.62rem; font-weight: 800; color: #fff; }
+    .build-item-cost { font-size: 0.54rem; color: #fbcfe8; font-weight: 700; margin-top: 2px; }
+
+    /* PLACEMENT OVERLAY */
+    .place-overlay {
+      position: fixed;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(22, 163, 74, 0.95);
+      border: 2px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 6px 14px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fff;
+      display: none;
+      z-index: 70;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* MODAL SYSTEM */
     .modal-bg {
       position: fixed;
       inset: 0;
       background: rgba(0,0,0,0.78);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(3px);
       z-index: 100;
       display: none;
       align-items: center;
@@ -275,27 +336,27 @@
     }
     .modal-bg.open { display: flex; }
     .drawer {
-      background: #0f172a;
-      border: 1.5px solid var(--border);
+      background: #1e1510;
+      border: 2.5px solid #854d0e;
       border-radius: 16px;
       width: 100%;
-      max-width: 460px;
-      max-height: 84vh;
+      max-width: 440px;
+      max-height: 82vh;
       overflow-y: auto;
       padding: 14px;
-      touch-action: pan-y;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.85);
     }
     .drawer-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid #5c3317;
       padding-bottom: 8px;
       margin-bottom: 10px;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: #2b1a10;
+      border: 1px solid #5c3317;
       border-radius: 10px;
       padding: 10px;
       margin-bottom: 8px;
@@ -304,10 +365,10 @@
       background: #16a34a;
       color: #fff;
       border: none;
-      padding: 8px 11px;
+      padding: 8px 12px;
       border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.78rem;
+      font-weight: 800;
+      font-size: 0.75rem;
       cursor: pointer;
     }
     .btn:disabled { opacity: 0.4; }
@@ -315,7 +376,7 @@
     .btn-gem { background: #059669; }
     .btn-epic { background: #7e22ce; }
     .btn-danger { background: #dc2626; }
-    .btn-outline { background: #1e293b; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline { background: #3b2314; border: 1px solid #78350f; color: #fef3c7; }
     .btn-block { width: 100%; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
@@ -332,7 +393,6 @@
       font-weight: 700;
       z-index: 200;
       display: none;
-      white-space: nowrap;
       box-shadow: 0 4px 12px rgba(0,0,0,0.6);
     }
 
@@ -346,8 +406,8 @@
     .world-label {
       position: absolute;
       transform: translate(-50%, -100%);
-      background: rgba(11, 17, 28, 0.88);
-      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(30, 21, 16, 0.92);
+      border: 1.5px solid #854d0e;
       color: #fff;
       padding: 2px 7px;
       border-radius: 8px;
@@ -370,6 +430,22 @@
       text-shadow: 0 2px 4px #000;
       pointer-events: none;
     }
+
+    /* SELECTED BUILDING FLOATING BUTTONS */
+    .build-context-menu {
+      position: fixed;
+      bottom: 94px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(30, 21, 16, 0.95);
+      border: 2px solid #fbbf24;
+      border-radius: 14px;
+      padding: 6px 12px;
+      display: none;
+      gap: 10px;
+      z-index: 65;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.7);
+    }
   </style>
 </head>
 <body>
@@ -381,54 +457,77 @@
 <!-- TOP HUD -->
 <div class="hud-top">
   <div class="hud-row">
-    <div class="hero-pill" onclick="openDrawer('hero')">
-      <span style="font-size:1.15rem;">👑</span>
-      <div>
-        <div style="font-weight:800; color:var(--gold);"><span id="hudRankName">غوبلن منبوذ</span> (Lv.<span id="hudLv">1</span>)</div>
-        <div class="hp-bar-mini"><div class="hp-fill-mini" id="hudHpFill" style="width:100%"></div></div>
+    <div class="hud-left-group">
+      <div class="circle-btn" onclick="openDrawer('settings')">⚙️</div>
+      <div class="pill-trophy">🏆 120</div>
+      <div class="circle-btn" onclick="toggleLayoutEdit()">📐</div>
+    </div>
+    <div class="hero-profile-pill" onclick="openDrawer('hero')">
+      <div class="hero-avatar">👑</div>
+      <div class="hero-details">
+        <span style="font-size:0.65rem; font-weight:800; color:#fbbf24;"><span id="hudRankName">غوبلن منبوذ</span> (Lv.<span id="hudLv">1</span>)</span>
+        <div class="hp-bar"><div class="hp-fill" id="hudHpFill"></div></div>
       </div>
     </div>
-    <div style="display:flex; gap:4px;">
-      <button class="hud-btn" id="editModeBtn" onclick="toggleEditMode()">📐 تصميم القرية</button>
-      <button class="hud-btn" onclick="collectAllIdle()">💰 جمع</button>
-      <button class="hud-btn" onclick="openDrawer('settings')">⚙️</button>
-    </div>
   </div>
-  <div class="res-strip">
-    <div class="res-chip" style="color:var(--gold);">🪙 <span id="resGold">200</span></div>
-    <div class="res-chip" style="color:#fb923c;">🪵 <span id="resWood">180</span></div>
-    <div class="res-chip" style="color:#f43f5e;">🍖 <span id="resFood">120</span></div>
-    <div class="res-chip" style="color:var(--gem);">💎 <span id="resGems">35</span></div>
-    <div class="res-chip" style="color:#38bdf8; cursor:pointer;" onclick="openDrawer('builders')">👷 العمال: <span id="resBuilders">1/1</span></div>
+  <div class="res-container">
+    <div class="res-pill gold">🪙 <span id="resGold">340</span></div>
+    <div class="res-pill wood">🪵 <span id="resWood">320</span></div>
+    <div class="res-pill food">🍖 <span id="resFood">260</span></div>
+    <div class="res-pill gems">💎 <span id="resGems">35</span></div>
+    <div class="res-pill builders" onclick="openDrawer('builders')">👷 <span id="resBuilders">1/1</span></div>
   </div>
 </div>
 
-<div class="editor-banner" id="editorBanner">📐 وضع التصميم: اضغط على أي مبنى أو جدار ثم اضغط المكان الجديد لنقله!</div>
-
 <!-- CAMERA CONTROLS -->
-<div class="cam-controls">
-  <button class="cam-btn" onclick="zoomCam(-4)" title="تقريب">+</button>
-  <button class="cam-btn" onclick="zoomCam(4)" title="تبعيد">-</button>
-  <button class="cam-btn" onclick="rotateCam()" title="تدوير الزاوية">🔄</button>
+<div class="cam-box">
+  <button class="circle-btn" onclick="zoomCam(-3)">➕</button>
+  <button class="circle-btn" onclick="zoomCam(3)">➖</button>
+</div>
+
+<!-- PLACEMENT OVERLAY -->
+<div class="place-overlay" id="placeOverlay">
+  <span>📍 حدد موقع البناء على الأرض:</span>
+  <button class="btn" onclick="confirmPlacement()">✔ وضع</button>
+  <button class="btn btn-danger" onclick="cancelPlacement()">❌ إلغاء</button>
+</div>
+
+<!-- SELECTED BUILDING ACTIONS -->
+<div class="build-context-menu" id="buildContextMenu">
+  <button class="btn btn-gold" id="btnCtxUpgrade" onclick="ctxUpgrade()">⬆️ ترقية</button>
+  <button class="btn btn-outline" onclick="ctxMove()">📍 نقل</button>
+  <button class="btn btn-danger" onclick="ctxDismantle()">🗑️ هدم</button>
+  <button class="btn" onclick="deselectBuilding()">❌ إغلاق</button>
+</div>
+
+<!-- HAMMER / BUILD TRAY -->
+<div class="build-tray" id="buildTray">
+  <div class="tray-header">
+    <span>🔨 متجر البناء (المطرقة)</span>
+    <button class="btn btn-outline" style="padding:2px 6px;" onclick="toggleBuildTray()">✖</button>
+  </div>
+  <div class="tray-scroll" id="buildTrayItems"></div>
 </div>
 
 <!-- BOTTOM HUD -->
 <div class="hud-bottom">
-  <div class="joystick-zone" id="joyZone">
-    <div class="joystick-knob" id="joyKnob"></div>
-  </div>
+  <div class="bottom-row">
+    <button class="btn-attack" onclick="openDrawer('raids')">
+      <span>⚔️</span>
+      <strong>غارات</strong>
+    </button>
 
-  <div class="action-cluster">
-    <button class="interact-btn" id="interactBtn" onclick="triggerInteract()">🔨 إدارة</button>
-    <div class="quick-menu">
-      <button class="q-btn" onclick="openDrawer('builders')">👷<span>العمال</span></button>
-      <button class="q-btn" onclick="openDrawer('hero')">🛡️<span>البطل</span></button>
-      <button class="q-btn" onclick="openDrawer('minions')">🪖<span>التوابع</span></button>
-      <button class="q-btn" onclick="openDrawer('monsters')">🐉<span>الوحوش</span></button>
-      <button class="q-btn" onclick="openDrawer('shop')">🏪<span>المتجر</span></button>
+    <div class="hammer-hub" onclick="toggleBuildTray()">
+      <span>🔨</span>
+      <strong>المطرقة</strong>
     </div>
-    <div class="big-action-row">
-      <button class="attack-btn" onclick="heroAttack()">🔥</button>
+
+    <div class="tabs-tray">
+      <div class="tab-btn" onclick="openDrawer('builders')"><span>👷</span><label>العمال</label></div>
+      <div class="tab-btn" onclick="openDrawer('hero')"><span>🛡️</span><label>البطل</label></div>
+      <div class="tab-btn" onclick="openDrawer('minions')"><span>🪖</span><label>التوابع</label></div>
+      <div class="tab-btn" onclick="openDrawer('monsters')"><span>🐉</span><label>الوحوش</label></div>
+      <div class="tab-btn" onclick="openDrawer('shop')"><span>🏪</span><label>المتجر</label></div>
     </div>
   </div>
 </div>
@@ -437,129 +536,90 @@
 <div class="modal-bg" id="drawerBg" onclick="if(event.target===this) closeDrawer()">
   <div class="drawer">
     <div class="drawer-head">
-      <strong id="drawerTitle" style="font-size:1rem; color:var(--gold);">القائمة</strong>
-      <button class="hud-btn" onclick="closeDrawer()">✖ إغلاق</button>
+      <strong id="drawerTitle" style="font-size:0.95rem; color:var(--coc-gold);">القائمة</strong>
+      <button class="btn btn-outline" onclick="closeDrawer()">✖</button>
     </div>
     <div id="drawerContent"></div>
   </div>
 </div>
 
 <script>
-// ==================== CONFIG & LEVEL DEFINITIONS ====================
+// ==================== CONFIGS & LEVEL DEFINITIONS ====================
 const HERO_RANKS = [
-  { id: 1, name: "غوبلن منبوذ", minLv: 1, maxMinions: 0, armor: 0x7c4a2d, skin: 0x3b8c39, weapon: "مشعل اللهب البدائي", bonusAtk: 10, bonusHp: 120 },
-  { id: 2, name: "غوبلن كشّاف", minLv: 6, maxMinions: 0, armor: 0x3f6212, skin: 0x2f7a2d, weapon: "خنجر الصياد", bonusAtk: 22, bonusHp: 180 },
-  { id: 3, name: "غوبلن لصّ ناهب", minLv: 13, maxMinions: 1, armor: 0x78350f, skin: 0x2f7a2d, weapon: "سيف الغارات", bonusAtk: 40, bonusHp: 260 },
-  { id: 4, name: "مقاتل العشيرة", minLv: 21, maxMinions: 2, armor: 0x475569, skin: 0x256923, weapon: "هراوة الحديد", bonusAtk: 65, bonusHp: 380 },
-  { id: 5, name: "رقيب الغارات", minLv: 31, maxMinions: 4, armor: 0x991b1b, skin: 0x256923, weapon: "فأس الحرب", bonusAtk: 100, bonusHp: 520 },
-  { id: 6, name: "قائد الفصيلة", minLv: 43, maxMinions: 6, armor: 0x1d4ed8, skin: 0x1e5c1c, weapon: "سيف الفرسان", bonusAtk: 150, bonusHp: 740 },
-  { id: 7, name: "أمير الحرب", minLv: 56, maxMinions: 10, armor: 0x6d28d9, skin: 0x1e5c1c, weapon: "فأس البرق", bonusAtk: 215, bonusHp: 1000 },
-  { id: 8, name: "سيد الجحافل", minLv: 71, maxMinions: 15, armor: 0x1e1b4b, skin: 0x164e15, weapon: "رمح الجحيم", bonusAtk: 310, bonusHp: 1400 },
-  { id: 9, name: "الإمبراطور الأعلى", minLv: 86, maxMinions: 20, armor: 0xbe123c, skin: 0x164e15, weapon: "نصل الظلام", bonusAtk: 440, bonusHp: 1900 },
-  { id: 10, name: "ملك الغابة والأساطير", minLv: 100, maxMinions: 30, armor: 0xd97706, skin: 0x15803d, weapon: "صولجان ملك الغابة", bonusAtk: 680, bonusHp: 2700 }
+  { id: 1, name: "غوبلن منبوذ", minLv: 1, armor: 0x7c4a2d, skin: 0x3b8c39, bonusAtk: 10, bonusHp: 120 },
+  { id: 2, name: "غوبلن كشّاف", minLv: 6, armor: 0x3f6212, skin: 0x2f7a2d, bonusAtk: 22, bonusHp: 180 },
+  { id: 3, name: "غوبلن لصّ ناهب", minLv: 13, armor: 0x78350f, skin: 0x2f7a2d, bonusAtk: 40, bonusHp: 260 },
+  { id: 4, name: "مقاتل العشيرة", minLv: 21, armor: 0x475569, skin: 0x256923, bonusAtk: 65, bonusHp: 380 },
+  { id: 5, name: "رقيب الغارات", minLv: 31, armor: 0x991b1b, skin: 0x256923, bonusAtk: 100, bonusHp: 520 }
 ];
 
-const BUILDINGS_CFG = [
-  { id: "townhall", name: "قلعة عرش الزعيم", defaultX: 0, defaultZ: 0, baseGold: 120, baseWood: 100, baseTime: 25, desc: "قلب الإمبراطورية؛ تطويرها يفتح مستويات جديدة لكل المصانع والدفاعات." },
-  { id: "builderhut", name: "كوخ العمال والبنائين", defaultX: -6, defaultZ: -4, baseGold: 150, baseWood: 130, baseTime: 30, desc: "يخرج منه العمال الحقيقيون للطرق على المباني؛ تطويره يسرع البناء (+10%)." },
-  { id: "cannon", name: "المدفع الحجري الدفاعي", defaultX: 6, defaultZ: -4, baseGold: 110, baseWood: 90, baseTime: 22, desc: "مدفع ثقيل يدور ويطلق قذائف نارية لحماية القرية!" },
-  { id: "archertower", name: "برج الرماة والمراقبة", defaultX: -6, defaultZ: 6, baseGold: 115, baseWood: 95, baseTime: 24, desc: "برج خشبي وحجري مرتفع يراقب حدود القرية ويقصف الأعداء." },
-  { id: "goldmine", name: "مصنع ومنجم الذهب", defaultX: -12, defaultZ: -7, baseGold: 75, baseWood: 60, baseTime: 18, prod: "gold", rate: 3, desc: "مصنع صهر وتعدين الذهب؛ يتوسع وتظهر عليه عربات ذهب مع التطوير." },
-  { id: "lumber", name: "مصنع ومنشرة الأخشاب", defaultX: 12, defaultZ: -7, baseGold: 65, baseWood: 50, baseTime: 18, prod: "wood", rate: 3, desc: "مصنع تقطيع الأخشاب العملاق لإمداد البناء والجدران." },
-  { id: "farm", name: "مصنع الفطر والغذاء", defaultX: -12, defaultZ: 8, baseGold: 80, baseWood: 70, baseTime: 20, prod: "food", rate: 3, desc: "مزرعة ومصنع إنتاج الغذاء لتدريب الجيش والوحوش." },
-  { id: "barracks", name: "مصنع وثكنة التوابع", defaultX: 12, defaultZ: 8, baseGold: 140, baseWood: 120, baseTime: 30, desc: "تزيد سعة جيش التوابع (+1 لكل ليفل)." },
-  { id: "blacksmith", name: "مصنع الأسلحة والحدادة", defaultX: -7, defaultZ: 15, baseGold: 170, baseWood: 140, baseTime: 35, desc: "فرن صهر الأسلحة والدروع؛ يزيد ضرر البطل (+10%)." },
-  { id: "monsterlab", name: "مختبر الوحوش والتنانين", defaultX: 7, defaultZ: 15, baseGold: 200, baseWood: 170, baseTime: 40, desc: "حاضنة بلورية لتفقيس وتطوير الوحوش." }
+const BUILD_CATALOG = [
+  { id: "townhall", name: "قلعة عرش الزعيم", costG: 300, costW: 200, time: 20, icon: "🏰", desc: "قلب الإمبراطورية؛ ترقيتها تفتح مباني ودفاعات جديدة." },
+  { id: "builderhut", name: "كوخ العمال", costG: 150, costW: 100, time: 15, icon: "🛖", desc: "مكان إقامة العمال والبنائين." },
+  { id: "cannon", name: "المدفع الحجري", costG: 120, costW: 80, time: 12, icon: "💣", desc: "دفاع ثقيل يطلق قذائف نارية على المتسللين." },
+  { id: "archertower", name: "برج الرماة", costG: 140, costW: 100, time: 14, icon: "🗼", desc: "برج مراقبة خشبي مع رماة سهام غوبلن." },
+  { id: "goldmine", name: "منجم الذهب", costG: 80, costW: 50, time: 10, prod: "gold", rate: 4, icon: "🪙", desc: "يستخرج الذهب الثمين من باطن الأرض." },
+  { id: "lumber", name: "منشرة الأخشاب", costG: 70, costW: 40, time: 10, prod: "wood", rate: 4, icon: "🪵", desc: "تقطع وتجهز الأخشاب للبناء." },
+  { id: "farm", name: "مزرعة الفطر والغذاء", costG: 80, costW: 60, time: 12, prod: "food", rate: 4, icon: "🍖", desc: "تنتج الغذاء لإطعام الجيش والوحوش." },
+  { id: "barracks", name: "ثكنة التوابع", costG: 160, costW: 120, time: 18, icon: "🪖", desc: "تدريب وتجنيد التوابع للمعارك." },
+  { id: "monsterlab", name: "مختبر الوحوش", costG: 200, costW: 150, time: 25, icon: "🐉", desc: "حاضنة لتفقيس بيض الوحوش وتربيتها." }
 ];
 
-const BUILDER_COSTS = [
-  { num: 1, name: "العامل الأول (الأساسي)", costGems: 0, costGold: 0 },
-  { num: 2, name: "العامل الثاني", costGems: 25, costGold: 300 },
-  { num: 3, name: "العامل الثالث", costGems: 60, costGold: 800 },
-  { num: 4, name: "العامل الرابع", costGems: 120, costGold: 1800 },
-  { num: 5, name: "العامل الخامس (الأسطوري)", costGems: 250, costGold: 4000 }
-];
-
-const MINION_TYPES = [
-  { type: "warrior", name: "تابع محارب", costFood: 60, costGold: 50, atk: 10, armor: 0x2563eb, reqRank: 3 },
-  { type: "archer", name: "تابع رامي", costFood: 95, costGold: 85, atk: 16, armor: 0x15803d, reqRank: 5 },
-  { type: "shaman", name: "تابع ساحر", costFood: 160, costGold: 150, atk: 26, armor: 0x7e22ce, reqRank: 7 },
-  { type: "looter", name: "تابع سارق", costFood: 75, costGold: 70, atk: 8, armor: 0xb45309, reqRank: 4 }
+const CAMPAIGN_LEVELS = [
+  { id: 1, name: "غارة 1: معسكر الأقزام", difficulty: "سهل", enemyHp: 180, rewards: { gold: 120, wood: 100, xp: 25 }, desc: "أول غارة لاستعادة الموارد من الأقزام المنبوذين." },
+  { id: 2, name: "غارة 2: معسكر السارقين", difficulty: "متوسط", enemyHp: 320, rewards: { gold: 240, wood: 180, xp: 45 }, desc: "مقر قطاع الطرق المحصن." },
+  { id: 3, name: "غارة 3: قلعة العمالقة", difficulty: "صعب", enemyHp: 550, rewards: { gold: 450, wood: 350, gems: 5, xp: 75 }, desc: "حصن العمالقة في الجبال." },
+  { id: 4, name: "غارة 4: عرين التنانين", difficulty: "أسطوري", enemyHp: 1100, rewards: { gold: 800, wood: 650, gems: 15, xp: 120 }, desc: "عرين التنين حارس الكنز الأخير." }
 ];
 
 const MONSTER_SPECIES = [
-  { id: "slime", name: "سلايم الغابة", stages: ["سلايم صغير", "سلايم حمضي", "ملك السلايم"], color: 0x4ade80, baseAtk: 12, reqRank: 1, hatchSec: 30 },
-  { id: "wolf", name: "ذئب الظل", stages: ["جرو ذئب", "ذئب صياد", "ذئب ألفا"], color: 0x64748b, baseAtk: 24, reqRank: 3, hatchSec: 60 },
-  { id: "spider", name: "عنكبوت سام", stages: ["عنكبوت صغير", "عنكبوت الكهف", "أرملة الظلام"], color: 0x9333ea, baseAtk: 40, reqRank: 5, hatchSec: 120 },
-  { id: "ogre", name: "غول عملاق", stages: ["غول صغير", "غول حجري", "عملاق الجبال"], color: 0xb45309, baseAtk: 70, reqRank: 7, hatchSec: 240 },
-  { id: "dragon", name: "التنين الأسطوري", stages: ["تنين صغير", "تنين يافع", "تنين الغابة القديم"], color: 0xdc2626, baseAtk: 180, reqRank: 9, hatchSec: 480 }
+  { id: "slime", name: "سلايم الغابة", stages: ["سلايم صغير", "سلايم حمضي", "ملك السلايم"], color: 0x22c55e, baseAtk: 12, hatchSec: 15 },
+  { id: "wolf", name: "ذئب الظل", stages: ["جرو ذئب", "ذئب صياد", "ذئب ألفا"], color: 0x64748b, baseAtk: 24, hatchSec: 30 },
+  { id: "spider", name: "عنكبوت الكهوف", stages: ["عنكبوت صغير", "عنكبوت سام", "أرملة الظلام"], color: 0x9333ea, baseAtk: 38, hatchSec: 45 },
+  { id: "dragon", name: "التنين الصغير", stages: ["تنين صغير", "تنين ناري", "التنين القديم"], color: 0xdc2626, baseAtk: 95, hatchSec: 90 }
 ];
 
-const SPEEDUPS_CFG = [
-  { id: "sp1", name: "تسريع 1 دقيقة", sec: 60 },
-  { id: "sp5", name: "تسريع 5 دقائق", sec: 300 },
-  { id: "sp15", name: "تسريع 15 دقيقة", sec: 900 },
-  { id: "sp60", name: "تسريع 1 ساعة", sec: 3600 },
-  { id: "sp1440", name: "تسريع 24 ساعة", sec: 86400 }
+const MINION_TYPES = [
+  { type: "warrior", name: "تابع محارب", costFood: 60, costGold: 50, atk: 12, icon: "🪓" },
+  { type: "archer", name: "تابع رامي", costFood: 90, costGold: 80, atk: 18, icon: "🏹" }
 ];
-
-const BOOKS_CFG = [
-  { id: "bk_build", name: "كتاب البناء", target: "building", icon: "📘" },
-  { id: "bk_hero", name: "كتاب الأبطال", target: "hero", icon: "📙" },
-  { id: "bk_beast", name: "كتاب الوحوش", target: "egg", icon: "📗" },
-  { id: "bk_all", name: "كتاب كل شيء", target: "all", icon: "📔" }
-];
-
-function createDefaultWalls() {
-  const arr = [];
-  const coords = [
-    [-9, -11], [-5, -11], [5, -11], [9, -11],
-    [-16, -4], [-16, 2], [-16, 8],
-    [16, -4], [16, 2], [16, 8],
-    [-9, 19], [9, 19]
-  ];
-  coords.forEach((c, idx) => {
-    arr.push({ id: "wall_" + idx, x: c[0], z: c[1], level: 1, end: 0 });
-  });
-  return arr;
-}
 
 let state = {
-  gold: 200, wood: 180, food: 120, gems: 35,
+  gold: 340, wood: 320, food: 260, gems: 35,
   buildersCount: 1,
   hero: { level: 1, xp: 0, weaponLv: 1, upgradeEnd: 0 },
-  buildings: {},
-  walls: createDefaultWalls(),
+  buildings: [
+    { id: "b1", type: "townhall", level: 1, x: 0, z: 0, end: 0, stored: 0 },
+    { id: "b2", type: "builderhut", level: 1, x: -6, z: -5, end: 0, stored: 0 },
+    { id: "b3", type: "archertower", level: 1, x: -7, z: 5, end: 0, stored: 0 },
+    { id: "b4", type: "cannon", level: 1, x: 5, z: -3, end: 0, stored: 0 }
+  ],
+  walls: [
+    { id: "w1", x: -9, z: -9, level: 1, end: 0 },
+    { id: "w2", x: -5, z: -9, level: 1, end: 0 },
+    { id: "w3", x: 5, z: -9, level: 1, end: 0 },
+    { id: "w4", x: 9, z: -9, level: 1, end: 0 }
+  ],
   minions: [],
   monsters: [],
   eggs: [{ id: 1, speciesId: "slime", end: 0, hatching: false }],
-  bag: { sp1: 2, sp5: 1, sp15: 0, sp60: 0, sp1440: 0, bk_build: 0, bk_hero: 0, bk_beast: 0, bk_all: 0 },
-  settings: { shadows: true, dayTime: "day" }
+  layoutEdit: false
 };
 
-BUILDINGS_CFG.forEach(b => {
-  state.buildings[b.id] = { level: 1, end: 0, stored: b.prod ? 20 : 0, x: b.defaultX, z: b.defaultZ };
-});
-
-function saveGame() { localStorage.setItem("goblin_empire_v7", JSON.stringify(state)); }
+function saveGame() { localStorage.setItem("goblin_empire_coc_v1", JSON.stringify(state)); }
 function loadGame() {
-  const s = localStorage.getItem("goblin_empire_v7");
+  const s = localStorage.getItem("goblin_empire_coc_v1");
   if (s) {
     try {
       const parsed = JSON.parse(s);
-      state = Object.assign(state, parsed);
-      BUILDINGS_CFG.forEach(b => {
-        if (!state.buildings[b.id]) state.buildings[b.id] = { level: 1, end: 0, stored: 0, x: b.defaultX, z: b.defaultZ };
-      });
-      if (!state.walls || state.walls.length === 0) state.walls = createDefaultWalls();
-    } catch(e) {}
+      Object.assign(state, parsed);
+    } catch(e){}
   }
 }
 
 function showToast(msg) {
   const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.style.display = "block";
+  t.textContent = msg; t.style.display = "block";
   clearTimeout(t._to);
   t._to = setTimeout(() => t.style.display = "none", 2200);
 }
@@ -567,29 +627,30 @@ function showToast(msg) {
 function getBusyBuilders() {
   const now = Date.now();
   let busy = 0;
-  Object.values(state.buildings).forEach(b => { if (b.end > now) busy++; });
+  state.buildings.forEach(b => { if (b.end > now) busy++; });
   state.walls.forEach(w => { if (w.end > now) busy++; });
   return busy;
 }
 function getFreeBuilders() { return Math.max(0, state.buildersCount - getBusyBuilders()); }
 
-// ==================== THREE.JS REALISTIC 3D ENGINE ====================
+// ==================== THREE.JS ISO 3D SCENE ====================
 const container = document.getElementById("gameContainer");
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x38bdf8);
-scene.fog = new THREE.FogExp2(0x7dd3fc, 0.0065);
+scene.background = new THREE.Color(0x1a3a16);
+scene.fog = new THREE.FogExp2(0x1a3a16, 0.007);
 
-const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 280);
-let camDist = 23;
-let camAngle = 0;
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 250);
+let camDist = 26;
+camera.position.set(0, 20, 26);
+camera.lookAt(0, 0, 0);
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(2.5, window.devicePixelRatio || 2));
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.1;
+renderer.toneMappingExposure = 1.15;
 container.appendChild(renderer.domElement);
 
 window.addEventListener("resize", () => {
@@ -598,1546 +659,615 @@ window.addEventListener("resize", () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-function zoomCam(delta) { camDist = Math.max(13, Math.min(40, camDist + delta)); }
-function rotateCam() { camAngle += Math.PI / 2; }
+function zoomCam(delta) {
+  camDist = Math.max(14, Math.min(42, camDist + delta));
+  updateCameraPos();
+}
 
-const hemiLight = new THREE.HemisphereLight(0xf0f9ff, 0x1e3a29, 0.85);
-scene.add(hemiLight);
-
-const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.45);
-sunLight.position.set(28, 48, 25);
+const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.35);
+sunLight.position.set(20, 38, 16);
 sunLight.castShadow = true;
-sunLight.shadow.mapSize.width = 2048;
-sunLight.shadow.mapSize.height = 2048;
-sunLight.shadow.camera.near = 5;
-sunLight.shadow.camera.far = 130;
-const d = 46;
-sunLight.shadow.camera.left = -d;
-sunLight.shadow.camera.right = d;
-sunLight.shadow.camera.top = d;
-sunLight.shadow.camera.bottom = -d;
-sunLight.shadow.bias = -0.0005;
+sunLight.shadow.mapSize.width = 1024;
+sunLight.shadow.mapSize.height = 1024;
+sunLight.shadow.bias = -0.0006;
 scene.add(sunLight);
 
-function makeGrassTexture(isWild) {
-  const c = document.createElement("canvas");
-  c.width = 512; c.height = 512;
-  const g = c.getContext("2d");
-  g.fillStyle = isWild ? "#4c2c1d" : "#2e6336";
-  g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 9000; i++) {
-    const x = Math.random() * 512, y = Math.random() * 512;
-    g.fillStyle = isWild
-      ? (Math.random() > 0.5 ? "rgba(255,210,170,0.06)" : "rgba(20,10,5,0.12)")
-      : (Math.random() > 0.5 ? "rgba(134,239,172,0.11)" : "rgba(12,35,18,0.13)");
-    g.fillRect(x, y, 2, 5);
-  }
-  if (!isWild) {
-    const colors = ["#fef08a", "#ffffff", "#fca5a5"];
-    for (let f = 0; f < 80; f++) {
-      g.fillStyle = colors[f % 3];
-      g.fillRect(Math.random() * 512, Math.random() * 512, 3, 3);
-    }
-  }
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(22, 22);
-  return tex;
-}
+const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.65);
+scene.add(ambientLight);
 
-function makeCobbleTexture() {
-  const c = document.createElement("canvas");
-  c.width = 256; c.height = 256;
-  const g = c.getContext("2d");
-  g.fillStyle = "#57534e";
-  g.fillRect(0, 0, 256, 256);
-  for (let y = 0; y < 256; y += 32) {
-    for (let x = 0; x < 256; x += 32) {
-      g.fillStyle = (x + y) % 64 === 0 ? "#78716c" : "#68625d";
-      g.beginPath();
-      g.roundRect(x + 2, y + 2, 28, 28, 6);
-      g.fill();
-    }
-  }
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(4, 12);
-  return tex;
-}
-
+// WORLD GROUP
 let worldGroup = new THREE.Group();
 scene.add(worldGroup);
 
-let animatedTrees = [];
-let animatedTorches = [];
-let animatedClouds = [];
-let builderWorkers3D = [];
+// GRID / GROUND
+const groundGeo = new THREE.PlaneGeometry(80, 80);
+const groundMat = new THREE.MeshStandardMaterial({ color: 0x2e5c1e, roughness: 0.9 });
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+worldGroup.add(ground);
+
+// Grid lines helper
+const gridHelper = new THREE.GridHelper(70, 35, 0x142b0d, 0x1d3d14);
+gridHelper.position.y = 0.02;
+worldGroup.add(gridHelper);
+
 let buildingMeshes = {};
 let wallMeshes = {};
-let cannonTurret = null;
-let resourceNodes = [];
-let enemyEntities = [];
-let minionMeshes = [];
-let monsterMeshes = [];
-let projectiles3D = [];
-let slashWaves3D = [];
+let characterMeshes = [];
+let enemyMeshes = [];
 let floatingDOM = [];
+let currentZone = "village"; // "village" or "raid"
 
-let editMode = false;
-let selectedLayoutObj = null;
+// Placement state
+let placingItem = null;
+let selectedBuilding = null;
 
-function toggleEditMode() {
-  if (currentZone !== "village") return showToast("⚠️ وضع التصميم متاح داخل قريتك فقط!");
-  editMode = !editMode;
-  selectedLayoutObj = null;
-  const btn = document.getElementById("editModeBtn");
-  const ban = document.getElementById("editorBanner");
-  if (editMode) {
-    btn.classList.add("active-mode");
-    btn.textContent = "✔ حفظ التصميم";
-    ban.style.display = "block";
-    showToast("📐 اضغط على أي مبنى أو جدار ثم اضغط المكان الجديد!");
-  } else {
-    btn.classList.remove("active-mode");
-    btn.textContent = "📐 تصميم القرية";
-    ban.style.display = "none";
-    saveGame();
-    showToast("✅ تم حفظ تصميم القلعة والقرية!");
-  }
+// ==================== PROCEDURAL 3D ASSETS (CoC Style) ====================
+function createTree3D(x, z) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.35, 1.8), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
+  trunk.position.y = 0.9; trunk.castShadow = true; g.add(trunk);
+  const foliage = new THREE.Mesh(new THREE.DodecahedronGeometry(1.2, 1), new THREE.MeshStandardMaterial({ color: 0x14532d }));
+  foliage.position.y = 2.1; foliage.castShadow = true; g.add(foliage);
+  worldGroup.add(g);
 }
 
-function createRichEnvironment(isWild) {
-  const groundTex = makeGrassTexture(isWild);
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(140, 140),
-    new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.92 })
-  );
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  worldGroup.add(ground);
+for (let i = 0; i < 18; i++) {
+  const angle = Math.random() * Math.PI * 2;
+  const r = 22 + Math.random() * 12;
+  createTree3D(Math.cos(angle) * r, Math.sin(angle) * r);
+}
 
-  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, transparent: true, opacity: 0.85 });
-  for (let i = 0; i < 10; i++) {
-    const cg = new THREE.Group();
-    for (let b = 0; b < 3; b++) {
-      const puff = new THREE.Mesh(new THREE.SphereGeometry(2.2 - b * 0.4, 10, 10), cloudMat);
-      puff.position.set(b * 1.6, 0, (b % 2) * 0.8);
-      cg.add(puff);
-    }
-    cg.position.set((Math.random() - 0.5) * 90, 26 + Math.random() * 8, (Math.random() - 0.5) * 90);
-    worldGroup.add(cg);
-    animatedClouds.push(cg);
-  }
+function createBuildingMesh(bData) {
+  const g = new THREE.Group();
+  g.position.set(bData.x, 0, bData.z);
+  g.userData = { id: bData.id, type: bData.type };
 
-  const rockMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.9 });
-  const snowMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.6 });
-  for (let a = 0; a < Math.PI * 2; a += 0.25) {
-    const dist = 44 + Math.sin(a * 5) * 4;
-    const mx = Math.cos(a) * dist;
-    const mz = Math.sin(a) * dist;
-    const h = 8 + Math.abs(Math.cos(a * 3)) * 9;
-    const peak = new THREE.Mesh(new THREE.ConeGeometry(6, h, 7), rockMat);
-    peak.position.set(mx, h / 2 - 0.5, mz);
-    peak.castShadow = true;
-    worldGroup.add(peak);
-    if (h > 11) {
-      const cap = new THREE.Mesh(new THREE.ConeGeometry(2.3, 3.2, 7), snowMat);
-      cap.position.set(mx, h - 1.9, mz);
-      worldGroup.add(cap);
-    }
-  }
+  const stoneMat = new THREE.MeshStandardMaterial({ color: bData.level >= 3 ? 0x334155 : 0x57534e, roughness: 0.7 });
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.8 });
+  const roofMat = new THREE.MeshStandardMaterial({ color: bData.level >= 3 ? 0x991b1b : (bData.level === 2 ? 0xb45309 : 0x7c2d12), roughness: 0.6 });
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.7 });
 
-  for (let a = 0.12; a < Math.PI * 2; a += 0.32) {
-    const dist = 33 + Math.sin(a * 7) * 2.5;
-    createTree3D(Math.cos(a) * dist, Math.sin(a) * dist, false);
-  }
+  // Base platform
+  const base = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.3, 3.6), stoneMat);
+  base.position.y = 0.15; base.receiveShadow = true; base.castShadow = true; g.add(base);
 
-  if (!isWild) {
-    const cobbleTex = makeCobbleTexture();
-    const pathMat = new THREE.MeshStandardMaterial({ map: cobbleTex, roughness: 0.85 });
-
-    const plaza = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.8, 0.06, 28), pathMat);
-    plaza.position.y = 0.03; plaza.receiveShadow = true; worldGroup.add(plaza);
-
-    const road = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.06, 26), pathMat);
-    road.position.set(0, 0.03, -13); road.receiveShadow = true; worldGroup.add(road);
-
-    const river = new THREE.Mesh(
-      new THREE.BoxGeometry(120, 0.14, 4.4),
-      new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.12, metalness: 0.4 })
-    );
-    river.position.set(0, 0.02, -17.5);
-    worldGroup.add(river);
-
-    const woodMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.8 });
-    const bridge = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.36, 5.6), woodMat);
-    bridge.position.set(0, 0.22, -17.5); bridge.castShadow = true; bridge.receiveShadow = true; worldGroup.add(bridge);
-    [-2.0, 2.0].forEach(bx => {
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.9, 5.6), woodMat);
-      rail.position.set(bx, 0.65, -17.5); rail.castShadow = true; worldGroup.add(rail);
+  if (bData.type === "townhall") {
+    // Castle Keep
+    const keep = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.2, 3.2), stoneMat);
+    keep.position.y = 1.25; keep.castShadow = true; g.add(keep);
+    // Spiked timber roof & towers
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(2.3, 1.8, 4), roofMat);
+    roof.position.y = 3.15; roof.rotation.y = Math.PI/4; roof.castShadow = true; g.add(roof);
+    // Horns / Spikes
+    [[-1.4, 1.4], [1.4, 1.4]].forEach(([tx, tz]) => {
+      const sp = new THREE.Mesh(new THREE.ConeGeometry(0.25, 1.1, 4), woodMat);
+      sp.position.set(tx, 2.6, tz); g.add(sp);
     });
-
-    const archMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 });
-    const p1 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 4.5, 1.1), archMat);
-    p1.position.set(-2.6, 2.25, -25.5); p1.castShadow = true; worldGroup.add(p1);
-    const p2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 4.5, 1.1), archMat);
-    p2.position.set(2.6, 2.25, -25.5); p2.castShadow = true; worldGroup.add(p2);
-    const topBeam = new THREE.Mesh(new THREE.BoxGeometry(6.8, 1.0, 1.3), new THREE.MeshStandardMaterial({ color: 0xb91c1c }));
-    topBeam.position.set(0, 4.6, -25.5); topBeam.castShadow = true; worldGroup.add(topBeam);
-
-    createTorch3D(-3.6, -25);
-    createTorch3D(3.6, -25);
+    // Goblin Flag
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.8), woodMat);
+    pole.position.set(0, 3.8, 0); g.add(pole);
+    const flag = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.4, 0.05), new THREE.MeshStandardMaterial({ color: 0x16a34a }));
+    flag.position.set(0.4, 4.4, 0); g.add(flag);
+  } else if (bData.type === "archertower") {
+    const legs = new THREE.Mesh(new THREE.BoxGeometry(1.8, 3.2, 1.8), woodMat);
+    legs.position.y = 1.6; legs.castShadow = true; g.add(legs);
+    const platform = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.4, 2.4), stoneMat);
+    platform.position.y = 3.3; g.add(platform);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(1.6, 1.1, 4), roofMat);
+    roof.position.y = 4.3; roof.rotation.y = Math.PI/4; g.add(roof);
+  } else if (bData.type === "cannon") {
+    const mount = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 0.8, 8), stoneMat);
+    mount.position.y = 0.55; g.add(mount);
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.48, 1.8, 8), new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7 }));
+    barrel.rotation.x = Math.PI / 2.3; barrel.position.set(0, 1.0, 0.3); barrel.castShadow = true; g.add(barrel);
+  } else if (bData.type === "builderhut") {
+    const hut = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.3, 2.2), woodMat);
+    hut.position.y = 0.8; hut.castShadow = true; g.add(hut);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(1.7, 1.0, 4), roofMat);
+    roof.position.y = 1.9; roof.rotation.y = Math.PI/4; g.add(roof);
   } else {
-    const archMat = new THREE.MeshStandardMaterial({ color: 0x16a34a });
-    const p1 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 4, 1.1), archMat);
-    p1.position.set(-2.5, 2, 23); worldGroup.add(p1);
-    const p2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 4, 1.1), archMat);
-    p2.position.set(2.5, 2, 23); worldGroup.add(p2);
+    // Generic Resource / Shop building
+    const body = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.5, 2.4), woodMat);
+    body.position.y = 0.9; body.castShadow = true; g.add(body);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.4, 2.6), roofMat);
+    roof.position.y = 1.8; g.add(roof);
   }
-}
 
-function createTorch3D(x, z) {
-  const g = new THREE.Group();
-  g.position.set(x, 0, z);
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 2.2, 8), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
-  pole.position.y = 1.1; pole.castShadow = true; g.add(pole);
-  const flame = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.85, 8), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
-  flame.position.y = 2.5; g.add(flame);
-  const light = new THREE.PointLight(0xf97316, 1.3, 9);
-  light.position.y = 2.7; g.add(light);
   worldGroup.add(g);
-  animatedTorches.push({ flame, light, phase: Math.random() * 5 });
+  buildingMeshes[bData.id] = g;
 }
 
-function createTree3D(x, z, trackWind = true) {
-  const tree = new THREE.Group();
-  tree.position.set(x, 0, z);
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.46, 2.3, 8), new THREE.MeshStandardMaterial({ color: 0x5c3317, roughness: 0.9 }));
-  trunk.position.y = 1.15; trunk.castShadow = true; tree.add(trunk);
-
-  const crownGroup = new THREE.Group();
-  crownGroup.position.y = 2.1;
-  const leafMat1 = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.75 });
-  const leafMat2 = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.75 });
-  const c1 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.5, 1), leafMat1);
-  c1.position.y = 0.6; c1.castShadow = true; crownGroup.add(c1);
-  const c2 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.1, 1), leafMat2);
-  c2.position.set(0.35, 1.65, 0.2); c2.castShadow = true; crownGroup.add(c2);
-
-  tree.add(crownGroup);
-  worldGroup.add(tree);
-  if (trackWind) animatedTrees.push({ group: tree, crown: crownGroup, phase: Math.random() * 6 });
-  return tree;
-}
-
-function createGoldVein3D(x, z) {
+function createWallMesh(wData) {
   const g = new THREE.Group();
-  g.position.set(x, 0, z);
-  const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.15, 0), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.85 }));
-  rock.position.y = 0.6; rock.castShadow = true; g.add(rock);
-  const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.75, roughness: 0.2, emissive: 0x854d0e });
-  for (let i = 0; i < 4; i++) {
-    const crys = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), goldMat);
-    crys.position.set((i - 1.5) * 0.45, 0.9 + (i % 2) * 0.3, (i % 2 - 0.5) * 0.5);
-    g.add(crys);
-  }
+  g.position.set(wData.x, 0, wData.z);
+  g.userData = { id: wData.id, type: "wall" };
+
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0x6b3e1e, roughness: 0.8 });
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.4, 0.6), woodMat);
+  wall.position.y = 0.7; wall.castShadow = true; g.add(wall);
+
+  // Spikes
+  [-0.6, 0, 0.6].forEach(sx => {
+    const spike = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.5, 4), woodMat);
+    spike.position.set(sx, 1.65, 0); g.add(spike);
+  });
+
   worldGroup.add(g);
+  wallMeshes[wData.id] = g;
+}
+
+function createGoblin3D(skinColor = 0x3b8c39, armorColor = 0x7c4a2d, isHero = false) {
+  const g = new THREE.Group();
+  const s = isHero ? 0.95 : 0.65;
+  g.scale.set(s, s, s);
+
+  const skinMat = new THREE.MeshStandardMaterial({ color: skinColor, roughness: 0.6 });
+  const armorMat = new THREE.MeshStandardMaterial({ color: armorColor, roughness: 0.7 });
+
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.42, 0.8), armorMat);
+  body.position.y = 0.7; body.castShadow = true; g.add(body);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 10), skinMat);
+  head.position.y = 1.3; head.castShadow = true; g.add(head);
+
+  // Ears
+  const earL = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.5, 4), skinMat);
+  earL.position.set(-0.52, 1.35, 0); earL.rotation.z = Math.PI / 2.2; g.add(earL);
+  const earR = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.5, 4), skinMat);
+  earR.position.set(0.52, 1.35, 0); earR.rotation.z = -Math.PI / 2.2; g.add(earR);
+
+  // Arms & Weapon
+  const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.5), skinMat);
+  arm.position.set(0.45, 0.85, 0.15); arm.rotation.x = Math.PI / 4; g.add(arm);
+
+  const weapon = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.8, 0.2), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
+  weapon.position.set(0.45, 1.1, 0.35); weapon.rotation.x = Math.PI / 4; g.add(weapon);
+
   return g;
 }
 
-function createWall3D(wData) {
-  const grp = new THREE.Group();
-  grp.position.set(wData.x, 0, wData.z);
-  const lv = wData.level;
-
-  if (lv === 1) {
-    const woodMat = new THREE.MeshStandardMaterial({ color: 0x6b3e1e, roughness: 0.85 });
-    for (let ox = -1.2; ox <= 1.2; ox += 0.6) {
-      const log = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 1.9, 8), woodMat);
-      log.position.set(ox, 0.95, 0); log.castShadow = true; grp.add(log);
-      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.45, 8), woodMat);
-      tip.position.set(ox, 2.1, 0); grp.add(tip);
-    }
-    const cross = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.25, 0.35), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
-    cross.position.set(0, 1.1, 0); grp.add(cross);
-  } else if (lv === 2) {
-    const stoneMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.8 });
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(3.1, 2.1, 0.85), stoneMat);
-    wall.position.y = 1.05; wall.castShadow = true; grp.add(wall);
-    [-1.0, 0, 1.0].forEach(bx => {
-      const merlon = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.45, 0.9), stoneMat);
-      merlon.position.set(bx, 2.3, 0); grp.add(merlon);
-    });
-  } else if (lv === 3) {
-    const ironMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.3 });
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.4, 0.95), ironMat);
-    wall.position.y = 1.2; wall.castShadow = true; grp.add(wall);
-    [-1.1, 0, 1.1].forEach(bx => {
-      const spike = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.7, 6), new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8 }));
-      spike.position.set(bx, 2.75, 0); grp.add(spike);
-    });
-  } else {
-    const obsMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.6, roughness: 0.25 });
-    const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.2, emissive: 0x78350f });
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(3.3, 2.7, 1.0), obsMat);
-    wall.position.y = 1.35; wall.castShadow = true; grp.add(wall);
-    const trim = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.35, 1.1), goldMat);
-    trim.position.y = 2.65; grp.add(trim);
-  }
-
-  worldGroup.add(grp);
-  wallMeshes[wData.id] = grp;
+function createMonster3D(speciesId) {
+  const sp = MONSTER_SPECIES.find(s => s.id === speciesId);
+  const mesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 1), new THREE.MeshStandardMaterial({ color: sp.color, roughness: 0.4 }));
+  mesh.castShadow = true;
+  mesh.position.y = 0.4;
+  return mesh;
 }
 
-function createBuilding3D(bCfg) {
-  const st = state.buildings[bCfg.id];
-  const lv = st.level;
-  const grp = new THREE.Group();
-  grp.position.set(st.x, 0, st.z);
+function buildScene() {
+  // Clear existing building & wall meshes
+  Object.values(buildingMeshes).forEach(m => worldGroup.remove(m));
+  Object.values(wallMeshes).forEach(m => worldGroup.remove(m));
+  characterMeshes.forEach(m => worldGroup.remove(m));
+  enemyMeshes.forEach(m => worldGroup.remove(m));
+  buildingMeshes = {}; wallMeshes = {}; characterMeshes = []; enemyMeshes = [];
 
-  const stoneMat = new THREE.MeshStandardMaterial({ color: lv >= 3 ? 0x334155 : 0x64748b, roughness: 0.75 });
-  const woodMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.8 });
-  const roofMat = new THREE.MeshStandardMaterial({ color: lv >= 4 ? 0x7e22ce : (lv >= 2 ? 0xb91c1c : 0x9a3412), roughness: 0.55 });
-  const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.2 });
-  const winMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+  if (currentZone === "village") {
+    state.buildings.forEach(b => createBuildingMesh(b));
+    state.walls.forEach(w => createWallMesh(w));
 
-  const plat = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.32, 4.0), stoneMat);
-  plat.position.y = 0.16; plat.receiveShadow = true; grp.add(plat);
+    // Hero
+    const heroMesh = createGoblin3D(0x22c55e, 0x991b1b, true);
+    heroMesh.position.set(0, 0, 3);
+    worldGroup.add(heroMesh);
+    characterMeshes.push({ mesh: heroMesh, type: "hero" });
 
-  if (bCfg.id === "townhall") {
-    const h = 2.2 + Math.min(3, lv * 0.35);
-    const keep = new THREE.Mesh(new THREE.BoxGeometry(3.8, h, 3.8), stoneMat);
-    keep.position.y = h / 2 + 0.3; keep.castShadow = true; grp.add(keep);
-
-    const door = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.4, 0.2), woodMat);
-    door.position.set(0, 1.0, 1.92); grp.add(door);
-    [-1.1, 1.1].forEach(wx => {
-      const win = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.65, 0.2), winMat);
-      win.position.set(wx, 1.6, 1.92); grp.add(win);
-    });
-
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(3.1, 2.2, 4), roofMat);
-    roof.position.y = h + 1.35; roof.rotation.y = Math.PI / 4; roof.castShadow = true; grp.add(roof);
-
-    [[-1.9, -1.9], [1.9, -1.9], [-1.9, 1.9], [1.9, 1.9]].forEach(([tx, tz]) => {
-      const t = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.65, h + 0.8, 12), stoneMat);
-      t.position.set(tx, (h + 0.8) / 2 + 0.2, tz); t.castShadow = true; grp.add(t);
-      const tr = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.2, 12), lv >= 2 ? goldMat : roofMat);
-      tr.position.set(tx, h + 1.55, tz); grp.add(tr);
-    });
-  } else if (bCfg.id === "cannon") {
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.7, 0.8, 12), stoneMat);
-    base.position.y = 0.65; base.castShadow = true; grp.add(base);
-    const turret = new THREE.Group();
-    turret.position.y = 1.35;
-    const barrel = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.45, 0.55, 2.1, 12),
-      new THREE.MeshStandardMaterial({ color: lv >= 2 ? 0xfbbf24 : 0x1e293b, metalness: 0.8, roughness: 0.25 })
-    );
-    barrel.rotation.x = Math.PI / 2.2;
-    barrel.position.z = 0.5;
-    barrel.castShadow = true;
-    turret.add(barrel);
-    grp.add(turret);
-    cannonTurret = turret;
-  } else if (bCfg.id === "archertower") {
-    for (const [lx, lz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 3.6, 8), woodMat);
-      leg.position.set(lx, 1.9, lz); leg.castShadow = true; grp.add(leg);
-    }
-    const deck = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.4, 2.8), stoneMat);
-    deck.position.y = 3.6; deck.castShadow = true; grp.add(deck);
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(2.2, 1.3, 4), roofMat);
-    roof.position.y = 4.6; roof.rotation.y = Math.PI / 4; grp.add(roof);
-  } else if (bCfg.id === "builderhut") {
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.8, 2.6), woodMat);
-    cabin.position.y = 1.2; cabin.castShadow = true; grp.add(cabin);
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(2.3, 1.4, 4), roofMat);
-    roof.position.y = 2.75; roof.rotation.y = Math.PI / 4; grp.add(roof);
-  } else if (bCfg.id === "goldmine" || bCfg.id === "lumber" || bCfg.id === "blacksmith") {
-    const body = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.0 + lv * 0.15, 2.8), bCfg.id === "lumber" ? woodMat : stoneMat);
-    body.position.y = (2.0 + lv * 0.15) / 2 + 0.3; body.castShadow = true; grp.add(body);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.4, 3.0), roofMat);
-    roof.position.y = 2.4 + lv * 0.15; grp.add(roof);
-    const stack = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 2.4 + lv * 0.25, 10), stoneMat);
-    stack.position.set(1.0, 2.8 + lv * 0.15, -0.7); stack.castShadow = true; grp.add(stack);
-  } else if (bCfg.id === "monsterlab") {
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.3, 1.2, 16), new THREE.MeshStandardMaterial({ color: 0x3b0764 }));
-    base.position.y = 0.8; base.castShadow = true; grp.add(base);
-    const dome = new THREE.Mesh(
-      new THREE.SphereGeometry(1.9, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2),
-      new THREE.MeshStandardMaterial({ color: 0xc084fc, transparent: true, opacity: 0.72, roughness: 0.1 })
-    );
-    dome.position.y = 1.4; grp.add(dome);
-    const egg = new THREE.Mesh(new THREE.SphereGeometry(0.6, 12, 12), goldMat);
-    egg.scale.y = 1.35; egg.position.y = 1.9; grp.add(egg);
-  } else if (bCfg.id === "farm") {
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.75, 1.8, 12), new THREE.MeshStandardMaterial({ color: 0xfef3c7 }));
-    stem.position.y = 1.1; stem.castShadow = true; grp.add(stem);
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(1.9, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xe11d48 }));
-    cap.position.y = 1.9; cap.castShadow = true; grp.add(cap);
-  } else {
-    const hall = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.9, 2.8), new THREE.MeshStandardMaterial({ color: 0x1d4ed8 }));
-    hall.position.y = 1.15; hall.castShadow = true; grp.add(hall);
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(2.5, 1.5, 4), goldMat);
-    roof.position.y = 2.8; roof.rotation.y = Math.PI / 4; grp.add(roof);
-  }
-
-  worldGroup.add(grp);
-  buildingMeshes[bCfg.id] = grp;
-}
-
-function createFierceGoblin3D(opts) {
-  const grp = new THREE.Group();
-  const s = opts.scale || 1;
-  grp.scale.set(s, s, s);
-
-  const skinMat = new THREE.MeshStandardMaterial({ color: opts.skin || 0x3b8c39, roughness: 0.5 });
-  const skinDarkMat = new THREE.MeshStandardMaterial({ color: 0x1e4d1c, roughness: 0.6 });
-  const leatherMat = new THREE.MeshStandardMaterial({ color: opts.armor || 0x6b3e1e, roughness: 0.75 });
-  const beltMat = new THREE.MeshStandardMaterial({ color: 0x3b1d0c, roughness: 0.8 });
-  const metalMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.8, roughness: 0.25 });
-
-  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.88, 14), skinMat);
-  torso.position.y = 0.86; torso.castShadow = true; grp.add(torso);
-
-  const tunic = new THREE.Mesh(new THREE.CylinderGeometry(0.49, 0.56, 0.44, 14), leatherMat);
-  tunic.position.y = 0.6; grp.add(tunic);
-
-  const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.51, 0.51, 0.14, 14), beltMat);
-  belt.position.y = 0.78; grp.add(belt);
-  const buckle = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.03, 8, 16), metalMat);
-  buckle.position.set(0, 0.78, 0.51); grp.add(buckle);
-
-  if (opts.isHero) {
-    const sack = new THREE.Mesh(
-      new THREE.DodecahedronGeometry(0.36, 1),
-      new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.85 })
-    );
-    sack.position.set(0, 1.0, -0.48);
-    sack.castShadow = true;
-    grp.add(sack);
-  }
-
-  if (opts.isBuilder) {
-    const helm = new THREE.Mesh(
-      new THREE.SphereGeometry(0.55, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2),
-      new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.4, roughness: 0.3 })
-    );
-    helm.position.set(0, 1.82, 0.04);
-    grp.add(helm);
-  }
-
-  [-0.5, 0.5].forEach((sx, idx) => {
-    const pad = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 10, 0, Math.PI * 2, 0, Math.PI / 2), leatherMat);
-    pad.position.set(sx, 1.24, 0);
-    pad.rotation.z = idx === 0 ? 0.35 : -0.35;
-    grp.add(pad);
-  });
-
-  const headGroup = new THREE.Group();
-  headGroup.position.set(0, 1.66, 0.04);
-
-  const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.52, 18, 18), skinMat);
-  cranium.scale.set(1.04, 0.96, 1.02); cranium.castShadow = true; headGroup.add(cranium);
-
-  const brow = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.12, 0.25), skinDarkMat);
-  brow.position.set(0, 0.14, 0.44); headGroup.add(brow);
-
-  const eyeWhite = new THREE.MeshBasicMaterial({ color: 0xfefce8 });
-  const eyeAmber = new THREE.MeshBasicMaterial({ color: 0xd97706 });
-  const pupilMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
-  [-0.19, 0.19].forEach(ex => {
-    const ew = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 10), eyeWhite);
-    ew.position.set(ex, 0.04, 0.44); headGroup.add(ew);
-    const ei = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), eyeAmber);
-    ei.position.set(ex, 0.04, 0.51); headGroup.add(ei);
-    const ep = new THREE.Mesh(new THREE.SphereGeometry(0.038, 8, 8), pupilMat);
-    ep.position.set(ex, 0.04, 0.55); headGroup.add(ep);
-  });
-
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), skinMat);
-  nose.scale.set(0.9, 1.2, 1.35); nose.position.set(0, -0.06, 0.54); headGroup.add(nose);
-
-  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 0.15), new THREE.MeshBasicMaterial({ color: 0x142612 }));
-  mouth.position.set(0, -0.22, 0.46); headGroup.add(mouth);
-
-  const fangMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  [-0.13, 0.13].forEach(fx => {
-    const fang = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.1, 6), fangMat);
-    fang.position.set(fx, -0.17, 0.51); headGroup.add(fang);
-  });
-
-  const earGeo = new THREE.ConeGeometry(0.2, 0.78, 8);
-  const earL = new THREE.Mesh(earGeo, skinMat);
-  earL.position.set(-0.72, 0.06, -0.05); earL.rotation.z = Math.PI / 2.2; headGroup.add(earL);
-  const earR = new THREE.Mesh(earGeo, skinMat);
-  earR.position.set(0.72, 0.06, -0.05); earR.rotation.z = -Math.PI / 2.2; headGroup.add(earR);
-
-  grp.add(headGroup);
-
-  const legGeo = new THREE.CylinderGeometry(0.15, 0.15, 0.52, 10);
-  const legL = new THREE.Mesh(legGeo, skinMat);
-  legL.position.set(-0.22, 0.26, 0); legL.castShadow = true; grp.add(legL);
-  const legR = new THREE.Mesh(legGeo, skinMat);
-  legR.position.set(0.22, 0.26, 0); legR.castShadow = true; grp.add(legR);
-
-  const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.65, 8), skinMat);
-  armL.position.set(-0.56, 0.9, 0.05); armL.rotation.z = 0.2; grp.add(armL);
-
-  const armPivot = new THREE.Group();
-  armPivot.position.set(0.56, 1.12, 0);
-
-  if (opts.isBuilder) {
-    const hStick = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.9, 8), leatherMat);
-    hStick.position.set(0, 0.25, 0.25); hStick.rotation.x = Math.PI / 4; armPivot.add(hStick);
-    const hHead = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.48), metalMat);
-    hHead.position.set(0, 0.58, 0.52); armPivot.add(hHead);
-  } else {
-    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 1.05, 8), metalMat);
-    handle.position.set(0, 0.22, 0.28); handle.rotation.x = Math.PI / 4.2; armPivot.add(handle);
-    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.09, 0.22, 8), metalMat);
-    cup.position.set(0, 0.58, 0.58); cup.rotation.x = Math.PI / 4.2; armPivot.add(cup);
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.55, 10), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
-    flame.position.set(0, 0.85, 0.72); armPivot.add(flame);
-    grp.userData.flame = flame;
-  }
-
-  grp.add(armPivot);
-  return { group: grp, legL, legR, armPivot, flame: grp.userData.flame };
-}
-
-// ==================== BUILD SCENE & GAMEPLAY ====================
-let currentZone = "village";
-let heroObj = null;
-const player = {
-  x: 0, z: 5, speed: 0.17,
-  walkCycle: 0, isMoving: false,
-  slashTimer: 0, hp: 120, maxHp: 120
-};
-let nearbyInteract = null;
-
-function getHeroRank() {
-  let r = HERO_RANKS[0];
-  for (const x of HERO_RANKS) if (state.hero.level >= x.minLv) r = x;
-  return r;
-}
-function getMaxHeroHp() { return getHeroRank().bonusHp + (state.hero.level - 1) * 20; }
-function getHeroAtk() {
-  const r = getHeroRank();
-  const bs = 1 + (state.buildings.blacksmith.level - 1) * 0.1;
-  return Math.floor((14 + state.hero.level * 5 + r.bonusAtk + state.hero.weaponLv * 12) * bs);
-}
-
-function buildScene(zone) {
-  while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
-  animatedTrees = [];
-  animatedTorches = [];
-  animatedClouds = [];
-  builderWorkers3D = [];
-  buildingMeshes = {};
-  wallMeshes = {};
-  cannonTurret = null;
-  resourceNodes = [];
-  enemyEntities = [];
-  minionMeshes = [];
-  monsterMeshes = [];
-  projectiles3D = [];
-  slashWaves3D = [];
-
-  const isWild = (zone === "wild");
-  scene.background = new THREE.Color(isWild ? 0x261710 : (state.settings.dayTime === "night" ? 0x0b132b : 0x38bdf8));
-  scene.fog.color.setHex(isWild ? 0x261710 : (state.settings.dayTime === "night" ? 0x0b132b : 0x7dd3fc));
-  sunLight.intensity = isWild ? 1.1 : (state.settings.dayTime === "night" ? 0.35 : 1.45);
-
-  createRichEnvironment(isWild);
-
-  const r = getHeroRank();
-  heroObj = createFierceGoblin3D({ scale: 1.12, skin: r.skin, armor: r.armor, isHero: true });
-  heroObj.group.position.set(player.x, 0, player.z);
-  worldGroup.add(heroObj.group);
-
-  state.minions.forEach(m => {
-    const cfg = MINION_TYPES.find(t => t.type === m.type);
-    const mObj = createFierceGoblin3D({ scale: 0.72, skin: 0x3b8c39, armor: cfg ? cfg.armor : 0x2563eb });
-    worldGroup.add(mObj.group);
-    minionMeshes.push({ data: m, obj: mObj });
-  });
-
-  state.monsters.forEach(mon => {
-    const sp = MONSTER_SPECIES.find(s => s.id === mon.speciesId);
-    const sc = 0.75 + mon.stage * 0.35;
-    const mesh = new THREE.Mesh(
-      new THREE.DodecahedronGeometry(0.85 * sc, 1),
-      new THREE.MeshStandardMaterial({ color: sp.color, roughness: 0.4 })
-    );
-    mesh.castShadow = true;
-    worldGroup.add(mesh);
-    monsterMeshes.push({ data: mon, mesh });
-  });
-
-  if (!isWild) {
-    BUILDINGS_CFG.forEach(b => createBuilding3D(b));
-    state.walls.forEach(w => createWall3D(w));
-
-    const hut = state.buildings.builderhut;
-    for (let i = 0; i < state.buildersCount; i++) {
-      const bObj = createFierceGoblin3D({ scale: 0.68, skin: 0x4ade80, armor: 0xca8a04, isBuilder: true });
-      bObj.group.position.set(hut.x + (i - 1) * 0.9, 0, hut.z + 2.2);
-      worldGroup.add(bObj.group);
-      builderWorkers3D.push({ obj: bObj, idx: i, walkPhase: i });
-    }
-
-    const spots = [
-      {x: -20, z: -21, t: "tree"}, {x: 20, z: -21, t: "tree"},
-      {x: -21, z: -2, t: "tree"}, {x: -21, z: 16, t: "tree"},
-      {x: 21, z: -2, t: "tree"}, {x: 21, z: 16, t: "tree"},
-      {x: -19, z: -11, t: "gold"}, {x: 19, z: -11, t: "gold"},
-      {x: -18, z: 21, t: "gold"}, {x: 18, z: 21, t: "gold"}
-    ];
-    spots.forEach(s => {
-      const mesh = s.t === "tree" ? createTree3D(s.x, s.z) : createGoldVein3D(s.x, s.z);
-      resourceNodes.push({ x: s.x, z: s.z, type: s.t, hp: 3, mesh });
+    // Monsters
+    state.monsters.forEach((mon, idx) => {
+      const monMesh = createMonster3D(mon.speciesId);
+      monMesh.position.set(-3 + idx * 1.5, 0, 4);
+      worldGroup.add(monMesh);
+      characterMeshes.push({ mesh: monMesh, type: "monster" });
     });
   } else {
-    const pLv = state.hero.level;
-    for (let i = 0; i < 8; i++) {
-      const isBoss = i === 0;
-      const isTower = i === 1 || i === 2;
-      const ex = isTower ? (i === 1 ? -6 : 6) : ((Math.random() - 0.5) * 32);
-      const ez = isTower ? -10 : (-16 + Math.random() * 24);
-      const maxHp = isBoss ? (160 + pLv * 55) : (isTower ? (100 + pLv * 35) : (55 + pLv * 20));
+    // Raid Battle Ground
+    // Enemy central outpost
+    const enemyBase = { id: "e1", type: "townhall", level: 2, x: 0, z: -4 };
+    createBuildingMesh(enemyBase);
+    const enemyCannon = { id: "e2", type: "cannon", level: 1, x: 4, z: -2 };
+    createBuildingMesh(enemyCannon);
+    const enemyTower = { id: "e3", type: "archertower", level: 1, x: -4, z: -6 };
+    createBuildingMesh(enemyTower);
 
-      let meshObj;
-      if (isTower) {
-        const tg = new THREE.Group();
-        tg.position.set(ex, 0, ez);
-        const body = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 3.6, 10), new THREE.MeshStandardMaterial({ color: 0x475569 }));
-        body.position.y = 1.8; body.castShadow = true; tg.add(body);
-        const top = new THREE.Mesh(new THREE.ConeGeometry(1.5, 1.4, 10), new THREE.MeshStandardMaterial({ color: 0xdc2626 }));
-        top.position.y = 4.3; tg.add(top);
-        worldGroup.add(tg);
-        meshObj = { group: tg };
-      } else {
-        meshObj = createFierceGoblin3D({
-          scale: isBoss ? 1.45 : 0.95,
-          skin: 0xd97706,
-          armor: isBoss ? 0x991b1b : 0x1d4ed8
-        });
-        meshObj.group.position.set(ex, 0, ez);
-        worldGroup.add(meshObj.group);
-      }
-
-      enemyEntities.push({
-        x: ex, z: ez, hp: maxHp, maxHp,
-        atk: isBoss ? (14 + pLv * 4) : (isTower ? (10 + pLv * 3) : (6 + pLv * 2)),
-        attackCd: 60 + Math.floor(Math.random() * 40),
-        isBoss, isTower, obj: meshObj
-      });
-    }
+    // Deployable player forces
+    const troop = createGoblin3D(0x22c55e, 0x1d4ed8, false);
+    troop.position.set(0, 0, 8);
+    worldGroup.add(troop);
+    characterMeshes.push({ mesh: troop, type: "raid_troop" });
   }
 }
 
-// ==================== JOYSTICK + LAYOUT TAP ====================
-const joyZone = document.getElementById("joyZone");
-const joyKnob = document.getElementById("joyKnob");
-let joyActive = false;
-let joyVec = { x: 0, y: 0 };
-
-function handleJoy(cx, cy) {
-  const rect = joyZone.getBoundingClientRect();
-  let dx = cx - (rect.left + rect.width / 2);
-  let dy = cy - (rect.top + rect.height / 2);
-  const dist = Math.hypot(dx, dy);
-  const maxR = 36;
-  if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
-  joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-  joyVec.x = dx / maxR;
-  joyVec.y = dy / maxR;
-}
-
-joyZone.addEventListener("touchstart", e => { e.preventDefault(); joyActive = true; handleJoy(e.touches[0].clientX, e.touches[0].clientY); });
-joyZone.addEventListener("touchmove", e => { e.preventDefault(); if (joyActive) handleJoy(e.touches[0].clientX, e.touches[0].clientY); });
-joyZone.addEventListener("touchend", () => { joyActive = false; joyVec = { x: 0, y: 0 }; joyKnob.style.transform = "translate(0,0)"; });
-
+// ==================== INTERACTION & RAYCASTING ====================
 const raycaster = new THREE.Raycaster();
-const mouseVec = new THREE.Vector2();
-const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const mouse = new THREE.Vector2();
+const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+
+let isDraggingCam = false;
+let previousMousePosition = { x: 0, y: 0 };
+let camPan = { x: 0, z: 0 };
+
+function updateCameraPos() {
+  camera.position.set(camPan.x, camDist * 0.8, camPan.z + camDist);
+  camera.lookAt(camPan.x, 0, camPan.z);
+}
 
 renderer.domElement.addEventListener("pointerdown", e => {
-  if (currentZone !== "village") return;
-  mouseVec.x = (e.clientX / window.innerWidth) * 2 - 1;
-  mouseVec.y = -(e.clientY / window.innerHeight) * 2 + 1;
-  raycaster.setFromCamera(mouseVec, camera);
-  const hit = new THREE.Vector3();
-  if (!raycaster.ray.intersectPlane(groundPlane, hit)) return;
+  isDraggingCam = true;
+  previousMousePosition = { x: e.clientX, y: e.clientY };
 
-  let tappedItem = null;
-  for (const b of BUILDINGS_CFG) {
-    const st = state.buildings[b.id];
-    if (Math.hypot(hit.x - st.x, hit.z - st.z) < 2.6) {
-      tappedItem = { kind: "building", id: b.id, cfg: b };
-      break;
-    }
-  }
-  if (!tappedItem) {
-    for (const w of state.walls) {
-      if (Math.hypot(hit.x - w.x, hit.z - w.z) < 1.8) {
-        tappedItem = { kind: "wall", id: w.id, wall: w };
-        break;
-      }
-    }
-  }
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(mouse, camera);
 
-  if (editMode) {
-    if (tappedItem) {
-      selectedLayoutObj = tappedItem;
-      showToast("📍 تم تحديد العنصر! اضغط الآن على المكان الجديد لنقله.");
-    } else if (selectedLayoutObj) {
-      const nx = Math.round(Math.max(-22, Math.min(22, hit.x)));
-      const nz = Math.round(Math.max(-13, Math.min(22, hit.z)));
-      if (selectedLayoutObj.kind === "building") {
-        state.buildings[selectedLayoutObj.id].x = nx;
-        state.buildings[selectedLayoutObj.id].z = nz;
-        buildingMeshes[selectedLayoutObj.id].position.set(nx, 0, nz);
-      } else {
-        selectedLayoutObj.wall.x = nx;
-        selectedLayoutObj.wall.z = nz;
-        wallMeshes[selectedLayoutObj.id].position.set(nx, 0, nz);
-      }
-      selectedLayoutObj = null;
-      saveGame();
-      showToast("✅ تم وضع العنصر بنجاح!");
+  const intersection = new THREE.Vector3();
+  if (raycaster.ray.intersectPlane(plane, intersection)) {
+    if (placingItem) {
+      placingItem.x = Math.round(intersection.x);
+      placingItem.z = Math.round(intersection.z);
+      if (placingItem.mesh) placingItem.mesh.position.set(placingItem.x, 0, placingItem.z);
+      return;
     }
-  } else if (tappedItem) {
-    if (tappedItem.kind === "building") openBuildingModal(tappedItem.cfg);
-    else openWallModal(tappedItem.wall);
+
+    // Tap selection
+    let clickedB = null;
+    state.buildings.forEach(b => {
+      if (Math.hypot(intersection.x - b.x, intersection.z - b.z) < 2.5) clickedB = b;
+    });
+    if (clickedB) {
+      selectBuilding(clickedB);
+    } else {
+      deselectBuilding();
+    }
   }
 });
 
-// ==================== COMBAT & SMART INTERACTION ====================
-function spawnDmgLabel(x, y, z, text, color) {
-  floatingDOM.push({ x, y, z, text, color, life: 45 });
+renderer.domElement.addEventListener("pointermove", e => {
+  if (isDraggingCam) {
+    const deltaX = e.clientX - previousMousePosition.x;
+    const deltaY = e.clientY - previousMousePosition.y;
+    camPan.x -= deltaX * 0.04;
+    camPan.z -= deltaY * 0.04;
+    updateCameraPos();
+    previousMousePosition = { x: e.clientX, y: e.clientY };
+  }
+});
+
+renderer.domElement.addEventListener("pointerup", () => { isDraggingCam = false; });
+
+// ==================== HAMMER & PLACEMENT SYSTEM ====================
+function toggleBuildTray() {
+  const tray = document.getElementById("buildTray");
+  const open = tray.style.display === "flex";
+  tray.style.display = open ? "none" : "flex";
+  if (!open) renderBuildTray();
 }
 
-function spawnFireSlashWave(x, z, rotY) {
-  const ring = new THREE.Mesh(
-    new THREE.RingGeometry(1.2, 2.5, 24, 1, -0.8, 1.6),
-    new THREE.MeshBasicMaterial({ color: 0xf97316, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
-  );
-  ring.rotation.x = -Math.PI / 2;
-  ring.rotation.z = rotY - Math.PI / 2;
-  ring.position.set(x, 0.4, z);
-  worldGroup.add(ring);
-  slashWaves3D.push({ mesh: ring, life: 14 });
+function renderBuildTray() {
+  const container = document.getElementById("buildTrayItems");
+  container.innerHTML = BUILD_CATALOG.map(item => `
+    <div class="build-item-card" onclick="startBuildingPlacement('${item.id}')">
+      <div class="build-item-icon">${item.icon}</div>
+      <div class="build-item-name">${item.name}</div>
+      <div class="build-item-cost">🪙 ${item.costG} | 🪵 ${item.costW}</div>
+    </div>
+  `).join("");
 }
 
-function heroAttack() {
-  if (editMode) return showToast("📐 أوقف وضع التصميم أولاً!");
-
-  if (currentZone === "village" && nearbyInteract) {
-    triggerInteract();
+function startBuildingPlacement(type) {
+  const cfg = BUILD_CATALOG.find(c => c.id === type);
+  if (state.gold < cfg.costG || state.wood < cfg.costW) {
+    showToast("❌ موارد غير كافية للبناء!");
+    return;
+  }
+  if (getFreeBuilders() <= 0) {
+    showToast("👷 جميع العمال مشغولون حالياً!");
     return;
   }
 
-  player.slashTimer = 14;
-  spawnFireSlashWave(player.x, player.z, heroObj.group.rotation.y);
-  const atk = getHeroAtk();
+  toggleBuildTray();
+  placingItem = { type, x: 0, z: 0, cfg };
 
-  if (currentZone === "village") {
-    resourceNodes.forEach((n, idx) => {
-      if (Math.hypot(player.x - n.x, player.z - n.z) < 3.8) {
-        n.hp -= 1;
-        n.mesh.scale.set(1.18, 0.82, 1.18);
-        setTimeout(() => { if (n.mesh) n.mesh.scale.set(1, 1, 1); }, 120);
-        spawnDmgLabel(n.x, 2.2, n.z, n.type === "tree" ? "+12 🪵" : "+12 🪙", "#fbbf24");
-        if (n.type === "tree") state.wood += 12; else state.gold += 12;
-        if (n.hp <= 0) {
-          worldGroup.remove(n.mesh);
-          const ox = n.x, oz = n.z, ot = n.type;
-          resourceNodes.splice(idx, 1);
-          setTimeout(() => {
-            if (currentZone === "village") {
-              const m = ot === "tree" ? createTree3D(ox, oz) : createGoldVein3D(ox, oz);
-              resourceNodes.push({ x: ox, z: oz, type: ot, hp: 3, mesh: m });
-            }
-          }, 12000);
-        }
-        saveGame(); updateHud();
-      }
-    });
-  } else {
-    let closest = null;
-    let bestDist = 4.5;
-    enemyEntities.forEach(en => {
-      const d = Math.hypot(player.x - en.x, player.z - en.z);
-      if (d < bestDist) { bestDist = d; closest = en; }
-    });
-    if (closest) {
-      heroObj.group.rotation.y = Math.atan2(closest.x - player.x, closest.z - player.z);
-    }
+  // Preview ghost
+  const g = new THREE.Group();
+  const box = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.5, 3.2), new THREE.MeshBasicMaterial({ color: 0x16a34a, transparent: true, opacity: 0.6 }));
+  box.position.y = 0.75; g.add(box);
+  worldGroup.add(g);
+  placingItem.mesh = g;
 
-    enemyEntities.forEach(en => {
-      if (Math.hypot(player.x - en.x, player.z - en.z) < 4.3) {
-        damageEnemy(en, atk);
-      }
-    });
-
-    if (enemyEntities.length > 0) {
-      let target = enemyEntities[0];
-      let bd = Infinity;
-      enemyEntities.forEach(e => {
-        const d = Math.hypot(player.x - e.x, player.z - e.z);
-        if (d < bd) { bd = d; target = e; }
-      });
-
-      minionMeshes.forEach(mm => {
-        const mAtk = Math.floor(mm.data.baseAtk + mm.data.level * 4 + mm.data.gearLv * 6);
-        spawnProjectile3D(mm.obj.group.position.x, 1, mm.obj.group.position.z, target, mAtk, 0xfef08a, false);
-      });
-      monsterMeshes.forEach(mon => {
-        const sp = MONSTER_SPECIES.find(s => s.id === mon.data.speciesId);
-        const monAtk = Math.floor(sp.baseAtk * (1 + mon.data.stage * 0.75) + mon.data.level * 4);
-        spawnProjectile3D(mon.mesh.position.x, 1.2, mon.mesh.position.z, target, monAtk, 0xf97316, false);
-      });
-    }
-  }
+  document.getElementById("placeOverlay").style.display = "flex";
+  showToast("📍 حدد موقع المبنى ثم اضغط وضع!");
 }
 
-function spawnProjectile3D(x, y, z, target, dmg, colorHex, isEnemy) {
-  const mesh = new THREE.Mesh(
-    new THREE.SphereGeometry(0.24, 8, 8),
-    new THREE.MeshBasicMaterial({ color: colorHex })
-  );
-  mesh.position.set(x, y, z);
-  worldGroup.add(mesh);
-  projectiles3D.push({ mesh, target, dmg, isEnemy, speed: isEnemy ? 0.22 : 0.36 });
-}
+function confirmPlacement() {
+  if (!placingItem) return;
+  state.gold -= placingItem.cfg.costG;
+  state.wood -= placingItem.cfg.costW;
 
-function damageEnemy(en, dmg) {
-  if (!enemyEntities.includes(en)) return;
-  en.hp -= dmg;
-  spawnDmgLabel(en.x, 2.7, en.z, `-${dmg}`, "#ef4444");
-  if (en.hp <= 0) {
-    const g = en.isBoss ? 150 : (en.isTower ? 85 : 40);
-    const f = en.isBoss ? 110 : 28;
-    const xp = en.isBoss ? 90 : 25;
-    state.gold += g; state.food += f;
-    addHeroXp(xp);
-    spawnDmgLabel(en.x, 3.5, en.z, `+${g}🪙 +${xp}XP`, "#4ade80");
-
-    if (en.isBoss && state.eggs.length < 4 && Math.random() < 0.6) {
-      const pool = ["slime", "wolf", "spider", "ogre", "dragon"];
-      const rIdx = Math.min(pool.length - 1, Math.floor(getHeroRank().id / 2));
-      const spId = pool[Math.floor(Math.random() * (rIdx + 1))];
-      state.eggs.push({ id: Date.now(), speciesId: spId, end: 0, hatching: false });
-      showToast(`🥚 غنمت بيضة ${MONSTER_SPECIES.find(s => s.id === spId).name}!`);
-    }
-
-    worldGroup.remove(en.obj.group);
-    enemyEntities.splice(enemyEntities.indexOf(en), 1);
-    if (enemyEntities.length === 0) {
-      showToast("🏆 انتصار ساحق! تم تدمير المعسكر!");
-      setTimeout(() => { if (currentZone === "wild") buildScene("wild"); }, 3500);
-    }
-    saveGame(); updateHud();
-  }
-}
-
-function hurtPlayer(dmg) {
-  player.hp -= dmg;
-  spawnDmgLabel(player.x, 2.8, player.z, `-${dmg} ❤️`, "#fca5a5");
-  if (player.hp <= 0) {
-    currentZone = "village";
-    player.x = 0; player.z = 5;
-    player.hp = getMaxHeroHp();
-    buildScene("village");
-    showToast("💀 سقطت في المعركة! عدت للقرية للتعافي.");
-  }
-  updateHud();
-}
-
-function triggerInteract() {
-  if (!nearbyInteract) return;
-  if (nearbyInteract.type === "portal_to_wild") {
-    currentZone = "wild";
-    player.x = 0; player.z = 20;
-    player.maxHp = getMaxHeroHp(); player.hp = player.maxHp;
-    buildScene("wild");
-    showToast("⚔️ دخلت ساحة الغارات!");
-  } else if (nearbyInteract.type === "portal_to_village") {
-    currentZone = "village";
-    player.x = 0; player.z = -20;
-    player.hp = getMaxHeroHp();
-    buildScene("village");
-    showToast("🏰 عدت إلى قريتك!");
-  } else if (nearbyInteract.type === "building") {
-    openBuildingModal(nearbyInteract.building);
-  }
-}
-
-// ==================== MAIN 3D ANIMATION LOOP ====================
-const labelsLayer = document.getElementById("labelsLayer");
-
-function animate() {
-  requestAnimationFrame(animate);
-  const now = Date.now() * 0.003;
-  const nowMs = Date.now();
-
-  animatedClouds.forEach(c => {
-    c.position.x += 0.015;
-    if (c.position.x > 55) c.position.x = -55;
-  });
-  animatedTrees.forEach(t => {
-    t.crown.rotation.z = Math.sin(now + t.phase) * 0.07;
-    t.crown.rotation.x = Math.cos(now * 0.8 + t.phase) * 0.05;
-  });
-  animatedTorches.forEach(tr => {
-    tr.flame.scale.y = 0.85 + Math.sin(now * 6 + tr.phase) * 0.25;
-    tr.light.intensity = 1.2 + Math.sin(now * 7 + tr.phase) * 0.35;
-  });
-
-  if (cannonTurret) cannonTurret.rotation.y = Math.sin(now * 0.6) * 0.8;
-
-  if (currentZone === "village" && builderWorkers3D.length > 0) {
-    const activeJobs = [];
-    Object.entries(state.buildings).forEach(([k, v]) => { if (v.end > nowMs) activeJobs.push({ x: v.x, z: v.z }); });
-    state.walls.forEach(w => { if (w.end > nowMs) activeJobs.push({ x: w.x, z: w.z }); });
-
-    const hut = state.buildings.builderhut;
-    builderWorkers3D.forEach((bw, idx) => {
-      const job = activeJobs[idx];
-      const tx = job ? job.x + 1.8 : hut.x + (idx - 1) * 1.1;
-      const tz = job ? job.z + 1.8 : hut.z + 2.4;
-      const dx = tx - bw.obj.group.position.x;
-      const dz = tz - bw.obj.group.position.z;
-      const dist = Math.hypot(dx, dz);
-
-      if (dist > 0.35) {
-        bw.obj.group.position.x += (dx / dist) * 0.09;
-        bw.obj.group.position.z += (dz / dist) * 0.09;
-        bw.obj.group.rotation.y = Math.atan2(dx, dz);
-        bw.walkPhase += 0.3;
-        bw.obj.legL.rotation.x = Math.sin(bw.walkPhase) * 0.6;
-        bw.obj.legR.rotation.x = -Math.sin(bw.walkPhase) * 0.6;
-      } else {
-        bw.obj.legL.rotation.x = 0;
-        bw.obj.legR.rotation.x = 0;
-        if (job) {
-          bw.obj.group.rotation.y = Math.atan2(job.x - bw.obj.group.position.x, job.z - bw.obj.group.position.z);
-          bw.obj.armPivot.rotation.x = Math.sin(now * 10) * 1.1;
-        } else {
-          bw.obj.armPivot.rotation.x = 0;
-        }
-      }
-    });
-  }
-
-  let mx = joyVec.x;
-  let mz = joyVec.y;
-  if (mx !== 0 || mz !== 0) {
-    const cos = Math.cos(camAngle), sin = Math.sin(camAngle);
-    const rx = mx * cos - mz * sin;
-    const rz = mx * sin + mz * cos;
-    mx = rx; mz = rz;
-  }
-
-  player.isMoving = (Math.hypot(mx, mz) > 0.05);
-  if (player.isMoving) {
-    let nx = Math.max(-24, Math.min(24, player.x + mx * player.speed));
-    let nz = Math.max(-24, Math.min(24, player.z + mz * player.speed));
-    if (currentZone === "village" && Math.abs(nz - (-17.5)) < 1.8 && Math.abs(nx) > 2.1) {
-      nz = player.z;
-    }
-    player.x = nx; player.z = nz;
-    player.walkCycle += 0.28;
-    heroObj.group.rotation.y = Math.atan2(mx, mz);
-  } else {
-    player.walkCycle = 0;
-  }
-
-  if (heroObj) {
-    heroObj.group.position.set(player.x, 0, player.z);
-    const swing = player.isMoving ? Math.sin(player.walkCycle) * 0.65 : 0;
-    heroObj.legL.rotation.x = swing;
-    heroObj.legR.rotation.x = -swing;
-    if (heroObj.flame) heroObj.flame.scale.y = 0.9 + Math.sin(now * 8) * 0.25;
-    if (player.slashTimer > 0) {
-      heroObj.armPivot.rotation.x = Math.sin(player.slashTimer * 0.4) * 1.4;
-      player.slashTimer--;
-    } else {
-      heroObj.armPivot.rotation.x = -swing * 0.35;
-    }
-  }
-
-  slashWaves3D.forEach((sw, i) => {
-    sw.mesh.scale.addScalar(0.12);
-    sw.mesh.material.opacity -= 0.065;
-    sw.life--;
-    if (sw.life <= 0) { worldGroup.remove(sw.mesh); slashWaves3D.splice(i, 1); }
-  });
-
-  minionMeshes.forEach((mm, i) => {
-    const ang = i * 1.1 + now * 0.4;
-    const dist = 2.1 + Math.floor(i / 5) * 1.2;
-    const tx = player.x - Math.cos(ang) * dist;
-    const tz = player.z - Math.sin(ang) * dist;
-    mm.obj.group.position.x += (tx - mm.obj.group.position.x) * 0.1;
-    mm.obj.group.position.z += (tz - mm.obj.group.position.z) * 0.1;
-    mm.obj.group.rotation.y = heroObj.group.rotation.y;
-  });
-
-  monsterMeshes.forEach((mon, i) => {
-    const ang = -i * 1.3 - now * 0.4;
-    const dist = 2.5 + i * 0.9;
-    const tx = player.x + Math.cos(ang) * dist;
-    const tz = player.z + Math.sin(ang) * dist;
-    mon.mesh.position.x += (tx - mon.mesh.position.x) * 0.08;
-    mon.mesh.position.z += (tz - mon.mesh.position.z) * 0.08;
-    mon.mesh.position.y = 0.85 + Math.abs(Math.sin(now * 2 + i)) * 0.35;
-  });
-
-  if (currentZone === "wild") {
-    enemyEntities.forEach(en => {
-      if (en.attackCd > 0) en.attackCd--;
-      const d = Math.hypot(player.x - en.x, player.z - en.z);
-      if (!en.isTower && d < 12 && d > 2.2) {
-        en.x += ((player.x - en.x) / d) * 0.055;
-        en.z += ((player.z - en.z) / d) * 0.055;
-        en.obj.group.position.set(en.x, 0, en.z);
-        en.obj.group.rotation.y = Math.atan2(player.x - en.x, player.z - en.z);
-      }
-      const range = en.isTower ? 11 : 3.0;
-      if (d <= range && en.attackCd <= 0) {
-        en.attackCd = en.isTower ? 90 : 75;
-        if (en.isTower) spawnProjectile3D(en.x, 3.5, en.z, null, en.atk, 0xef4444, true);
-        else hurtPlayer(en.atk);
-      }
-    });
-  } else {
-    player.maxHp = getMaxHeroHp();
-    if (player.hp < player.maxHp) player.hp = Math.min(player.maxHp, player.hp + 0.25);
-  }
-
-  projectiles3D.forEach((p, idx) => {
-    const tx = p.isEnemy ? player.x : (p.target ? p.target.x : 0);
-    const tz = p.isEnemy ? player.z : (p.target ? p.target.z : 0);
-    if (!p.isEnemy && !enemyEntities.includes(p.target)) {
-      worldGroup.remove(p.mesh); projectiles3D.splice(idx, 1); return;
-    }
-    const dx = tx - p.mesh.position.x;
-    const dz = tz - p.mesh.position.z;
-    const d = Math.hypot(dx, dz);
-    if (d < 0.7) {
-      if (p.isEnemy) hurtPlayer(p.dmg);
-      else damageEnemy(p.target, p.dmg);
-      worldGroup.remove(p.mesh);
-      projectiles3D.splice(idx, 1);
-    } else {
-      p.mesh.position.x += (dx / d) * p.speed;
-      p.mesh.position.z += (dz / d) * p.speed;
-    }
-  });
-
-  // AUTOMATIC SMOOTH CAMERA FOLLOW (Moves smoothly with Goblin)
-  const targetCamX = player.x + Math.sin(camAngle) * (camDist * 0.72);
-  const targetCamZ = player.z + Math.cos(camAngle) * (camDist * 0.72);
-  camera.position.x += (targetCamX - camera.position.x) * 0.14;
-  camera.position.y += (camDist * 0.76 - camera.position.y) * 0.14;
-  camera.position.z += (targetCamZ - camera.position.z) * 0.14;
-  camera.lookAt(player.x, 0.9, player.z);
-
-  nearbyInteract = null;
-  const ibtn = document.getElementById("interactBtn");
-  if (currentZone === "village" && !editMode) {
-    if (Math.hypot(player.x - 0, player.z - (-25)) < 3.4) {
-      nearbyInteract = { type: "portal_to_wild" };
-      ibtn.textContent = "⚔️ خروج للغارة";
-      ibtn.style.display = "block";
-    } else {
-      for (const b of BUILDINGS_CFG) {
-        const st = state.buildings[b.id];
-        if (Math.hypot(player.x - st.x, player.z - st.z) < 3.8) {
-          nearbyInteract = { type: "building", building: b };
-          ibtn.textContent = `🔨 ${b.name}`;
-          ibtn.style.display = "block";
-          break;
-        }
-      }
-    }
-  } else if (currentZone === "wild") {
-    if (Math.hypot(player.x - 0, player.z - 23) < 3.4) {
-      nearbyInteract = { type: "portal_to_village" };
-      ibtn.textContent = "🏰 عودة للقرية";
-      ibtn.style.display = "block";
-    }
-  }
-  if (!nearbyInteract) ibtn.style.display = "none";
-
-  updateScreenLabels();
-  renderer.render(scene, camera);
-}
-
-function projectToScreen(x, y, z) {
-  const v = new THREE.Vector3(x, y, z);
-  v.project(camera);
-  if (v.z > 1) return null;
-  return {
-    x: (v.x * 0.5 + 0.5) * window.innerWidth,
-    y: (-(v.y * 0.5) + 0.5) * window.innerHeight
+  const newB = {
+    id: "b_" + Date.now(),
+    type: placingItem.type,
+    level: 1,
+    x: placingItem.x,
+    z: placingItem.z,
+    end: Date.now() + placingItem.cfg.time * 1000,
+    stored: 0
   };
+  state.buildings.push(newB);
+  worldGroup.remove(placingItem.mesh);
+  placingItem = null;
+
+  document.getElementById("placeOverlay").style.display = "none";
+  saveGame(); buildScene(); updateHud();
+  showToast("🔨 بدأ العامل في بناء المنشأة!");
 }
 
-function updateScreenLabels() {
-  let html = "";
-  const now = Date.now();
-  const heroPos = projectToScreen(player.x, 2.75, player.z);
-  if (heroPos) {
-    html += `<div class="world-label" style="left:${heroPos.x}px; top:${heroPos.y}px; color:#fde047;">${getHeroRank().name}</div>`;
-  }
-
-  if (currentZone === "village") {
-    BUILDINGS_CFG.forEach(b => {
-      const st = state.buildings[b.id];
-      const p = projectToScreen(st.x, 3.8, st.z);
-      if (p) {
-        const rem = Math.max(0, Math.ceil((st.end - now) / 1000));
-        html += `<div class="world-label" style="left:${p.x}px; top:${p.y}px;">${b.name} Lv.${st.level}${rem > 0 ? `<div class="timer-pill">👷⏳ ${rem}ث</div>` : ''}</div>`;
-      }
-    });
-    state.walls.forEach(w => {
-      if (w.end > now) {
-        const wp = projectToScreen(w.x, 2.8, w.z);
-        const rem = Math.ceil((w.end - now) / 1000);
-        if (wp) html += `<div class="world-label timer-pill" style="left:${wp.x}px; top:${wp.y}px;">🧱⏳ ${rem}ث</div>`;
-      }
-    });
-    const gateP = projectToScreen(0, 5.1, -25.5);
-    if (gateP) html += `<div class="world-label" style="left:${gateP.x}px; top:${gateP.y}px; background:#991b1b;">⚔️ بوابة الغارات</div>`;
-  } else {
-    enemyEntities.forEach(en => {
-      const p = projectToScreen(en.x, en.isTower ? 5.2 : 2.8, en.z);
-      if (p) {
-        const pct = Math.max(0, Math.round((en.hp / en.maxHp) * 100));
-        html += `<div class="world-label" style="left:${p.x}px; top:${p.y}px; background:#7f1d1d;">${en.isBoss ? '👑 زعيم' : (en.isTower ? '🗼 برج' : '⚔️ حارس')} (${pct}%)</div>`;
-      }
-    });
-  }
-
-  floatingDOM.forEach(f => {
-    f.y += 0.03; f.life--;
-    const p = projectToScreen(f.x, f.y, f.z);
-    if (p) html += `<div class="dmg-float" style="left:${p.x}px; top:${p.y}px; color:${f.color};">${f.text}</div>`;
-  });
-  floatingDOM = floatingDOM.filter(f => f.life > 0);
-  labelsLayer.innerHTML = html;
+function cancelPlacement() {
+  if (placingItem && placingItem.mesh) worldGroup.remove(placingItem.mesh);
+  placingItem = null;
+  document.getElementById("placeOverlay").style.display = "none";
 }
 
-// ==================== TIMERS & HUD ====================
-setInterval(() => {
-  const now = Date.now();
-  let needRebuild = false;
+// ==================== SELECTION & CONTEXT MENU ====================
+function selectBuilding(b) {
+  selectedBuilding = b;
+  const menu = document.getElementById("buildContextMenu");
+  menu.style.display = "flex";
 
-  BUILDINGS_CFG.forEach(cfg => {
-    const b = state.buildings[cfg.id];
-    if (cfg.prod && b.end === 0) b.stored = Math.min(b.level * 180, b.stored + cfg.rate * b.level);
-    if (b.end > 0 && now >= b.end) {
-      b.end = 0; b.level += 1;
-      addHeroXp(35 * b.level);
-      needRebuild = true;
-      showToast(`✅ اكتمل بناء ${cfg.name} إلى Lv.${b.level}!`);
-    }
-  });
-
-  state.walls.forEach(w => {
-    if (w.end > 0 && now >= w.end) {
-      w.end = 0; w.level += 1;
-      addHeroXp(15 * w.level);
-      needRebuild = true;
-      showToast(`🧱 تم تطوير الجدار إلى Lv.${w.level}!`);
-    }
-  });
-
-  if (state.hero.upgradeEnd > 0 && now >= state.hero.upgradeEnd) {
-    state.hero.upgradeEnd = 0; state.hero.level += 1;
-    player.maxHp = getMaxHeroHp(); player.hp = player.maxHp;
-    needRebuild = true;
-    showToast(`🎉 ارتفع مستوى البطل إلى Lv.${state.hero.level}!`);
-  }
-
-  state.eggs.forEach(egg => {
-    if (egg.hatching && egg.end > 0 && now >= egg.end) {
-      egg.hatching = false;
-      const sp = MONSTER_SPECIES.find(s => s.id === egg.speciesId);
-      state.monsters.push({ id: Date.now() + Math.random(), speciesId: egg.speciesId, level: 1, stage: 0 });
-      state.eggs = state.eggs.filter(e => e.id !== egg.id);
-      needRebuild = true;
-      showToast(`🐣 فقست بيضة ${sp.name}!`);
-    }
-  });
-
-  if (needRebuild && currentZone === "village") buildScene("village");
-  updateHud();
-}, 1000);
-
-function addHeroXp(amt) {
-  state.hero.xp += amt;
-  while (state.hero.xp >= Math.floor(100 * Math.pow(1.2, state.hero.level - 1))) {
-    state.hero.xp -= Math.floor(100 * Math.pow(1.2, state.hero.level - 1));
-    state.hero.level += 1;
-    player.maxHp = getMaxHeroHp(); player.hp = player.maxHp;
-    if (currentZone === "village") buildScene("village");
-    showToast(`🆙 مستوى جديد! بطلك الآن Lv.${state.hero.level}`);
-  }
+  const cfg = BUILD_CATALOG.find(c => c.id === b.type) || { name: b.type };
+  const upCostG = b.level * 150;
+  const upCostW = b.level * 100;
+  document.getElementById("btnCtxUpgrade").innerHTML = `⬆️ ترقية (${upCostG}🪙 | ${upCostW}🪵)`;
 }
 
-function collectAllIdle() {
-  let g = 0, w = 0, f = 0;
-  BUILDINGS_CFG.forEach(cfg => {
-    const b = state.buildings[cfg.id];
-    if (cfg.prod === "gold") { g += Math.floor(b.stored); b.stored = 0; }
-    if (cfg.prod === "wood") { w += Math.floor(b.stored); b.stored = 0; }
-    if (cfg.prod === "food") { f += Math.floor(b.stored); b.stored = 0; }
-  });
-  if (g + w + f === 0) return showToast("لا يوجد إنتاج جاهز بعد!");
-  state.gold += g; state.wood += w; state.food += f;
-  saveGame(); updateHud();
-  showToast(`💰 جمعت: +${g}🪙 +${w}🪵 +${f}🍖`);
+function deselectBuilding() {
+  selectedBuilding = null;
+  document.getElementById("buildContextMenu").style.display = "none";
 }
 
-function updateHud() {
-  const r = getHeroRank();
-  player.maxHp = getMaxHeroHp();
-  document.getElementById("hudRankName").textContent = r.name;
-  document.getElementById("hudLv").textContent = state.hero.level;
-  document.getElementById("hudHpFill").style.width = Math.max(0, Math.min(100, (player.hp / player.maxHp) * 100)) + "%";
-  document.getElementById("resGold").textContent = Math.floor(state.gold);
-  document.getElementById("resWood").textContent = Math.floor(state.wood);
-  document.getElementById("resFood").textContent = Math.floor(state.food);
-  document.getElementById("resGems").textContent = Math.floor(state.gems);
-  document.getElementById("resBuilders").textContent = `${getFreeBuilders()}/${state.buildersCount}`;
+function ctxUpgrade() {
+  if (!selectedBuilding) return;
+  const b = selectedBuilding;
+  const upCostG = b.level * 150;
+  const upCostW = b.level * 100;
+  if (state.gold < upCostG || state.wood < upCostW) return showToast("❌ موارد غير كافية للترقية!");
+  if (getFreeBuilders() <= 0) return showToast("👷 العمال مشغولون!");
+
+  state.gold -= upCostG; state.wood -= upCostW;
+  b.end = Date.now() + b.level * 15000;
+  deselectBuilding(); saveGame(); buildScene(); updateHud();
+  showToast("🔨 بدأ العامل في ترقية المبنى!");
 }
 
-// ==================== DRAWERS & MODALS ====================
+function ctxMove() {
+  if (!selectedBuilding) return;
+  const b = selectedBuilding;
+  deselectBuilding();
+  placingItem = { type: b.type, x: b.x, z: b.z, id: b.id };
+  // remove old mesh temporarily
+  if (buildingMeshes[b.id]) worldGroup.remove(buildingMeshes[b.id]);
+
+  const g = new THREE.Group();
+  const box = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.5, 3.2), new THREE.MeshBasicMaterial({ color: 0xeab308, transparent: true, opacity: 0.6 }));
+  box.position.y = 0.75; g.add(box);
+  g.position.set(b.x, 0, b.z);
+  worldGroup.add(g);
+  placingItem.mesh = g;
+
+  document.getElementById("placeOverlay").style.display = "flex";
+}
+
+function ctxDismantle() {
+  if (!selectedBuilding) return;
+  if (selectedBuilding.type === "townhall") return showToast("❌ لا يمكن هدم قلعة عرش الزعيم!");
+  state.buildings = state.buildings.filter(x => x.id !== selectedBuilding.id);
+  deselectBuilding(); saveGame(); buildScene(); updateHud();
+  showToast("🗑️ تم هدم المنشأة واستعادة جزء من المواد!");
+}
+
+function toggleLayoutEdit() {
+  state.layoutEdit = !state.layoutEdit;
+  showToast(state.layoutEdit ? "📐 وضع التصميم مفعّل: اضغط على أي مبنى لتعديله" : "📐 تم الخروج من وضع التصميم");
+}
+
+// ==================== DRAWER MODAL CONTENT ====================
 function openDrawer(type) {
   const title = document.getElementById("drawerTitle");
   const body = document.getElementById("drawerContent");
   document.getElementById("drawerBg").classList.add("open");
   const now = Date.now();
 
-  if (type === "builders") {
+  if (type === "raids") {
+    title.textContent = "⚔️ الغارات والمعارك (كلاش أوف غوبلن)";
+    body.innerHTML = `
+      <div class="card" style="background:#1e293b; border-color:#ef4444;">
+        <strong>🎯 غارات المراحل والقرى المجاورة:</strong>
+        <p style="font-size:0.68rem; color:#cbd5e1; margin-top:3px;">اهجم على معسكرات الأعداء واحصل على الذهب، الطعام، والبيض النادر!</p>
+      </div>
+      ${CAMPAIGN_LEVELS.map(lvl => `
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong>${lvl.name}</strong><br>
+            <small style="color:#f87171;">الصعوبة: ${lvl.difficulty} | ❤️ ${lvl.enemyHp}</small><br>
+            <small style="color:#4ade80;">الجوائز: 🪙${lvl.rewards.gold} 🪵${lvl.rewards.wood}</small>
+          </div>
+          <button class="btn btn-epic" onclick="startRaidBattle(${lvl.id})">⚔️ هجوم</button>
+        </div>
+      `).join("")}
+      <div class="card" style="background:#0f172a; text-align:center;">
+        <span style="font-size:0.75rem; color:#94a3b8;">🌐 وضع اللعب الجماعي (Multiplayer) قيد التطوير للموسم القادم!</span>
+      </div>
+    `;
+  } else if (type === "builders") {
     title.textContent = `👷 العمال والبناؤون (${getFreeBuilders()}/${state.buildersCount})`;
-    const activeTasks = [];
-    BUILDINGS_CFG.forEach(b => {
-      const st = state.buildings[b.id];
-      if (st.end > now) activeTasks.push({ kind: "building", id: b.id, name: b.name, rem: Math.ceil((st.end - now) / 1000) });
-    });
-    state.walls.forEach(w => {
-      if (w.end > now) activeTasks.push({ kind: "wall", id: w.id, name: `جدار دفاعي Lv.${w.level}`, rem: Math.ceil((w.end - now) / 1000) });
-    });
-
+    const active = state.buildings.filter(b => b.end > now);
     body.innerHTML = `
       <div class="card">
-        <strong>🔨 المهام الجارية حالياً (${activeTasks.length}/${state.buildersCount}):</strong>
-        ${activeTasks.length === 0 ? '<div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">جميع العمال مستعدون للبناء!</div>' :
-          activeTasks.map(t => `<div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;"><span>${t.name} (⏳ ${t.rem}ث)</span><button class="btn btn-gold" onclick="openSpeedup('${t.kind}','${t.id}')">⚡ تسريع</button></div>`).join("")}
+        <strong>🔨 المهام الحالية:</strong>
+        ${active.length === 0 ? '<div style="font-size:0.7rem; color:#94a3b8; margin-top:4px;">جميع العمال متاحون!</div>' :
+          active.map(b => `<div>${BUILD_CATALOG.find(c => c.id === b.type).name} (⏳ ${Math.ceil((b.end - now)/1000)}ث)</div>`).join("")}
       </div>
-      <strong style="font-size:0.85rem;">🏠 توظيف العمال (1 إلى 5):</strong>
-      ${BUILDER_COSTS.map(bc => {
-        const owned = state.buildersCount >= bc.num;
-        const isNext = state.buildersCount + 1 === bc.num;
-        return `<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
-          <div><strong>${bc.num}. ${bc.name}</strong><br><small style="color:var(--muted);">${owned ? '✔ مفعّل ويعمل في القرية' : `${bc.costGold} 🪙 أو ${bc.costGems} 💎`}</small></div>
-          ${owned ? '<span>✅</span>' : (isNext ? `<div style="display:flex; gap:4px;"><button class="btn btn-gold" onclick="hireBuilder('gold',${bc.costGold})">${bc.costGold}🪙</button><button class="btn btn-gem" onclick="hireBuilder('gems',${bc.costGems})">${bc.costGems}💎</button></div>` : '<span style="color:var(--muted);">🔒</span>')}
-        </div>`;
-      }).join("")}
+      <button class="btn btn-gold btn-block" onclick="hireBuilder()">👷 توظيف عامل جديد (50 💎)</button>
     `;
   } else if (type === "hero") {
-    const r = getHeroRank();
-    title.textContent = `🛡️ ${r.name} (Lv.${state.hero.level})`;
-    const trainCost = state.hero.level * 55;
-    const wpnCost = state.hero.weaponLv * 75;
-    let timerHtml = state.hero.upgradeEnd > now
-      ? `<div class="card" style="border-color:var(--gold);">⏳ متبقي للتدريب: ${Math.ceil((state.hero.upgradeEnd - now) / 1000)}ث <button class="btn btn-gold" onclick="openSpeedup('hero','hero')">⚡ تسريع / كتاب</button></div>`
-      : `<div class="grid-2" style="margin-bottom:10px;"><button class="btn" onclick="startHeroTrain()">🏋️ تدريب (${trainCost} 🍖)</button><button class="btn btn-gold" onclick="upHeroWpn()">🔥 سلاح +${state.hero.weaponLv} (${wpnCost} 🪙)</button></div>`;
+    const r = HERO_RANKS[0];
+    title.textContent = `🛡️ البطل: ${r.name} (Lv.${state.hero.level})`;
     body.innerHTML = `
-      <div class="card">⚔️ الهجوم: <strong>${getHeroAtk()}</strong> | ❤️ الصحة: <strong>${Math.floor(player.hp)}/${getMaxHeroHp()}</strong></div>
-      ${timerHtml}
-      <strong style="font-size:0.82rem;">📜 شجرة الرتب العشرة:</strong>
-      ${HERO_RANKS.map(rk => `<div class="card" style="padding:6px 10px; opacity:${state.hero.level >= rk.minLv ? 1 : 0.45}; display:flex; justify-content:space-between;"><span>${rk.id}. ${rk.name} (Lv.${rk.minLv})</span><span>${state.hero.level >= rk.minLv ? '✔' : '🔒'}</span></div>`).join("")}
-    `;
-  } else if (type === "minions") {
-    const maxM = getHeroRank().maxMinions + state.buildings.barracks.level - 1;
-    title.textContent = `🪖 جيش التوابع (${state.minions.length}/${maxM})`;
-    body.innerHTML = `
-      <div class="grid-2" style="margin-bottom:10px;">
-        ${MINION_TYPES.map(mt => `<button class="btn btn-outline" ${getHeroRank().id < mt.reqRank ? 'disabled' : ''} onclick="recruitM('${mt.type}')">${mt.name}<br><small>${mt.costFood}🍖 ${mt.costGold}🪙</small></button>`).join("")}
+      <div class="card">
+        <strong>خصائص البطل:</strong>
+        <div style="font-size:0.74rem; margin-top:4px; line-height:1.6;">
+          ⚔️ القوة: ${25 + state.hero.level * 6}<br>
+          ❤️ الصحة: ${120 + state.hero.level * 25}<br>
+          ⭐ الخبرة: ${state.hero.xp} XP
+        </div>
       </div>
-      ${state.minions.length === 0 ? '<p style="color:var(--muted); font-size:0.8rem;">اوصل لرتبة 3 (Lv.13) لتجنيد أول تابع يمشي ويقاتل معك!</p>' :
-        state.minions.map((m, i) => `<div class="card" style="display:flex; justify-content:space-between; align-items:center;"><span>🪖 ${m.name} #${i+1} (Lv.${m.level})</span><button class="btn" onclick="upMinion(${m.id})">⬆️ (${m.level * 45}🍖)</button></div>`).join("")}
+      <button class="btn btn-block" onclick="trainHero()">🏋️ تدريب البطل (100 🍖)</button>
     `;
   } else if (type === "monsters") {
-    title.textContent = "🐉 مختبر وحاضنة الوحوش";
+    title.textContent = "🐉 حاضنة وحوش الغوبلن";
     body.innerHTML = `
       <div class="card">
-        <strong>🥚 البيض في الحاضنة (${state.eggs.length}):</strong>
+        <strong>🥚 البيض في الحاضنة:</strong>
         ${state.eggs.map(e => {
           const sp = MONSTER_SPECIES.find(s => s.id === e.speciesId);
-          if (e.hatching) return `<div style="margin-top:6px;">🥚 ${sp.name}: ${Math.max(0, Math.ceil((e.end - now) / 1000))}ث <button class="btn btn-gold" onclick="openSpeedup('egg', ${e.id})">⚡ تسريع</button></div>`;
-          return `<div style="margin-top:6px; display:flex; justify-content:space-between;"><span>🥚 بيضة ${sp.name}</span><button class="btn btn-epic" onclick="startHatch(${e.id})">تفقيس</button></div>`;
-        }).join("") || '<div style="font-size:0.75rem; color:var(--muted);">اهزم الزعماء في ساحة الغارات لغنم البيض!</div>'}
+          if (e.hatching) return `<div>🥚 بيضة ${sp.name} (⏳ ${Math.ceil((e.end - now)/1000)}ث)</div>`;
+          return `<div style="display:flex; justify-content:space-between; align-items:center;"><span>🥚 بيضة ${sp.name}</span><button class="btn btn-epic" onclick="hatchEgg(${e.id})">تفقيس</button></div>`;
+        }).join("") || "لا يوجد بيض حالياً"}
       </div>
-      <strong>🐉 وحوشك المروّضة (${state.monsters.length}):</strong>
-      ${state.monsters.map(mon => {
-        const sp = MONSTER_SPECIES.find(s => s.id === mon.speciesId);
-        const canEv = mon.stage < 2 && mon.level >= (mon.stage + 1) * 5;
-        return `<div class="card"><div style="display:flex; justify-content:space-between;"><strong>${sp.stages[mon.stage]} (Lv.${mon.level})</strong><span>قوة ${sp.baseAtk * (mon.stage + 1) + mon.level * 4}</span></div><div style="margin-top:6px; display:flex; gap:6px;"><button class="btn" onclick="feedMon(${mon.id})">🍖 تغذية (${mon.level * 50})</button>${canEv ? `<button class="btn btn-gold" onclick="evolveMon(${mon.id})">🧬 تطور!</button>` : ''}</div></div>`;
-      }).join("")}
+      <div class="card">
+        <strong>🐉 وحوشك الحالية (${state.monsters.length}):</strong>
+        ${state.monsters.map(m => `<div>🐉 ${m.name} (Lv.${m.level})</div>`).join("") || "لم تقم بتفقيس أي وحش بعد"}
+      </div>
     `;
-  } else if (type === "shop") {
-    title.textContent = "🏪 متجر التاجر والحقيبة";
-    body.innerHTML = `
-      <div class="card">
-        <strong>🎁 العروض والكتب السحرية:</strong>
-        <div class="grid-2" style="margin-top:8px;">
-          <button class="btn btn-gold" onclick="buyItem('sp5','gold',250)">⏱️ تسريع 5د (250🪙)</button>
-          <button class="btn btn-gem" onclick="buyItem('sp60','gems',15)">⏳ تسريع 1س (15💎)</button>
-          <button class="btn btn-gem" onclick="buyItem('sp1440','gems',50)">🌟 تسريع 24س (50💎)</button>
-          <button class="btn btn-epic" onclick="buyItem('bk_build','gems',40)">📘 كتاب البناء (40💎)</button>
-          <button class="btn btn-epic" onclick="buyItem('bk_hero','gems',40)">📙 كتاب الأبطال (40💎)</button>
-          <button class="btn btn-epic" onclick="buyItem('bk_all','gems',80)">📔 كتاب كل شيء (80💎)</button>
-        </div>
+  } else if (type === "minions") {
+    title.textContent = "🪖 معسكر جيش التوابع";
+    body.innerHTML = MINION_TYPES.map(mt => `
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <div><strong>${mt.icon} ${mt.name}</strong><br><small>تكلفة: 🍖${mt.costFood} 🪙${mt.costGold}</small></div>
+        <button class="btn" onclick="trainMinion('${mt.type}')">تدريب</button>
       </div>
-      <div class="card">
-        <strong>🎒 حقيبتك:</strong>
-        <div style="font-size:0.78rem; margin-top:6px; line-height:1.7;">
-          ${SPEEDUPS_CFG.map(s => `${s.name}: <strong>${state.bag[s.id]||0}</strong>`).join(" | ")}<br>
-          ${BOOKS_CFG.map(b => `${b.icon} ${b.name}: <strong>${state.bag[b.id]||0}</strong>`).join(" | ")}
-        </div>
+    `).join("");
+  } else if (type === "shop") {
+    title.textContent = "🏪 المتجر والموارد";
+    body.innerHTML = `
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <span>🪙 شراء 500 ذهب</span>
+        <button class="btn btn-gold" onclick="buyResource('gold', 500, 10)">10 💎</button>
+      </div>
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <span>🪵 شراء 500 خشب</span>
+        <button class="btn btn-gold" onclick="buyResource('wood', 500, 10)">10 💎</button>
+      </div>
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <span>🍖 شراء 500 طعام</span>
+        <button class="btn btn-gold" onclick="buyResource('food', 500, 10)">10 💎</button>
       </div>
     `;
   } else if (type === "settings") {
-    title.textContent = "⚙️ الإعدادات الشاملة";
+    title.textContent = "⚙️ الإعدادات";
     body.innerHTML = `
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span>🌤️ توقيت العالم (نهار / ليل)</span>
-          <button class="btn btn-outline" onclick="toggleDayNight()">${state.settings.dayTime === 'day' ? '☀️ نهار مشرق' : '🌙 ليل المشاعل'}</button>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span>☀️ ظلال ثلاثية الأبعاد (Shadows)</span>
-          <button class="btn btn-outline" onclick="toggleSetting('shadows')">${state.settings.shadows ? 'مفعّل ✔' : 'مغلق ✖'}</button>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span>📐 وضع إعادة ترتيب مباني القرية</span>
-          <button class="btn btn-gold" onclick="closeDrawer(); toggleEditMode();">تفعيل التصميم</button>
-        </div>
-      </div>
-      <button class="btn btn-gem btn-block" style="margin-bottom:8px;" onclick="state.gems+=15; saveGame(); updateHud(); showToast('+15 جوهرة مجانية!')">📺 مكافأة مجانية (+15 💎)</button>
-      <button class="btn btn-danger btn-block" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem('goblin_empire_v7');location.reload();}">🗑️ إعادة ضبط اللعبة</button>
-      <div style="text-align:center; font-size:0.72rem; color:var(--muted); margin-top:12px;">صنع من قبل إبراهيم إسماعيل • #made_by_Ibrahim_Ismail</div>
+      <button class="btn btn-danger btn-block" onclick="localStorage.removeItem('goblin_empire_coc_v1'); location.reload();">🗑️ إعادة ضبط اللعبة</button>
     `;
   }
 }
 
-function toggleDayNight() {
-  state.settings.dayTime = state.settings.dayTime === "day" ? "night" : "day";
-  saveGame();
-  buildScene(currentZone);
-  openDrawer("settings");
-}
-
-function toggleSetting(key) {
-  state.settings[key] = !state.settings[key];
-  if (key === "shadows") {
-    renderer.shadowMap.enabled = state.settings.shadows;
-    sunLight.castShadow = state.settings.shadows;
-  }
-  saveGame();
-  openDrawer("settings");
-}
-
-function hireBuilder(cur, cost) {
-  if (state[cur] < cost) return showToast("❌ رصيدك غير كافٍ!");
-  state[cur] -= cost;
-  state.buildersCount = Math.min(5, state.buildersCount + 1);
-  if (currentZone === "village") buildScene("village");
-  saveGame(); updateHud(); openDrawer("builders");
-  showToast(`👷 تم توظيف العامل رقم ${state.buildersCount}!`);
-}
-
-function openBuildingModal(bCfg) {
-  const title = document.getElementById("drawerTitle");
-  const body = document.getElementById("drawerContent");
-  document.getElementById("drawerBg").classList.add("open");
-
-  const st = state.buildings[bCfg.id];
-  const thLv = state.buildings.townhall.level;
-  const gCost = Math.floor(bCfg.baseGold * Math.pow(1.48, st.level - 1));
-  const wCost = Math.floor(bCfg.baseWood * Math.pow(1.48, st.level - 1));
-  const now = Date.now();
-  const speedBonus = Math.max(0.5, 1 - (state.buildings.builderhut.level - 1) * 0.1);
-  const buildSec = Math.floor(bCfg.baseTime * Math.pow(1.3, st.level - 1) * speedBonus);
-
-  title.textContent = `🏭 ${bCfg.name} (Lv.${st.level})`;
-  let actionHtml = st.end > now
-    ? `<div class="card" style="border-color:var(--gold);">⏳ متبقي للبناء: <strong>${Math.ceil((st.end - now) / 1000)}ث</strong> <button class="btn btn-gold" onclick="openSpeedup('building','${bCfg.id}')">⚡ تسريع / كتاب</button></div>`
-    : (bCfg.id !== "townhall" && st.level >= thLv
-      ? `<button class="btn btn-outline btn-block" disabled>🔒 طوّر قلعة عرش الزعيم أولاً إلى Lv.${thLv + 1}</button>`
-      : `<button class="btn btn-block" onclick="upBuilding('${bCfg.id}', ${gCost}, ${wCost}, ${buildSec})">⬆️ تطوير إلى Lv.${st.level + 1} (${gCost}🪙 | ${wCost}🪵 | ⏱️${buildSec}ث)</button>`);
-
-  body.innerHTML = `
-    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">${bCfg.desc}</p>
-    ${bCfg.prod ? `<div class="card">📦 المخزون الجاهز: <strong>${Math.floor(st.stored)}</strong> <button class="btn btn-gold" onclick="collectAllIdle()">جمع الآن</button></div>` : ''}
-    ${actionHtml}
-    <button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="closeDrawer(); if(!editMode) toggleEditMode(); selectedLayoutObj={kind:'building',id:'${bCfg.id}',cfg:BUILDINGS_CFG.find(x=>x.id==='${bCfg.id}')}; showToast('📍 اضغط على الأرض لنقل المبنى!');">📐 تحريك مكان هذا المبنى</button>
-  `;
-}
-
-function openWallModal(w) {
-  const title = document.getElementById("drawerTitle");
-  const body = document.getElementById("drawerContent");
-  document.getElementById("drawerBg").classList.add("open");
-
-  const thLv = state.buildings.townhall.level;
-  const gCost = w.level * 60;
-  const wCost = w.level * 50;
-  const now = Date.now();
-  const buildSec = w.level * 12;
-
-  title.textContent = `🧱 جدار دفاعي (Lv.${w.level})`;
-  let actionHtml = w.end > now
-    ? `<div class="card" style="border-color:var(--gold);">⏳ متبقي للتطوير: <strong>${Math.ceil((w.end - now) / 1000)}ث</strong> <button class="btn btn-gold" onclick="openSpeedup('wall','${w.id}')">⚡ تسريع</button></div>`
-    : (w.level >= thLv
-      ? `<button class="btn btn-outline btn-block" disabled>🔒 طوّر قلعة الزعيم إلى Lv.${thLv + 1} لفتح الجدار Lv.${w.level + 1}</button>`
-      : `<button class="btn btn-block" onclick="upWall('${w.id}', ${gCost}, ${wCost}, ${buildSec})">⬆️ تطوير الجدار إلى Lv.${w.level + 1} (${gCost}🪙 | ${wCost}🪵)</button>`);
-
-  body.innerHTML = `
-    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">يتحول الجدار من خشب إلى حجر ثم حديد مسنن ثم ذهب ملكي مع التطوير!</p>
-    ${actionHtml}
-    <button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="closeDrawer(); if(!editMode) toggleEditMode(); selectedLayoutObj={kind:'wall',id:'${w.id}',wall:state.walls.find(x=>x.id==='${w.id}')}; showToast('📍 اضغط على الأرض لنقل الجدار!');">📐 تحريك مكان الجدار</button>
-  `;
-}
-
-function upBuilding(id, g, w, sec) {
-  if (getFreeBuilders() <= 0) return showToast("👷 جميع العمال مشغولون! وظّف عاملاً إضافياً أو انتظر.");
-  if (state.gold < g || state.wood < w) return showToast("❌ موارد غير كافية!");
-  state.gold -= g; state.wood -= w;
-  state.buildings[id].end = Date.now() + sec * 1000;
-  closeDrawer(); saveGame(); updateHud();
-  showToast(`👷 العامل توجه للمبنى للبدء بالبناء (${sec}ث)!`);
-}
-
-function upWall(id, g, w, sec) {
-  if (getFreeBuilders() <= 0) return showToast("👷 جميع العمال مشغولون!");
-  if (state.gold < g || state.wood < w) return showToast("❌ موارد غير كافية!");
-  const wall = state.walls.find(x => x.id === id);
-  state.gold -= g; state.wood -= w;
-  wall.end = Date.now() + sec * 1000;
-  closeDrawer(); saveGame(); updateHud();
-  showToast(`🧱 العامل توجه لتطوير الجدار!`);
-}
-
-function openSpeedup(type, id) {
-  const body = document.getElementById("drawerContent");
-  document.getElementById("drawerTitle").textContent = "⚡ تسريع الوقت والكتب";
-  body.innerHTML = `
-    <div class="grid-2" style="margin-bottom:10px;">
-      <button class="btn btn-gem" onclick="applySpeed('${type}','${id}',999999,'gem')">💎 إنهاء فوري (10💎)</button>
-      <button class="btn btn-gold" onclick="applySpeed('${type}','${id}',300,'ad')">📺 إعلان (-5 دقائق)</button>
-    </div>
-    <strong>📚 الكتب السحرية:</strong>
-    <div class="grid-2" style="margin:6px 0 10px;">
-      ${BOOKS_CFG.map(bk => `<button class="btn btn-epic" ${(state.bag[bk.id]||0)<=0?'disabled':''} onclick="useBook('${bk.id}','${type}','${id}')">${bk.icon} ${bk.name} (${state.bag[bk.id]||0})</button>`).join("")}
-    </div>
-    <strong>⏱️ بطاقات التسريع:</strong>
-    <div class="grid-2" style="margin-top:6px;">
-      ${SPEEDUPS_CFG.map(sp => `<button class="btn btn-outline" ${(state.bag[sp.id]||0)<=0?'disabled':''} onclick="useSpCard('${sp.id}',${sp.sec},'${type}','${id}')">${sp.name} (${state.bag[sp.id]||0})</button>`).join("")}
-    </div>
-  `;
-}
-
-function applySpeed(type, id, sec, mode) {
-  if (mode === "gem") {
-    if (state.gems < 10) return showToast("❌ لا تملك 10 جواهر!");
-    state.gems -= 10;
-  }
-  if (type === "building") state.buildings[id].end = Math.max(Date.now(), state.buildings[id].end - sec * 1000);
-  if (type === "wall") {
-    const w = state.walls.find(x => x.id === id);
-    if (w) w.end = Math.max(Date.now(), w.end - sec * 1000);
-  }
-  if (type === "hero") state.hero.upgradeEnd = Math.max(Date.now(), state.hero.upgradeEnd - sec * 1000);
-  if (type === "egg") {
-    const e = state.eggs.find(x => x.id == id);
-    if (e) e.end = Math.max(Date.now(), e.end - sec * 1000);
-  }
-  closeDrawer(); saveGame(); updateHud();
-  showToast("⚡ تم تسريع الوقت بنجاح!");
-}
-
-function useBook(bkId, type, id) { if ((state.bag[bkId] || 0) > 0) { state.bag[bkId]--; applySpeed(type, id, 9999999, "book"); } }
-function useSpCard(spId, sec, type, id) { if ((state.bag[spId] || 0) > 0) { state.bag[spId]--; applySpeed(type, id, sec, "card"); } }
-function startHeroTrain() {
-  const c = state.hero.level * 55;
-  if (state.food < c) return showToast("❌ طعام غير كافٍ!");
-  state.food -= c; state.hero.upgradeEnd = Date.now() + (15 + state.hero.level * 5) * 1000;
-  openDrawer("hero"); saveGame(); updateHud();
-}
-function upHeroWpn() {
-  const c = state.hero.weaponLv * 75;
-  if (state.gold < c) return showToast("❌ ذهب غير كافٍ!");
-  state.gold -= c; state.hero.weaponLv += 1;
-  openDrawer("hero"); saveGame(); updateHud();
-}
-function recruitM(type) {
-  const maxM = getHeroRank().maxMinions + state.buildings.barracks.level - 1;
-  if (state.minions.length >= maxM) return showToast("❌ وصلت للحد الأقصى للتوابع!");
-  const cfg = MINION_TYPES.find(t => t.type === type);
-  if (state.food < cfg.costFood || state.gold < cfg.costGold) return showToast("❌ موارد غير كافية!");
-  state.food -= cfg.costFood; state.gold -= cfg.costGold;
-  state.minions.push({ id: Date.now() + Math.random(), type: cfg.type, name: cfg.name, baseAtk: cfg.atk, level: 1, gearLv: 1 });
-  buildScene(currentZone);
-  openDrawer("minions"); saveGame(); updateHud();
-}
-function upMinion(id) {
-  const m = state.minions.find(x => x.id === id);
-  const c = m.level * 45;
-  if (state.food < c) return showToast("❌ طعام غير كافٍ!");
-  state.food -= c; m.level += 1;
-  openDrawer("minions"); saveGame(); updateHud();
-}
-function startHatch(id) {
-  const e = state.eggs.find(x => x.id === id);
-  e.hatching = true; e.end = Date.now() + MONSTER_SPECIES.find(s => s.id === e.speciesId).hatchSec * 1000;
-  openDrawer("monsters"); saveGame();
-}
-function feedMon(id) {
-  const m = state.monsters.find(x => x.id === id);
-  const c = m.level * 50;
-  if (state.food < c) return showToast("❌ طعام غير كافٍ!");
-  state.food -= c; m.level += 1;
-  openDrawer("monsters"); saveGame(); updateHud();
-}
-function evolveMon(id) {
-  const m = state.monsters.find(x => x.id === id);
-  m.stage += 1; buildScene(currentZone); openDrawer("monsters"); saveGame();
-  showToast("🧬 تطور الوحش وكبر حجمه!");
-}
-function buyItem(id, cur, price) {
-  if (state[cur] < price) return showToast("❌ رصيدك غير كافٍ!");
-  state[cur] -= price; state.bag[id] = (state.bag[id] || 0) + 1;
-  openDrawer("shop"); saveGame(); updateHud();
-  showToast("✅ تم الشراء!");
-}
 function closeDrawer() { document.getElementById("drawerBg").classList.remove("open"); }
+
+function startRaidBattle(levelId) {
+  closeDrawer();
+  currentZone = "raid";
+  buildScene();
+  showToast("⚔️ بدأت الغارة! انشر قواتك لمهاجمة الدفاعات!");
+}
+
+function hireBuilder() {
+  if (state.gems < 50) return showToast("❌ لا تملك جواهر كافية!");
+  state.gems -= 50; state.buildersCount++;
+  saveGame(); updateHud(); closeDrawer();
+  showToast("👷 تم توظيف بناء جديد!");
+}
+
+function trainHero() {
+  if (state.food < 100) return showToast("❌ طعام غير كافٍ!");
+  state.food -= 100; state.hero.level++;
+  saveGame(); updateHud(); closeDrawer();
+  showToast("🆙 ارتفع مستوى بطلك!");
+}
+
+function hatchEgg(id) {
+  const egg = state.eggs.find(e => e.id === id);
+  egg.hatching = true;
+  egg.end = Date.now() + MONSTER_SPECIES.find(s => s.id === egg.speciesId).hatchSec * 1000;
+  saveGame(); closeDrawer();
+}
+
+function trainMinion(type) {
+  const mt = MINION_TYPES.find(t => t.type === type);
+  if (state.food < mt.costFood || state.gold < mt.costGold) return showToast("❌ موارد غير كافية!");
+  state.food -= mt.costFood; state.gold -= mt.costGold;
+  state.minions.push({ id: Date.now(), type, level: 1 });
+  saveGame(); updateHud(); closeDrawer();
+  showToast("🪖 تم تدريب تابع جديد!");
+}
+
+function buyResource(res, amt, costGems) {
+  if (state.gems < costGems) return showToast("❌ لا تملك جواهر كافية!");
+  state.gems -= costGems; state[res] += amt;
+  saveGame(); updateHud(); closeDrawer();
+  showToast(`✅ تم شراء +${amt} ${res}!`);
+}
+
+function updateHud() {
+  document.getElementById("hudLv").textContent = state.hero.level;
+  document.getElementById("resGold").textContent = state.gold;
+  document.getElementById("resWood").textContent = state.wood;
+  document.getElementById("resFood").textContent = state.food;
+  document.getElementById("resGems").textContent = state.gems;
+  document.getElementById("resBuilders").textContent = `${getFreeBuilders()}/${state.buildersCount}`;
+}
+
+// ==================== GAME LOOP ====================
+function animate() {
+  requestAnimationFrame(animate);
+
+  const now = Date.now();
+  // Update building timers
+  state.buildings.forEach(b => {
+    if (b.end > 0 && now >= b.end) {
+      b.end = 0; b.level++;
+      saveGame(); buildScene(); updateHud();
+      showToast(`✅ اكتملت ترقية المبنى إلى ليفل ${b.level}!`);
+    }
+  });
+
+  // Egg hatching
+  state.eggs.forEach(e => {
+    if (e.hatching && now >= e.end) {
+      state.monsters.push({ id: Date.now(), speciesId: e.speciesId, level: 1, name: MONSTER_SPECIES.find(s => s.id === e.speciesId).stages[0] });
+      state.eggs = state.eggs.filter(x => x.id !== e.id);
+      saveGame(); buildScene();
+      showToast("🐣 فقست بيضة الوحش بنجاح!");
+    }
+  });
+
+  // Simple companion movement
+  characterMeshes.forEach(cm => {
+    if (Math.random() < 0.01) {
+      cm.mesh.position.x += (Math.random() - 0.5) * 0.8;
+      cm.mesh.position.z += (Math.random() - 0.5) * 0.8;
+    }
+  });
+
+  renderer.render(scene, camera);
+}
 
 // INIT
 loadGame();
-player.maxHp = getMaxHeroHp();
-player.hp = player.maxHp;
-buildScene("village");
+buildScene();
 updateHud();
+updateCameraPos();
 animate();
 </script>
 </body>
