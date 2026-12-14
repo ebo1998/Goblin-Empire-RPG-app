@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>إمبراطورية الغوبلن | Goblin Empire</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #19212a;
+      --card2: #222d39;
+      --border: #2f3e4e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent2: #16a34a;
+      --gold: #f59e0b;
+      --gem: #10b981;
+      --danger: #ef4444;
+      --epic: #a855f7;
+      --legend: #f97316;
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card2: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 85px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .game-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .top-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .icon-btn {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .res-box {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 6px;
+      text-align: center;
+      font-size: 0.72rem;
+    }
+    .res-val {
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: block;
+    }
+    .gold-c { color: var(--gold); }
+    .wood-c { color: #d97706; }
+    .food-c { color: #f43f5e; }
+    .gem-c { color: var(--gem); }
+
+    .container {
+      padding: 10px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-gold { border-color: var(--gold); color: var(--gold); }
+    .badge-accent { border-color: var(--accent); color: var(--accent); }
+    .badge-epic { border-color: var(--epic); color: var(--epic); }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--card2);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 6px 0;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      transition: width 0.3s ease;
+    }
+    .progress-gold {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+    }
+
+    .btn {
+      background: var(--accent2);
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-gold { background: #d97706; }
+    .btn-gem { background: #059669; }
+    .btn-epic { background: #7e22ce; }
+    .btn-danger { background: #dc2626; }
+    .btn-outline {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-sm { padding: 5px 8px; font-size: 0.75rem; }
+    .btn-block { width: 100%; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .stat-pill {
+      background: var(--card2);
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Hero Avatar Box */
+    .hero-showcase {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: linear-gradient(135deg, var(--card2), var(--card));
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .hero-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      flex-shrink: 0;
+    }
+
+    /* Active Timer Banner */
+    .timer-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 8px;
+      margin-top: 8px;
+    }
+    .timer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    /* Sub-tabs */
+    .sub-tabs {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+    }
+    .sub-tab {
+      flex: 1;
+      padding: 7px 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-tab.active {
+      background: var(--accent2);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 4px 2px;
+      z-index: 60;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 4px 2px;
+      cursor: pointer;
+      gap: 2px;
+    }
+    .nav-item span.ico { font-size: 1.15rem; }
+    .nav-item.active { color: var(--accent); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 14px;
+    }
+    .toast {
+      position: fixed;
+      top: 75px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent2);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      z-index: 200;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      display: none;
+      white-space: nowrap;
+    }
+    .footer-sig {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 16px;
+      padding-bottom: 10px;
+    }
+    select, input {
+      background: var(--card2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<header>
+  <div class="top-bar">
+    <div class="game-title">👑 <span id="uiTitle">إمبراطورية الغوبلن</span></div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="collectAllIdle()" title="جمع الموارد">💰 جمع الإنتاج</button>
+      <button class="icon-btn" onclick="openSettings()">⚙️</button>
+    </div>
+  </div>
+  <div class="resources-grid">
+    <div class="res-box"><span class="muted">🪙 ذهب</span><span id="resGold" class="res-val gold-c">0</span></div>
+    <div class="res-box"><span class="muted">🪵 خشب</span><span id="resWood" class="res-val wood-c">0</span></div>
+    <div class="res-box"><span class="muted">🍖 طعام</span><span id="resFood" class="res-val food-c">0</span></div>
+    <div class="res-box"><span class="muted">💎 جواهر</span><span id="resGems" class="res-val gem-c">0</span></div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 1. HERO SECTION -->
+  <div id="sec-hero" class="section active">
+    <div class="hero-showcase">
+      <div class="hero-avatar" id="heroAvatar">👺</div>
+      <div style="flex:1;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong id="heroRankName" style="font-size:1rem; color:var(--gold);">غوبلن منبوذ</strong>
+          <span class="badge badge-accent">Lv. <span id="heroLevel">1</span></span>
+        </div>
+        <div style="font-size:0.75rem; color:var(--muted); margin-top:2px;" id="heroEraText">الحقبة الأولى: البقاء والتشرد</div>
+        <div style="font-size:0.75rem; margin-top:4px;">الرتبة: <span id="heroRankIdx">1</span> / 10 | حد التوابع: <strong id="maxMinionsDisp">0</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">⭐ الخبرة وتطوير البطل</span>
+        <span class="badge"><span id="heroXp">0</span> / <span id="heroXpNext">100</span> XP</span>
+      </div>
+      <div class="progress-wrap"><div id="heroXpBar" class="progress-fill" style="width:0%"></div></div>
+      <div class="grid-2" style="margin:8px 0;">
+        <div class="stat-pill"><span>⚔️ الهجوم:</span><strong id="heroAtk">15</strong></div>
+        <div class="stat-pill"><span>🛡️ الصحة:</span><strong id="heroHp">100</strong></div>
+        <div class="stat-pill"><span>🗡️ السلاح:</span><strong id="heroWeapon">غصن شجرة</strong></div>
+        <div class="stat-pill"><span>🐉 المرافق:</span><strong id="heroPetDisp">لا يوجد</strong></div>
+      </div>
+
+      <div id="heroUpgradeArea"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">📜 شجرة رتب الغوبلن (10 مراحل)</span>
+      </div>
+      <div id="ranksTreeList" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+  </div>
+
+  <!-- 2. CITY SECTION -->
+  <div id="sec-city" class="section">
+    <div class="card" style="background:linear-gradient(135deg, var(--card), var(--card2));">
+      <div class="card-header">
+        <span class="card-title">🏰 مدينة الغوبلن (8 مباني)</span>
+        <button class="btn btn-gold btn-sm" onclick="collectAllIdle()">جمع كل الإنتاج</button>
+      </div>
+      <p style="font-size:0.76rem; color:var(--muted);">طوّر المباني لزيادة إنتاج الموارد، فتح التخصصات، ورفع سقف مستوى المدينة.</p>
+    </div>
+    <div id="buildingsList"></div>
+  </div>
+
+  <!-- 3. MINIONS SECTION -->
+  <div id="sec-minions" class="section">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">🪖 جيش التوابع</span>
+        <span class="badge badge-accent"><span id="minionCount">0</span> / <span id="minionCap">0</span></span>
+      </div>
+      <p style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">ارفع رتبة بطلك وطوّر "خيام التوابع" لزيادة عدد الجنود. يمكنك تسليح كل تابع وإعطاؤه حيواناً صغيراً!</p>
+      <div class="grid-2" id="recruitButtons"></div>
+    </div>
+    <div id="minionsList"></div>
+  </div>
+
+  <!-- 4. MONSTERS LAB SECTION -->
+  <div id="sec-monsters" class="section">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">🧬 مختبر وحاضنة الوحوش</span>
+        <span class="badge badge-epic">المستوى <span id="labLevelDisp">1</span></span>
+      </div>
+      <p style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">فقّس البيض الذي تغنمه من المعارك، درّب الوحوش من صغار إلى عمالقة، أو أسند الصغار منها لتوابعك!</p>
+      <div class="sub-tabs">
+        <div class="sub-tab active" onclick="switchMonsterTab('tamed', this)">🐉 وحوشي (<span id="tamedCount">0</span>)</div>
+        <div class="sub-tab" onclick="switchMonsterTab('eggs', this)">🥚 الحاضنة (<span id="eggsCount">0</span>)</div>
+        <div class="sub-tab" onclick="switchMonsterTab('bestiary', this)">📖 موسوعة الوحوش</div>
+      </div>
+      <div id="monsterTabContent"></div>
+    </div>
+  </div>
+
+  <!-- 5. RAIDS SECTION -->
+  <div id="sec-raids" class="section">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">⚔️ الغارات والهجوم على القرى</span>
+        <span class="badge badge-gold">قوة الجيش: <span id="totalArmyPower">0</span></span>
+      </div>
+      <p style="font-size:0.76rem; color:var(--muted);">هاجم القرى والقلاع لجمع الذهب، الخشب، الطعام، نقاط الخبرة (XP)، وبيض الوحوش النادر!</p>
+    </div>
+    <div id="raidsList"></div>
+  </div>
+
+  <!-- 6. SHOP & BAG SECTION -->
+  <div id="sec-shop" class="section">
+    <div class="sub-tabs">
+      <div class="sub-tab active" onclick="switchShopTab('trader', this)">🏪 المتجر</div>
+      <div class="sub-tab" onclick="switchShopTab('bag', this)">🎒 الحقيبة والكتب</div>
+      <div class="sub-tab" onclick="switchShopTab('quests', this)">🎯 المهمات</div>
+    </div>
+    <div id="shopTabContent"></div>
+  </div>
+
+  <div class="footer-sig">
+    صنع من قبل إبراهيم إسماعيل • #made_by_Ibrahim_Ismail
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="navTo('hero', this)"><span class="ico">👺</span><span>البطل</span></button>
+  <button class="nav-item" onclick="navTo('city', this)"><span class="ico">🏰</span><span>المدينة</span></button>
+  <button class="nav-item" onclick="navTo('minions', this)"><span class="ico">🪖</span><span>التوابع</span></button>
+  <button class="nav-item" onclick="navTo('monsters', this)"><span class="ico">🐉</span><span>الوحوش</span></button>
+  <button class="nav-item" onclick="navTo('raids', this)"><span class="ico">⚔️</span><span>الغارات</span></button>
+  <button class="nav-item" onclick="navTo('shop', this)"><span class="ico">🏪</span><span>المتجر</span></button>
+</nav>
+
+<!-- Speedup / Action Modal -->
+<div id="speedupModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="card-header">
+      <span class="card-title" id="modalTitle">⚡ تسريع الوقت</span>
+      <button class="icon-btn" onclick="closeModal('speedupModal')">✖</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div id="settingsModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="card-header">
+      <span class="card-title">⚙️ الإعدادات واللغة</span>
+      <button class="icon-btn" onclick="closeModal('settingsModal')">✖</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px; font-size:0.85rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span>المظهر (ليلي / نهاري):</span>
+        <button class="btn btn-outline btn-sm" onclick="toggleTheme()">تبديل المظهر 🌓</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span>اللغة / Language:</span>
+        <select id="langSelect" onchange="changeLang(this.value)">
+          <option value="ar">العربية</option>
+          <option value="ku">الكردية (سۆرانی)</option>
+          <option value="km">الكرمانجية / البادينية</option>
+          <option value="tr">التركمانية (Türkmen)</option>
+          <option value="sy">السريانية (ܣܘܪܝܝܐ)</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <hr style="border-color:var(--border);">
+      <button class="btn btn-gold btn-block" onclick="watchFreeAdGem()">📺 مشاهدة إعلان (+15 جوهرة مجاناً)</button>
+      <button class="btn btn-outline btn-block" onclick="exportSave()">💾 نسخ كود الحفظ (نسخ احتياطي)</button>
+      <button class="btn btn-danger btn-block" onclick="resetGame()">🗑️ إعادة ضبط اللعبة من الصفر</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== GAME DATA & CONFIG ====================
+const HERO_RANKS = [
+  { id: 1, name: "غوبلن منبوذ", era: "الحقبة 1: البقاء والتشرد", minLv: 1, maxMinions: 0, icon: "👺", weapon: "غصن شجرة", bonusAtk: 10 },
+  { id: 2, name: "غوبلن كشّاف", era: "الحقبة 1: البقاء والتشرد", minLv: 6, maxMinions: 0, icon: "🗡️", weapon: "خنجر صدئ", bonusAtk: 25 },
+  { id: 3, name: "غوبلن لصّ ناهب", era: "الحقبة 1: البقاء والتشرد", minLv: 13, maxMinions: 1, icon: "🥷", weapon: "سيف قصير", bonusAtk: 45 },
+  { id: 4, name: "مقاتل العشيرة", era: "الحقبة 2: التمرد وتكوين العصابة", minLv: 21, maxMinions: 2, icon: "🪓", weapon: "هراوة مسننة", bonusAtk: 75 },
+  { id: 5, name: "رقيب الغارات", era: "الحقبة 2: التمرد وتكوين العصابة", minLv: 31, maxMinions: 4, icon: "🪖", weapon: "فأس يدوي", bonusAtk: 120 },
+  { id: 6, name: "قائد الفصيلة", era: "الحقبة 2: التمرد وتكوين العصابة", minLv: 43, maxMinions: 6, icon: "🚩", weapon: "سيف عريض", bonusAtk: 180 },
+  { id: 7, name: "أمير الحرب", era: "الحقبة 3: المجد والسيادة", minLv: 56, maxMinions: 10, icon: "⚔️", weapon: "فأس مزدوج", bonusAtk: 260 },
+  { id: 8, name: "سيد الجحافل", era: "الحقبة 3: المجد والسيادة", minLv: 71, maxMinions: 15, icon: "🛡️", weapon: "رمح ناري", bonusAtk: 380 },
+  { id: 9, name: "الإمبراطور الأعلى", era: "الحقبة 3: المجد والسيادة", minLv: 86, maxMinions: 20, icon: "🔥", weapon: "سيف الظلام", bonusAtk: 550 },
+  { id: 10, name: "ملك الغابة والأساطير", era: "القمة الأسطورية", minLv: 100, maxMinions: 30, icon: "👑", weapon: "ناب الغابة الأسطوري", bonusAtk: 850 }
+];
+
+const BUILDINGS_CFG = [
+  { id: "townhall", name: "عرش الزعيم", icon: "👑", desc: "يرفع سقف تطوير كل المباني ويزيد هيبتك.", baseGold: 100, baseWood: 80, baseTime: 15, prodType: null },
+  { id: "goldmine", name: "منجم الذهب", icon: "⛏️", desc: "ينتج الذهب تلقائياً كل ثانية.", baseGold: 60, baseWood: 50, baseTime: 10, prodType: "gold", rate: 3 },
+  { id: "lumber", name: "مخيم الحطابين", icon: "🪓", desc: "ينتج الخشب للبناء والتوسعة.", baseGold: 50, baseWood: 40, baseTime: 10, prodType: "wood", rate: 3 },
+  { id: "farm", name: "مزرعة الفطر واللحوم", icon: "🍖", desc: "تنتج الطعام لتجنيد التوابع والوحوش.", baseGold: 70, baseWood: 60, baseTime: 12, prodType: "food", rate: 3 },
+  { id: "barracks", name: "خيام التوابع", icon: "⛺", desc: "يزيد سعة الجيش (+1 تابع لكل ليفل).", baseGold: 120, baseWood: 100, baseTime: 20, prodType: null },
+  { id: "blacksmith", name: "معمل الحدادة", icon: "⚒️", desc: "يزيد هجوم البطل والتوابع (+10% لكل ليفل).", baseGold: 150, baseWood: 120, baseTime: 25, prodType: null },
+  { id: "alchemy", name: "مختبر الكيمياء", icon: "🧪", desc: "يزيد نقاط الخبرة (XP) المكتسبة من الغارات.", baseGold: 180, baseWood: 140, baseTime: 30, prodType: null },
+  { id: "monsterlab", name: "مختبر تربية الوحوش", icon: "🧬", desc: "يفتح تفقيس وتطوير الوحوش والتنانين.", baseGold: 200, baseWood: 180, baseTime: 35, prodType: null }
+];
+
+const MINION_TYPES = [
+  { type: "warrior", name: "تابع محارب", icon: "🗡️", costFood: 50, costGold: 40, atk: 12, hp: 60, reqRank: 3 },
+  { type: "archer", name: "تابع رامي سهام", icon: "🏹", costFood: 80, costGold: 70, atk: 20, hp: 40, reqRank: 5 },
+  { type: "shaman", name: "تابع ساحر غوبلن", icon: "🔮", costFood: 140, costGold: 130, atk: 32, hp: 55, reqRank: 7 },
+  { type: "looter", name: "تابع سارق غنائم", icon: "💰", costFood: 65, costGold: 60, atk: 10, hp: 50, reqRank: 4 }
+];
+
+const MONSTER_SPECIES = [
+  { id: "slime", name: "سلايم الغابة", stages: ["سلايم أخضر صغير", "سلايم حمضي", "ملك السلايم"], icons: ["🟢", "🧪", "👑"], baseAtk: 15, canAssignMinion: true, reqRank: 1, hatchSec: 20 },
+  { id: "wolf", name: "ذئب الظل", stages: ["جرو ذئب", "ذئب صياد", "ذئب ألفا المدرع"], icons: ["🐶", "🐺", "👹"], baseAtk: 30, canAssignMinion: true, reqRank: 3, hatchSec: 45 },
+  { id: "spider", name: "عنكبوت الكهوف", stages: ["عنكبوت صغير", "عنكبوت سام", "أرملة الظلام"], icons: ["🕷️", "🕸️", "🦂"], baseAtk: 48, canAssignMinion: true, reqRank: 5, hatchSec: 90 },
+  { id: "ogre", name: "غول الجبال", stages: ["غول صغير", "غول حجري", "عملاق الجبال"], icons: ["🧌", "🗿", "🦍"], baseAtk: 85, canAssignMinion: false, reqRank: 7, hatchSec: 180 },
+  { id: "phoenix", name: "العنقاء النارية", stages: ["فرخ ناري", "صقر اللهب", "العنقاء الأسطورية"], icons: ["🐤", "🦅", "🔥"], baseAtk: 140, canAssignMinion: false, reqRank: 8, hatchSec: 300 },
+  { id: "dragon", name: "التنين الأسطوري", stages: ["تنين صغير", "تنين يافع", "تنين الغابة القديم"], icons: ["🦎", "🦖", "🐉"], baseAtk: 260, canAssignMinion: false, reqRank: 9, hatchSec: 600 }
+];
+
+const RAIDS_CFG = [
+  { id: 1, name: "مزرعة دجاج البسطاء", power: 15, gold: 80, wood: 50, food: 60, xp: 35, eggChance: "slime", icon: "🏡" },
+  { id: 2, name: "معسكر حطّابي الغابة", power: 55, gold: 180, wood: 220, food: 120, xp: 75, eggChance: "wolf", icon: "🏕️" },
+  { id: 3, name: "قافلة التجار الملكية", power: 140, gold: 450, wood: 250, food: 250, xp: 150, eggChance: "spider", icon: "🛒" },
+  { id: 4, name: "قرية الفرسان المحصنة", power: 320, gold: 900, wood: 650, food: 500, xp: 300, eggChance: "ogre", icon: "🏰" },
+  { id: 5, name: "معبد النار والجبل", power: 680, gold: 1800, wood: 1200, food: 1100, xp: 600, eggChance: "phoenix", icon: "🌋" },
+  { id: 6, name: "عرش إمبراطور البشر والتنين", power: 1400, gold: 4000, wood: 3000, food: 2500, xp: 1300, eggChance: "dragon", icon: "👑" }
+];
+
+const SPEEDUPS_CFG = [
+  { id: "sp1", name: "بطاقة تسريع 1 دقيقة", sec: 60, icon: "⏱️", color: "#cd7f32" },
+  { id: "sp5", name: "بطاقة تسريع 5 دقائق", sec: 300, icon: "⏱️", color: "#cd7f32" },
+  { id: "sp10", name: "بطاقة تسريع 10 دقائق", sec: 600, icon: "⏲️", color: "#94a3b8" },
+  { id: "sp15", name: "بطاقة تسريع 15 دقيقة", sec: 900, icon: "⏲️", color: "#94a3b8" },
+  { id: "sp30", name: "بطاقة تسريع 30 دقيقة", sec: 1800, icon: "⏳", color: "#f59e0b" },
+  { id: "sp60", name: "بطاقة تسريع 1 ساعة", sec: 3600, icon: "⏳", color: "#f59e0b" },
+  { id: "sp1440", name: "بطاقة تسريع 24 ساعة", sec: 86400, icon: "🌟", color: "#f97316" }
+];
+
+const BOOKS_CFG = [
+  { id: "bk_build", name: "كتاب البناء", desc: "ينهي تطوير أي مبنى فوراً", target: "building", icon: "📘" },
+  { id: "bk_hero", name: "كتاب الأبطال", desc: "ينهي ترقية البطل فوراً", target: "hero", icon: "📙" },
+  { id: "bk_fight", name: "كتاب القتال", desc: "يرقّي ليفل تابع فوراً", target: "minion", icon: "📕" },
+  { id: "bk_beast", name: "كتاب الوحوش", desc: "يفقّس أي بيضة وحش فوراً", target: "egg", icon: "📗" },
+  { id: "bk_all", name: "كتاب كل شيء", desc: "ينهي أي مؤقت في اللعبة فوراً", target: "all", icon: "📔" }
+];
+
+// ==================== STATE ====================
+let state = {
+  gold: 250,
+  wood: 200,
+  food: 180,
+  gems: 40,
+  hero: { level: 1, xp: 0, weaponLv: 1, petId: null, upgradeEnd: 0, upgradeTotal: 0 },
+  buildings: {
+    townhall: { level: 1, end: 0, total: 0, stored: 0 },
+    goldmine: { level: 1, end: 0, total: 0, stored: 25 },
+    lumber: { level: 1, end: 0, total: 0, stored: 25 },
+    farm: { level: 1, end: 0, total: 0, stored: 25 },
+    barracks: { level: 1, end: 0, total: 0, stored: 0 },
+    blacksmith: { level: 1, end: 0, total: 0, stored: 0 },
+    alchemy: { level: 1, end: 0, total: 0, stored: 0 },
+    monsterlab: { level: 1, end: 0, total: 0, stored: 0 }
+  },
+  minions: [],
+  monsters: [],
+  eggs: [
+    { id: 101, speciesId: "slime", end: 0, total: 20, hatching: false }
+  ],
+  bag: {
+    sp1: 3, sp5: 2, sp10: 1, sp15: 1, sp30: 0, sp60: 0, sp1440: 0,
+    bk_build: 1, bk_hero: 0, bk_fight: 0, bk_beast: 1, bk_all: 0
+  },
+  stats: { raidsWon: 0, buildingsUpgraded: 0 },
+  claimedQuests: {},
+  theme: "dark",
+  lang: "ar"
+};
+
+let currentMonsterTab = "tamed";
+let currentShopTab = "trader";
+let activeSpeedupContext = null;
+
+// ==================== SAVE / LOAD ====================
+function saveGame() {
+  localStorage.setItem("goblin_empire_save_v1", JSON.stringify(state));
+}
+function loadGame() {
+  const raw = localStorage.getItem("goblin_empire_save_v1");
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+    } catch(e) {}
+  }
+  if (state.theme === "light") document.body.classList.add("light");
+  document.getElementById("langSelect").value = state.lang || "ar";
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(t._to);
+  t._to = setTimeout(() => { t.style.display = "none"; }, 2200);
+}
+
+// ==================== HELPERS ====================
+function getHeroRank() {
+  let current = HERO_RANKS[0];
+  for (const r of HERO_RANKS) {
+    if (state.hero.level >= r.minLv) current = r;
+  }
+  return current;
+}
+function getXpNeeded(lv) {
+  return Math.floor(80 * Math.pow(1.18, lv - 1));
+}
+function getMaxMinions() {
+  const rankCap = getHeroRank().maxMinions;
+  const barracksBonus = Math.max(0, state.buildings.barracks.level - 1);
+  return rankCap + barracksBonus;
+}
+function getHeroStats() {
+  const r = getHeroRank();
+  const bsBonus = 1 + (state.buildings.blacksmith.level - 1) * 0.1;
+  let atk = Math.floor((15 + state.hero.level * 6 + r.bonusAtk + state.hero.weaponLv * 12) * bsBonus);
+  let hp = 100 + state.hero.level * 25 + r.bonusAtk * 2;
+  if (state.hero.petId) {
+    const pet = state.monsters.find(m => m.id === state.hero.petId);
+    if (pet) atk += getMonsterAtk(pet);
+  }
+  return { atk, hp };
+}
+function getMonsterAtk(m) {
+  const sp = MONSTER_SPECIES.find(s => s.id === m.speciesId);
+  return Math.floor(sp.baseAtk * (1 + m.stage * 0.8) + m.level * 5);
+}
+function getTotalArmyPower() {
+  let p = getHeroStats().atk;
+  const bsBonus = 1 + (state.buildings.blacksmith.level - 1) * 0.1;
+  for (const m of state.minions) {
+    let mAtk = (m.baseAtk + m.level * 5 + m.gearLv * 8) * bsBonus;
+    if (m.petId) {
+      const pet = state.monsters.find(x => x.id === m.petId);
+      if (pet) mAtk += getMonsterAtk(pet);
+    }
+    p += Math.floor(mAtk);
+  }
+  for (const mon of state.monsters) {
+    if (!mon.assignedTo) p += getMonsterAtk(mon);
+  }
+  return p;
+}
+function fmtTime(sec) {
+  if (sec <= 0) return "جاهز!";
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = Math.floor(sec % 60);
+  if (h > 0) return `${h}س ${m}د ${s}ث`;
+  if (m > 0) return `${m}د ${s}ث`;
+  return `${s}ث`;
+}
+
+// ==================== GAME LOOP (1 SEC) ====================
+setInterval(() => {
+  const now = Date.now();
+  // Idle resource generation
+  BUILDINGS_CFG.forEach(cfg => {
+    const b = state.buildings[cfg.id];
+    if (cfg.prodType && b.end === 0) {
+      const cap = b.level * 250;
+      if (b.stored < cap) {
+        b.stored = Math.min(cap, b.stored + cfg.rate * b.level);
+      }
+    }
+    // Check building finish
+    if (b.end > 0 && now >= b.end) {
+      b.end = 0;
+      b.level += 1;
+      state.stats.buildingsUpgraded += 1;
+      addHeroXp(25 * b.level);
+      showToast(`✅ اكتمل تطوير ${cfg.name} إلى ليفل ${b.level}!`);
+    }
+  });
+
+  // Check hero training finish
+  if (state.hero.upgradeEnd > 0 && now >= state.hero.upgradeEnd) {
+    state.hero.upgradeEnd = 0;
+    state.hero.level += 1;
+    showToast(`🎉 ارتفع مستوى البطل إلى ليفل ${state.hero.level}!`);
+  }
+
+  // Check eggs hatching
+  state.eggs.forEach(egg => {
+    if (egg.hatching && egg.end > 0 && now >= egg.end) {
+      egg.hatching = false;
+      egg.end = 0;
+      const sp = MONSTER_SPECIES.find(s => s.id === egg.speciesId);
+      state.monsters.push({
+        id: Date.now() + Math.random(),
+        speciesId: egg.speciesId,
+        level: 1,
+        stage: 0,
+        assignedTo: null
+      });
+      state.eggs = state.eggs.filter(e => e.id !== egg.id);
+      showToast(`🐣 فقست بيضة ${sp.name}!`);
+    }
+  });
+
+  updateHeader();
+  renderActiveSectionDynamic();
+}, 1000);
+
+function addHeroXp(amount) {
+  const bonus = 1 + (state.buildings.alchemy.level - 1) * 0.15;
+  state.hero.xp += Math.floor(amount * bonus);
+  while (state.hero.xp >= getXpNeeded(state.hero.level)) {
+    state.hero.xp -= getXpNeeded(state.hero.level);
+    state.hero.level += 1;
+    showToast(`🆙 مستوى جديد! بطلك الآن ليفل ${state.hero.level}`);
+  }
+}
+
+function collectAllIdle() {
+  let g = 0, w = 0, f = 0;
+  BUILDINGS_CFG.forEach(cfg => {
+    const b = state.buildings[cfg.id];
+    if (cfg.prodType === "gold") { g += Math.floor(b.stored); b.stored = 0; }
+    if (cfg.prodType === "wood") { w += Math.floor(b.stored); b.stored = 0; }
+    if (cfg.prodType === "food") { f += Math.floor(b.stored); b.stored = 0; }
+  });
+  if (g + w + f === 0) {
+    showToast("المخازن فارغة حالياً، انتظر قليلاً للإنتاج.");
+    return;
+  }
+  state.gold += g; state.wood += w; state.food += f;
+  saveGame();
+  updateHeader();
+  showToast(`💰 تم جمع: +${g} ذهب | +${w} خشب | +${f} طعام`);
+}
+
+// ==================== RENDER FUNCTIONS ====================
+function updateHeader() {
+  document.getElementById("resGold").textContent = Math.floor(state.gold);
+  document.getElementById("resWood").textContent = Math.floor(state.wood);
+  document.getElementById("resFood").textContent = Math.floor(state.food);
+  document.getElementById("resGems").textContent = Math.floor(state.gems);
+}
+
+function renderActiveSectionDynamic() {
+  if (document.getElementById("sec-hero").classList.contains("active")) renderHero();
+  if (document.getElementById("sec-city").classList.contains("active")) renderCity();
+  if (document.getElementById("sec-monsters").classList.contains("active") && currentMonsterTab === "eggs") renderMonsters();
+}
+
+function renderHero() {
+  const r = getHeroRank();
+  const st = getHeroStats();
+  const xpNext = getXpNeeded(state.hero.level);
+  document.getElementById("heroAvatar").textContent = r.icon;
+  document.getElementById("heroRankName").textContent = r.name;
+  document.getElementById("heroLevel").textContent = state.hero.level;
+  document.getElementById("heroEraText").textContent = r.era;
+  document.getElementById("heroRankIdx").textContent = r.id;
+  document.getElementById("maxMinionsDisp").textContent = getMaxMinions();
+  document.getElementById("heroXp").textContent = state.hero.xp;
+  document.getElementById("heroXpNext").textContent = xpNext;
+  document.getElementById("heroXpBar").style.width = Math.min(100, (state.hero.xp / xpNext) * 100) + "%";
+  document.getElementById("heroAtk").textContent = st.atk;
+  document.getElementById("heroHp").textContent = st.hp;
+  document.getElementById("heroWeapon").textContent = `${r.weapon} (+${state.hero.weaponLv})`;
+
+  const pet = state.monsters.find(m => m.id === state.hero.petId);
+  document.getElementById("heroPetDisp").textContent = pet ? MONSTER_SPECIES.find(s => s.id === pet.speciesId).stages[pet.stage] : "لا يوجد";
+
+  const upArea = document.getElementById("heroUpgradeArea");
+  const now = Date.now();
+  if (state.hero.upgradeEnd > now) {
+    const rem = Math.ceil((state.hero.upgradeEnd - now) / 1000);
+    upArea.innerHTML = `
+      <div class="timer-box">
+        <div class="timer-row"><span>⏳ تدريب البطل قيد التنفيذ...</span><span>${fmtTime(rem)}</span></div>
+        <button class="btn btn-gold btn-block btn-sm" onclick="openSpeedupModal('hero', 'hero')">⚡ تسريع التدريب / كتاب الأبطال</button>
+      </div>`;
+  } else {
+    const trainCost = state.hero.level * 45;
+    const wpnCost = state.hero.weaponLv * 60;
+    upArea.innerHTML = `
+      <div class="grid-2">
+        <button class="btn" onclick="startHeroTraining()">🏋️ تدريب ليفل (${trainCost} 🍖)</button>
+        <button class="btn btn-gold" onclick="upgradeHeroWeapon()">🗡️ صقل السلاح (${wpnCost} 🪙)</button>
+      </div>`;
+  }
+
+  // Ranks tree
+  const tree = document.getElementById("ranksTreeList");
+  tree.innerHTML = HERO_RANKS.map(rk => {
+    const unlocked = state.hero.level >= rk.minLv;
+    return `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 8px; border-radius:8px; background:var(--card2); opacity:${unlocked ? 1 : 0.5}; border:1px solid ${rk.id === r.id ? 'var(--gold)' : 'var(--border)'};">
+        <span style="font-size:0.8rem;">${rk.icon} <strong>${rk.id}. ${rk.name}</strong> (Lv.${rk.minLv})</span>
+        <span class="badge ${unlocked ? 'badge-accent' : ''}">${unlocked ? 'مفتوح ✔' : 'مقفل 🔒'}</span>
+      </div>`;
+  }).join("");
+}
+
+function startHeroTraining() {
+  const cost = state.hero.level * 45;
+  if (state.food < cost) return showToast("❌ لا يوجد طعام كافٍ للتدريب!");
+  state.food -= cost;
+  const dur = Math.min(3600, 10 + state.hero.level * 5);
+  state.hero.upgradeTotal = dur;
+  state.hero.upgradeEnd = Date.now() + dur * 1000;
+  saveGame(); renderHero(); updateHeader();
+}
+
+function upgradeHeroWeapon() {
+  const cost = state.hero.weaponLv * 60;
+  if (state.gold < cost) return showToast("❌ لا يوجد ذهب كافٍ!");
+  state.gold -= cost;
+  state.hero.weaponLv += 1;
+  showToast(`⚔️ تم تطوير سلاح البطل إلى +${state.hero.weaponLv}!`);
+  saveGame(); renderHero(); updateHeader();
+}
+
+function renderCity() {
+  const list = document.getElementById("buildingsList");
+  const now = Date.now();
+  const thLv = state.buildings.townhall.level;
+
+  list.innerHTML = BUILDINGS_CFG.map(cfg => {
+    const b = state.buildings[cfg.id];
+    const goldCost = Math.floor(cfg.baseGold * Math.pow(1.45, b.level - 1));
+    const woodCost = Math.floor(cfg.baseWood * Math.pow(1.45, b.level - 1));
+    const lockedByTH = cfg.id !== "townhall" && b.level >= thLv;
+
+    let actionHtml = "";
+    if (b.end > now) {
+      const rem = Math.ceil((b.end - now) / 1000);
+      actionHtml = `
+        <div class="timer-box">
+          <div class="timer-row"><span>🔨 جاري التطوير إلى Lv.${b.level + 1}</span><span>${fmtTime(rem)}</span></div>
+          <button class="btn btn-gold btn-block btn-sm" onclick="openSpeedupModal('building', '${cfg.id}')">⚡ تسريع / كتاب البناء</button>
+        </div>`;
+    } else if (lockedByTH) {
+      actionHtml = `<button class="btn btn-outline btn-block btn-sm" disabled>🔒 طوّر عرش الزعيم إلى Lv.${thLv + 1} أولاً</button>`;
+    } else {
+      actionHtml = `<button class="btn btn-block btn-sm" onclick="upgradeBuilding('${cfg.id}')">⬆️ تطوير إلى Lv.${b.level + 1} (${goldCost} 🪙 | ${woodCost} 🪵)</button>`;
+    }
+
+    let prodHtml = "";
+    if (cfg.prodType) {
+      prodHtml = `<div style="font-size:0.75rem; color:var(--gold); margin-bottom:6px;">📦 المخزون الجاهز: <strong>${Math.floor(b.stored)}</strong> / ${b.level * 250}</div>`;
+    }
+
+    return `
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">${cfg.icon} ${cfg.name}</span>
+          <span class="badge badge-accent">Lv. ${b.level}</span>
+        </div>
+        <p style="font-size:0.75rem; color:var(--muted); margin-bottom:6px;">${cfg.desc}</p>
+        ${prodHtml}
+        ${actionHtml}
+      </div>`;
+  }).join("");
+}
+
+function upgradeBuilding(id) {
+  const cfg = BUILDINGS_CFG.find(c => c.id === id);
+  const b = state.buildings[id];
+  const goldCost = Math.floor(cfg.baseGold * Math.pow(1.45, b.level - 1));
+  const woodCost = Math.floor(cfg.baseWood * Math.pow(1.45, b.level - 1));
+  if (state.gold < goldCost || state.wood < woodCost) return showToast("❌ موارد غير كافية للتطوير!");
+  state.gold -= goldCost;
+  state.wood -= woodCost;
+  const dur = Math.floor(cfg.baseTime * Math.pow(1.3, b.level - 1));
+  b.total = dur;
+  b.end = Date.now() + dur * 1000;
+  saveGame(); renderCity(); updateHeader();
+}
+
+function renderMinions() {
+  const cap = getMaxMinions();
+  document.getElementById("minionCount").textContent = state.minions.length;
+  document.getElementById("minionCap").textContent = cap;
+  const rId = getHeroRank().id;
+
+  const recDiv = document.getElementById("recruitButtons");
+  recDiv.innerHTML = MINION_TYPES.map(mt => {
+    const unlocked = rId >= mt.reqRank;
+    return `
+      <button class="btn btn-outline btn-sm" style="flex-direction:column; padding:8px;" ${!unlocked ? 'disabled' : ''} onclick="recruitMinion('${mt.type}')">
+        <span>${mt.icon} ${mt.name}</span>
+        <span style="font-size:0.68rem; color:var(--muted);">${unlocked ? `${mt.costFood} 🍖 | ${mt.costGold} 🪙` : `يفتح بالرتبة ${mt.reqRank}`}</span>
+      </button>`;
+  }).join("");
+
+  const list = document.getElementById("minionsList");
+  if (state.minions.length === 0) {
+    list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); font-size:0.82rem;">لا يوجد لديك توابع حالياً. اوصل لرتبة 3 (غوبلن لصّ ناهب) لتجنيد أول تابع!</div>`;
+    return;
+  }
+
+  const minionRanks = ["مبتدئ", "جندي", "مخضرم", "حارس ملكي", "جنرال تابع"];
+  list.innerHTML = state.minions.map((m, idx) => {
+    const rankLabel = minionRanks[Math.min(4, Math.floor((m.level - 1) / 5))];
+    const upCost = m.level * 35;
+    const gearCost = m.gearLv * 50;
+    const pet = state.monsters.find(x => x.id === m.petId);
+    const petName = pet ? MONSTER_SPECIES.find(s => s.id === pet.speciesId).stages[pet.stage] : "بدون حيوان";
+
+    return `
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">${m.icon} ${m.name} #${idx + 1}</span>
+          <span class="badge badge-gold">${rankLabel} • Lv.${m.level}</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="stat-pill"><span>⚔️ القوة:</span><strong>${m.baseAtk + m.level * 5 + m.gearLv * 8}</strong></div>
+          <div class="stat-pill"><span>🐾 المرافق:</span><strong>${petName}</strong></div>
+        </div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button class="btn btn-sm" style="flex:1;" onclick="upgradeMinion(${m.id})">⬆️ ليفل (${upCost} 🍖)</button>
+          <button class="btn btn-gold btn-sm" style="flex:1;" onclick="upgradeMinionGear(${m.id})">🛡️ عتاد +${m.gearLv} (${gearCost} 🪙)</button>
+          <button class="btn btn-epic btn-sm" onclick="assignPetToMinion(${m.id})">🐾 حيوان</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function recruitMinion(type) {
+  if (state.minions.length >= getMaxMinions()) return showToast("❌ وصلت للحد الأقصى للتوابع! طوّر خيام التوابع أو رتبتك.");
+  const cfg = MINION_TYPES.find(t => t.type === type);
+  if (state.food < cfg.costFood || state.gold < cfg.costGold) return showToast("❌ موارد غير كافية للتجنيد!");
+  state.food -= cfg.costFood;
+  state.gold -= cfg.costGold;
+  state.minions.push({
+    id: Date.now() + Math.random(),
+    type: cfg.type,
+    name: cfg.name,
+    icon: cfg.icon,
+    baseAtk: cfg.atk,
+    level: 1,
+    gearLv: 1,
+    petId: null
+  });
+  showToast(`🪖 انضم ${cfg.name} جديد إلى جيشك!`);
+  saveGame(); renderMinions(); updateHeader();
+}
+
+function upgradeMinion(id) {
+  const m = state.minions.find(x => x.id === id);
+  const cost = m.level * 35;
+  if (state.food < cost) return showToast("❌ لا يوجد طعام كافٍ!");
+  state.food -= cost;
+  m.level += 1;
+  saveGame(); renderMinions(); updateHeader();
+}
+
+function upgradeMinionGear(id) {
+  const m = state.minions.find(x => x.id === id);
+  const cost = m.gearLv * 50;
+  if (state.gold < cost) return showToast("❌ لا يوجد ذهب كافٍ!");
+  state.gold -= cost;
+  m.gearLv += 1;
+  saveGame(); renderMinions(); updateHeader();
+}
+
+function assignPetToMinion(minionId) {
+  const freeSmallPets = state.monsters.filter(mon => {
+    const sp = MONSTER_SPECIES.find(s => s.id === mon.speciesId);
+    return sp.canAssignMinion && !mon.assignedTo;
+  });
+  if (freeSmallPets.length === 0) {
+    return showToast("❌ لا يوجد وحش صغير متاح (سلايم/ذئب/عنكبوت) غير مرتبط!");
+  }
+  const m = state.minions.find(x => x.id === minionId);
+  if (m.petId) {
+    const oldPet = state.monsters.find(x => x.id === m.petId);
+    if (oldPet) oldPet.assignedTo = null;
+  }
+  const chosen = freeSmallPets[0];
+  chosen.assignedTo = minionId;
+  m.petId = chosen.id;
+  showToast("🐾 تم ربط الحيوان المرافق بالتابع بنجاح!");
+  saveGame(); renderMinions();
+}
+
+function switchMonsterTab(tab, el) {
+  currentMonsterTab = tab;
+  document.querySelectorAll("#sec-monsters .sub-tab").forEach(t => t.classList.remove("active"));
+  el.classList.add("active");
+  renderMonsters();
+}
+
+function renderMonsters() {
+  document.getElementById("labLevelDisp").textContent = state.buildings.monsterlab.level;
+  document.getElementById("tamedCount").textContent = state.monsters.length;
+  document.getElementById("eggsCount").textContent = state.eggs.length;
+  const box = document.getElementById("monsterTabContent");
+
+  if (currentMonsterTab === "tamed") {
+    if (state.monsters.length === 0) {
+      box.innerHTML = `<p style="text-align:center; color:var(--muted); font-size:0.82rem; padding:12px;">لا تملك وحوشاً مروّضة بعد. اذهب لتبويب "الحاضنة" لتفقيس بيضتك الأولى!</p>`;
+      return;
+    }
+    box.innerHTML = state.monsters.map(mon => {
+      const sp = MONSTER_SPECIES.find(s => s.id === mon.speciesId);
+      const stageName = sp.stages[mon.stage];
+      const stageIcon = sp.icons[mon.stage];
+      const feedCost = mon.level * 40;
+      const canEvolve = mon.stage < 2 && mon.level >= (mon.stage + 1) * 5;
+      const isHeroPet = state.hero.petId === mon.id;
+
+      return `
+        <div style="background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:8px;">
+          <div class="card-header">
+            <span class="card-title">${stageIcon} ${stageName}</span>
+            <span class="badge badge-epic">Lv.${mon.level} • قوة ${getMonsterAtk(mon)}</span>
+          </div>
+          <div style="font-size:0.74rem; color:var(--muted); margin-bottom:6px;">
+            الحالة: ${mon.assignedTo ? 'مرافق لأحد التوابع 🪖' : (isHeroPet ? 'مرافق البطل الرئيسي 👑' : 'يقاتل بشكل مستقل ⚔️')}
+          </div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button class="btn btn-sm" style="flex:1;" onclick="feedMonster(${mon.id})">🍖 تغذية ورفع ليفل (${feedCost})</button>
+            ${canEvolve ? `<button class="btn btn-gold btn-sm" onclick="evolveMonster(${mon.id})">🧬 تطور للشكل التالي!</button>` : ''}
+            ${!mon.assignedTo && !isHeroPet ? `<button class="btn btn-epic btn-sm" onclick="equipPetToHero(${mon.id})">👑 إسناد للبطل</button>` : ''}
+          </div>
+        </div>`;
+    }).join("");
+  } else if (currentMonsterTab === "eggs") {
+    const now = Date.now();
+    if (state.eggs.length === 0) {
+      box.innerHTML = `<p style="text-align:center; color:var(--muted); font-size:0.82rem; padding:12px;">لا توجد بيوض في الحاضنة. هاجم القرى والكهوف لغنم بيض الوحوش!</p>`;
+      return;
+    }
+    box.innerHTML = state.eggs.map(egg => {
+      const sp = MONSTER_SPECIES.find(s => s.id === egg.speciesId);
+      if (egg.hatching) {
+        const rem = Math.ceil((egg.end - now) / 1000);
+        return `
+          <div class="timer-box">
+            <div class="timer-row"><span>🥚 تفقيس بيضة ${sp.name}</span><span>${fmtTime(rem)}</span></div>
+            <button class="btn btn-gold btn-block btn-sm" onclick="openSpeedupModal('egg', ${egg.id})">⚡ تسريع التفقيس / كتاب الوحوش</button>
+          </div>`;
+      } else {
+        return `
+          <div style="background:var(--card2); padding:10px; border-radius:10px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span>🥚 <strong>بيضة ${sp.name}</strong> (${sp.hatchSec}ث)</span>
+            <button class="btn btn-epic btn-sm" onclick="startHatch(${egg.id})">🔥 بدء التفقيس</button>
+          </div>`;
+      }
+    }).join("");
+  } else {
+    box.innerHTML = MONSTER_SPECIES.map(sp => `
+      <div style="background:var(--card2); padding:8px 10px; border-radius:8px; margin-bottom:6px; font-size:0.8rem;">
+        <div style="display:flex; justify-content:space-between;">
+          <strong>${sp.icons[2]} ${sp.name}</strong>
+          <span class="badge">يفتح بالرتبة ${sp.reqRank}</span>
+        </div>
+        <div style="color:var(--muted); font-size:0.74rem; margin-top:3px;">
+          التطور: ${sp.stages.join(" ⬅️ ")}
+        </div>
+      </div>`).join("");
+  }
+}
+
+function startHatch(eggId) {
+  const egg = state.eggs.find(e => e.id === eggId);
+  egg.hatching = true;
+  egg.total = MONSTER_SPECIES.find(s => s.id === egg.speciesId).hatchSec;
+  egg.end = Date.now() + egg.total * 1000;
+  saveGame(); renderMonsters();
+}
+
+function feedMonster(id) {
+  const mon = state.monsters.find(m => m.id === id);
+  const cost = mon.level * 40;
+  if (state.food < cost) return showToast("❌ لا يوجد طعام كافٍ!");
+  state.food -= cost;
+  mon.level += 1;
+  saveGame(); renderMonsters(); updateHeader();
+}
+
+function evolveMonster(id) {
+  const mon = state.monsters.find(m => m.id === id);
+  mon.stage += 1;
+  const sp = MONSTER_SPECIES.find(s => s.id === mon.speciesId);
+  showToast(`🧬 تطور وحشك إلى: ${sp.stages[mon.stage]}!`);
+  saveGame(); renderMonsters();
+}
+
+function equipPetToHero(id) {
+  state.hero.petId = id;
+  showToast("👑 تم تعيين الوحش مرافقاً لبطلك!");
+  saveGame(); renderMonsters();
+}
+
+function renderRaids() {
+  const power = getTotalArmyPower();
+  document.getElementById("totalArmyPower").textContent = power;
+  const list = document.getElementById("raidsList");
+
+  list.innerHTML = RAIDS_CFG.map(r => {
+    const winChance = Math.min(99, Math.max(15, Math.floor((power / r.power) * 65)));
+    return `
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">${r.icon} ${r.name}</span>
+          <span class="badge ${winChance >= 60 ? 'badge-accent' : 'badge-gold'}">فرصة الفوز ${winChance}%</span>
+        </div>
+        <div style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">
+          قوة الدفاع: <strong>${r.power}</strong> | الغنائم: +${r.gold} 🪙 | +${r.wood} 🪵 | +${r.food} 🍖 | +${r.xp} XP
+        </div>
+        <button class="btn btn-danger btn-block btn-sm" onclick="launchRaid(${r.id})">⚔️ هجوم وغارة الآن!</button>
+      </div>`;
+  }).join("");
+}
+
+function launchRaid(raidId) {
+  const r = RAIDS_CFG.find(x => x.id === raidId);
+  const power = getTotalArmyPower();
+  const winChance = Math.min(98, Math.max(15, Math.floor((power / r.power) * 65)));
+  const roll = Math.random() * 100;
+
+  if (roll <= winChance) {
+    state.gold += r.gold;
+    state.wood += r.wood;
+    state.food += r.food;
+    addHeroXp(r.xp);
+    state.stats.raidsWon += 1;
+
+    let extraMsg = "";
+    if (Math.random() < 0.35 && state.eggs.length < 4) {
+      state.eggs.push({ id: Date.now(), speciesId: r.eggChance, end: 0, total: 30, hatching: false });
+      const spName = MONSTER_SPECIES.find(s => s.id === r.eggChance).name;
+      extraMsg = ` + 🥚 بيضة ${spName}!`;
+    }
+    showToast(`🏆 انتصار ساحق! +${r.gold}🪙 +${r.xp}XP${extraMsg}`);
+  } else {
+    const consolationXp = Math.floor(r.xp * 0.25);
+    addHeroXp(consolationXp);
+    showToast(`💀 انسحب الجيش! كسبت +${consolationXp} XP، قوِّ جيشك وحاول مجدداً.`);
+  }
+  saveGame(); updateHeader(); renderRaids();
+}
+
+// ==================== SHOP, BAG & QUESTS ====================
+function switchShopTab(tab, el) {
+  currentShopTab = tab;
+  document.querySelectorAll("#sec-shop .sub-tab").forEach(t => t.classList.remove("active"));
+  el.classList.add("active");
+  renderShop();
+}
+
+function renderShop() {
+  const box = document.getElementById("shopTabContent");
+  if (currentShopTab === "trader") {
+    box.innerHTML = `
+      <div class="card">
+        <div class="card-header"><span class="card-title">🎁 صناديق الحظ وعروض التاجر</span></div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <button class="btn btn-gold" style="flex-direction:column; padding:10px;" onclick="buyChest('wood')">
+            <span>📦 صندوق خشبي</span>
+            <span style="font-size:0.72rem;">300 🪙 ذهب</span>
+          </button>
+          <button class="btn btn-gem" style="flex-direction:column; padding:10px;" onclick="buyChest('royal')">
+            <span>👑 صندوق ملكي</span>
+            <span style="font-size:0.72rem;">35 💎 جوهرة</span>
+          </button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div style="background:var(--card2); padding:8px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem;">⏱️ بطاقة تسريع 5 دقائق</span>
+            <button class="btn btn-gold btn-sm" onclick="buyShopItem('sp5', 'gold', 200)">200 🪙</button>
+          </div>
+          <div style="background:var(--card2); padding:8px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem;">⏳ بطاقة تسريع 1 ساعة</span>
+            <button class="btn btn-gem btn-sm" onclick="buyShopItem('sp60', 'gems', 15)">15 💎</button>
+          </div>
+          <div style="background:var(--card2); padding:8px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem;">🌟 بطاقة تسريع 24 ساعة</span>
+            <button class="btn btn-gem btn-sm" onclick="buyShopItem('sp1440', 'gems', 50)">50 💎</button>
+          </div>
+          <div style="background:var(--card2); padding:8px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem;">📘 كتاب البناء (إنهاء فوري)</span>
+            <button class="btn btn-gem btn-sm" onclick="buyShopItem('bk_build', 'gems', 45)">45 💎</button>
+          </div>
+          <div style="background:var(--card2); padding:8px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem;">📙 كتاب الأبطال (ترقية فورية)</span>
+            <button class="btn btn-gem btn-sm" onclick="buyShopItem('bk_hero', 'gems', 45)">45 💎</button>
+          </div>
+          <div style="background:var(--card2); padding:8px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem;">📔 كتاب كل شيء الأسطوري</span>
+            <button class="btn btn-epic btn-sm" onclick="buyShopItem('bk_all', 'gems', 90)">90 💎</button>
+          </div>
+        </div>
+      </div>`;
+  } else if (currentShopTab === "bag") {
+    let html = `<div class="card"><div class="card-header"><span class="card-title">📚 الكتب السحرية</span></div>`;
+    BOOKS_CFG.forEach(bk => {
+      const cnt = state.bag[bk.id] || 0;
+      html += `
+        <div style="background:var(--card2); padding:8px; border-radius:8px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong style="font-size:0.82rem;">${bk.icon} ${bk.name}</strong>
+            <div style="font-size:0.7rem; color:var(--muted);">${bk.desc}</div>
+          </div>
+          <span class="badge badge-gold">×${cnt}</span>
+        </div>`;
+    });
+    html += `</div><div class="card"><div class="card-header"><span class="card-title">⏱️ بطاقات تسريع الوقت</span></div>`;
+    SPEEDUPS_CFG.forEach(sp => {
+      const cnt = state.bag[sp.id] || 0;
+      html += `
+        <div style="background:var(--card2); padding:8px; border-radius:8px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:0.82rem; color:${sp.color}; font-weight:700;">${sp.icon} ${sp.name}</span>
+          <span class="badge">×${cnt}</span>
+        </div>`;
+    });
+    html += `</div>`;
+    box.innerHTML = html;
+  } else {
+    const quests = [
+      { id: "q1", title: "اربح 3 غارات على القرى", prog: state.stats.raidsWon, goal: 3, rewardText: "+20 💎 + بطاقة 10د", claim: () => { state.gems += 20; state.bag.sp10 += 1; } },
+      { id: "q2", title: "طوّر 5 مباني في مدينتك", prog: state.stats.buildingsUpgraded, goal: 5, rewardText: "+1 كتاب بناء 📘", claim: () => { state.bag.bk_build += 1; } },
+      { id: "q3", title: "اوصل البطل إلى ليفل 10", prog: state.hero.level, goal: 10, rewardText: "+50 💎 + كتاب الأبطال 📙", claim: () => { state.gems += 50; state.bag.bk_hero += 1; } },
+      { id: "q4", title: "جنّد 3 توابع في جيشك", prog: state.minions.length, goal: 3, rewardText: "+1 بطاقة 1 ساعة ⏳", claim: () => { state.bag.sp60 += 1; } }
+    ];
+    box.innerHTML = `<div class="card"><div class="card-header"><span class="card-title">🎯 المهمات والإنجازات</span></div>` +
+      quests.map(q => {
+        const claimed = state.claimedQuests[q.id];
+        const done = q.prog >= q.goal;
+        return `
+          <div style="background:var(--card2); padding:10px; border-radius:8px; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:4px;">
+              <strong>${q.title}</strong>
+              <span>${Math.min(q.prog, q.goal)} / ${q.goal}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.74rem; color:var(--gold);">المكافأة: ${q.rewardText}</span>
+              ${claimed ? `<span class="badge badge-accent">تم الاستلام ✔</span>` :
+                `<button class="btn btn-sm" ${!done ? 'disabled' : ''} onclick="claimQuest('${q.id}')">استلام</button>`}
+            </div>
+          </div>`;
+      }).join("") + `</div>`;
+  }
+}
+
+function claimQuest(id) {
+  state.claimedQuests[id] = true;
+  if (id === "q1") { state.gems += 20; state.bag.sp10 += 1; }
+  if (id === "q2") { state.bag.bk_build += 1; }
+  if (id === "q3") { state.gems += 50; state.bag.bk_hero += 1; }
+  if (id === "q4") { state.bag.sp60 += 1; }
+  showToast("🎉 تم استلام مكافأة المهمة!");
+  saveGame(); renderShop(); updateHeader();
+}
+
+function buyShopItem(itemId, currency, price) {
+  if (state[currency] < price) return showToast("❌ رصيدك غير كافٍ!");
+  state[currency] -= price;
+  state.bag[itemId] = (state.bag[itemId] || 0) + 1;
+  showToast("✅ تم الشراء وإضافة العنصر إلى حقيبتك!");
+  saveGame(); updateHeader();
+}
+
+function buyChest(type) {
+  if (type === "wood") {
+    if (state.gold < 300) return showToast("❌ تحتاج 300 ذهب!");
+    state.gold -= 300;
+    state.bag.sp5 += 2;
+    state.food += 150;
+    showToast("📦 فتحت الصندوق الخشبي: 2× بطاقة 5د + 150 طعام!");
+  } else {
+    if (state.gems < 35) return showToast("❌ تحتاج 35 جوهرة!");
+    state.gems -= 35;
+    state.bag.sp60 += 1;
+    state.bag.bk_build += 1;
+    showToast("👑 فتحت الصندوق الملكي: بطاقة 1ساعة + كتاب البناء!");
+  }
+  saveGame(); updateHeader();
+}
+
+// ==================== SPEEDUP MODAL ====================
+function openSpeedupModal(type, targetId) {
+  activeSpeedupContext = { type, targetId };
+  const body = document.getElementById("modalBody");
+  let html = `<div style="display:flex; flex-direction:column; gap:8px;">`;
+
+  // Instant Gem & Ad
+  html += `
+    <div class="grid-2">
+      <button class="btn btn-gem btn-sm" onclick="instantFinishGem()">💎 إنهاء فوري (10 جواهر)</button>
+      <button class="btn btn-gold btn-sm" onclick="adReduceTime()">📺 إعلان (-5 دقائق)</button>
+    </div>
+    <hr style="border-color:var(--border);">
+    <strong style="font-size:0.8rem;">📚 الكتب السحرية المتاحة:</strong>`;
+
+  BOOKS_CFG.forEach(bk => {
+    const cnt = state.bag[bk.id] || 0;
+    const valid = bk.target === "all" || bk.target === type;
+    if (valid) {
+      html += `
+        <button class="btn btn-outline btn-sm" style="justify-content:space-between;" ${cnt <= 0 ? 'disabled' : ''} onclick="useBook('${bk.id}')">
+          <span>${bk.icon} ${bk.name}</span>
+          <span>المتوفر: ${cnt}</span>
+        </button>`;
+    }
+  });
+
+  html += `<strong style="font-size:0.8rem; margin-top:4px;">⏱️ بطاقات تسريع الوقت:</strong>`;
+  SPEEDUPS_CFG.forEach(sp => {
+    const cnt = state.bag[sp.id] || 0;
+    html += `
+      <button class="btn btn-outline btn-sm" style="justify-content:space-between;" ${cnt <= 0 ? 'disabled' : ''} onclick="useSpeedupCard('${sp.id}', ${sp.sec})">
+        <span>${sp.icon} ${sp.name}</span>
+        <span>المتوفر: ${cnt}</span>
+      </button>`;
+  });
+
+  html += `</div>`;
+  body.innerHTML = html;
+  document.getElementById("speedupModal").classList.add("open");
+}
+
+function reduceActiveTimer(seconds) {
+  const { type, targetId } = activeSpeedupContext;
+  if (type === "building") {
+    state.buildings[targetId].end = Math.max(Date.now(), state.buildings[targetId].end - seconds * 1000);
+  } else if (type === "hero") {
+    state.hero.upgradeEnd = Math.max(Date.now(), state.hero.upgradeEnd - seconds * 1000);
+  } else if (type === "egg") {
+    const egg = state.eggs.find(e => e.id === targetId);
+    if (egg) egg.end = Math.max(Date.now(), egg.end - seconds * 1000);
+  }
+  closeModal("speedupModal");
+  saveGame();
+}
+
+function useSpeedupCard(id, sec) {
+  if ((state.bag[id] || 0) <= 0) return;
+  state.bag[id] -= 1;
+  reduceActiveTimer(sec);
+  showToast("⚡ تم تطبيق بطاقة التسريع!");
+}
+
+function useBook(id) {
+  if ((state.bag[id] || 0) <= 0) return;
+  state.bag[id] -= 1;
+  reduceActiveTimer(9999999);
+  showToast("📖 تم استخدام الكتاب السحري واكتمل التطوير فوراً!");
+}
+
+function instantFinishGem() {
+  if (state.gems < 10) return showToast("❌ تحتاج 10 جواهر!");
+  state.gems -= 10;
+  reduceActiveTimer(9999999);
+  updateHeader();
+}
+
+function adReduceTime() {
+  showToast("📺 جاري عرض الإعلان (5 ثوانٍ)...");
+  setTimeout(() => {
+    reduceActiveTimer(300);
+    showToast("✅ تم خصم 5 دقائق مجاناً!");
+  }, 1500);
+}
+
+// ==================== NAVIGATION & SETTINGS ====================
+function navTo(sec, btn) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById("sec-" + sec).classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  btn.classList.add("active");
+
+  if (sec === "hero") renderHero();
+  if (sec === "city") renderCity();
+  if (sec === "minions") renderMinions();
+  if (sec === "monsters") renderMonsters();
+  if (sec === "raids") renderRaids();
+  if (sec === "shop") renderShop();
+}
+
+function openSettings() { document.getElementById("settingsModal").classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  state.theme = document.body.classList.contains("light") ? "light" : "dark";
+  saveGame();
+}
+
+function changeLang(l) {
+  state.lang = l;
+  document.documentElement.dir = l === "en" ? "ltr" : "rtl";
+  const titles = {
+    ar: "إمبراطورية الغوبلن",
+    ku: "ئیمپراتۆریەتی گۆبلین",
+    km: "ئیمپراتۆریا گۆبلین",
+    tr: "Goblin İmparatorluğu",
+    sy: "ܡܠܟܘܬܐ ܕܓܘܒܠܝܢ",
+    en: "Goblin Empire RPG"
+  };
+  document.getElementById("uiTitle").textContent = titles[l] || titles.ar;
+  saveGame();
+}
+
+function watchFreeAdGem() {
+  showToast("📺 جاري مشاهدة الإعلان...");
+  setTimeout(() => {
+    state.gems += 15;
+    saveGame(); updateHeader();
+    showToast("💎 حصلت على +15 جوهرة مجانية!");
+  }, 1500);
+}
+
+function exportSave() {
+  navigator.clipboard?.writeText(JSON.stringify(state));
+  showToast("💾 تم نسخ كود الحفظ إلى الحافظة!");
+}
+
+function resetGame() {
+  if (confirm("هل أنت متأكد من مسح التقدم والبدء من الصفر؟")) {
+    localStorage.removeItem("goblin_empire_save_v1");
+    location.reload();
+  }
+}
+
+// Init
+loadGame();
+changeLang(state.lang);
+updateHeader();
+renderHero();
+</script>
+</body>
+</html>
